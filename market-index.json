@@ -1,12 +1,12 @@
 {
   "format": 1,
   "title": {
-    "en": "NextSkills Plugin Market",
-    "zh": "NextSkills 插件市场"
+    "en": "NextSkills",
+    "zh": "NextSkills 技能合集"
   },
   "description": {
-    "en": "Curated DeepSeek Harness (DSH) skill plugin collection repository",
-    "zh": "DeepSeek Harness (DSH) 多技能插件合集仓库"
+    "en": "DeepSeek Harness skill plugins, one package per skill: install any single one, or browse the whole collection.",
+    "zh": "DeepSeek Harness 技能插件合集，一个技能一个包：可单独安装，也可整体浏览。"
   },
   "metadata": {
     "categories": {
@@ -14,6 +14,18 @@
         "title": {
           "en": "Embedded & IoT",
           "zh": "嵌入式与物联网"
+        }
+      },
+      "developer-tools": {
+        "title": {
+          "en": "Developer tools",
+          "zh": "开发工具"
+        }
+      },
+      "productivity": {
+        "title": {
+          "en": "Productivity",
+          "zh": "效率"
         }
       }
     },
@@ -23,6 +35,12 @@
           "en": "Featured",
           "zh": "精选"
         }
+      },
+      "new": {
+        "title": {
+          "en": "New",
+          "zh": "新上线"
+        }
       }
     }
   },
@@ -30,33 +48,32 @@
     {
       "name": "dsh-plugin-esp-dev-skill",
       "title": {
-        "en": "ESP Dev Skill",
+        "en": "ESP dev skill",
         "zh": "ESP 开发技能"
       },
       "description": {
-        "en": "Unified AI development skill for the entire Espressif ecosystem. Covers 41 ESP framework/SDK repos with 554 scenario recipes, API references, and configuration guides. Supports ESP32, ESP32-S/C/H/P series, and ESP8266.",
-        "zh": "Espressif 全生态统一 AI 开发技能。覆盖 41 个 ESP 框架/SDK 仓库、554 个场景 recipe、API 速查及配置指南。支持 ESP32、ESP32-S/C/H/P 全系列及 ESP8266。"
+        "en": "Espressif ESP32 and ESP8266 development skill built from 41 SDK repositories: 554 scenario recipes plus API, configuration, and pitfall references.",
+        "zh": "基于 41 个 Espressif SDK 仓库的 ESP32 / ESP8266 开发技能：554 个场景 recipe，以及 API、配置、陷阱参考。"
       },
-      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-esp-dev-skill/icons/esp-dev-skill.svg",
-      "author": {
-        "name": "zizhennini"
-      },
+      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-esp-dev-skill/icon.svg",
+      "author": "zizhennini",
+      "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-esp-dev-skill",
       "repository": {
         "url": "https://github.com/zizhennini/nextskills",
         "directory": "plugins/dsh-plugin-esp-dev-skill"
       },
       "versions": [
         {
-          "version": "1.1.0",
-          "publishTimestamp": 1732617600,
+          "version": "2.0.0",
+          "publishTimestamp": 1795687372,
           "source": {
             "type": "git",
             "url": "https://github.com/zizhennini/nextskills.git",
-            "commit": "fc46de04f6e9d412f9fd5fdff11d4707b948796d",
+            "commit": "eae943b93e1e29fca3d572a1107010a39ed97d65",
             "path": "plugins/dsh-plugin-esp-dev-skill"
           },
           "engines": {
-            "dsh": ">=0.2.0"
+            "dsh": ">=0.2.2-0"
           }
         }
       ],
@@ -67,18 +84,21 @@
           "esp32",
           "esp8266",
           "esp-idf",
-          "arduino",
+          "arduino-esp32",
+          "matter",
+          "zigbee",
+          "thread",
+          "bluetooth",
+          "wifi",
           "embedded",
           "firmware",
           "iot",
-          "matter",
-          "zigbee",
-          "bluetooth",
-          "wifi",
-          "ai",
           "skill"
         ],
-        "labels": ["featured"]
+        "labels": [
+          "featured",
+          "new"
+        ]
       }
     }
   ]

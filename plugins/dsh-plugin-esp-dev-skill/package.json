@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-esp-dev-skill",
+  "version": "1.1.0",
+  "description": "Espressif ESP32/ESP8266 全生态统一 AI 开发技能插件，覆盖 41 个 ESP 仓库、554 个场景 recipe。",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "skills/",
+    "icons/",
+    "locale/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "echo \"no tests yet\""
+  },
+  "keywords": [
+    "dsh-plugin",
+    "espressif",
+    "esp32",
+    "esp8266",
+    "esp-idf",
+    "arduino",
+    "embedded",
+    "firmware",
+    "matter",
+    "zigbee",
+    "bluetooth",
+    "wifi",
+    "iot"
+  ],
+  "author": {
+    "name": "Community"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zizhennini/nextskills.git",
+    "directory": "plugins/dsh-plugin-esp-dev-skill"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": "cordis.patch.yml"
+  }
+}

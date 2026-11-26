@@ -1,0 +1,6 @@
+# Cordis bundle patch layer — 将 esp-dev-skill 注册到 DSH 插件树
+# 安装后 DSH 通过 dsh-skill-filesystem 自动发现 skills/ 下的 SKILL.md
+- id: esp-dev-skill
+  name: dsh-plugin-esp-dev-skill
+  config:
+    enabled: true

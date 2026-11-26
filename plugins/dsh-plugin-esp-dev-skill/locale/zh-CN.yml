@@ -1,0 +1,6 @@
+# esp-dev-skill 中文本地化
+esp-dev-skill:
+  title: "ESP 开发技能"
+  description: "Espressif 全生态统一 AI 技能，覆盖 ESP-IDF、Arduino-ESP32、ESP8266 RTOS SDK 等 41 个仓库"
+  commands:
+    help: "显示 ESP 开发技能使用帮助"

@@ -55,7 +55,7 @@
         "en": "Espressif ESP32 and ESP8266 development skill built from 41 SDK repositories: 554 scenario recipes plus API, configuration, and pitfall references.",
         "zh": "基于 41 个 Espressif SDK 仓库的 ESP32 / ESP8266 开发技能：554 个场景 recipe，以及 API、配置、陷阱参考。"
       },
-      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-esp-dev-skill/icon.svg",
+      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-esp-dev-skill/assets/icon-180.png",
       "author": "zizhennini",
       "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-esp-dev-skill",
       "repository": {
@@ -65,11 +65,11 @@
       "versions": [
         {
           "version": "2.0.0",
-          "publishTimestamp": 1795687372,
+          "publishTimestamp": 1795688136,
           "source": {
             "type": "git",
             "url": "https://github.com/zizhennini/nextskills.git",
-            "commit": "eae943b93e1e29fca3d572a1107010a39ed97d65",
+            "commit": "6c8367caa02ca543f94ca3ac26c72868f339058b",
             "path": "plugins/dsh-plugin-esp-dev-skill"
           },
           "engines": {

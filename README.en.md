@@ -12,7 +12,13 @@ DeepSeek Harness (DSH) plugin collection. Each skill is an independent package u
 
 ## Install
 
-Pinned to a commit (reproducible, recommended):
+From npm (fastest):
+
+```bash
+dsh plugin --profile desktop add dsh-plugin-esp-dev-skill
+```
+
+Pinned to a commit (from GitHub, reproducible):
 
 ```bash
 git ls-remote https://github.com/zizhennini/nextskills.git refs/heads/main

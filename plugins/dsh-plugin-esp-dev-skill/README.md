@@ -38,7 +38,13 @@ skills/esp-dev-skill/
 
 ## 安装
 
-按提交安装：
+从 npm 安装：
+
+```bash
+dsh plugin --profile desktop add dsh-plugin-esp-dev-skill
+```
+
+按提交安装（从 GitHub 固定到某个提交）：
 
 ```bash
 dsh plugin --profile desktop add \

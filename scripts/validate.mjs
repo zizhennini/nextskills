@@ -449,9 +449,7 @@ async function checkMarket(index, plugins) {
         error(label, `${versionAt}.publishTimestamp must be integer Unix seconds in [0, 10^11)`)
       }
       const source = version.source
-      if (source?.type !== 'git') {
-        error(label, `${versionAt}.source.type must be "git" for a repository-hosted plugin`)
-      } else {
+      if (source?.type === 'git') {
         if (typeof source.url !== 'string' || !/^https:\/\/[^/]+\/[^/]+\/[^/]+/u.test(source.url)) {
           error(label, `${versionAt}.source.url must be a canonical https repository URL`)
         }
@@ -464,6 +462,14 @@ async function checkMarket(index, plugins) {
             error(label, `${versionAt}.source.path must be a relative directory`)
           }
         }
+      } else if (source?.type === 'npm') {
+        if (source.registry !== undefined) {
+          if (typeof source.registry !== 'string' || !/^https?:\/\//u.test(source.registry)) {
+            error(label, `${versionAt}.source.registry must be an absolute http(s) URL`)
+          }
+        }
+      } else {
+        error(label, `${versionAt}.source.type must be "git" or "npm"`)
       }
       if (version.engines?.dsh !== undefined) {
         if (typeof version.engines.dsh !== 'string') error(label, `${versionAt}.engines.dsh must be a string`)
@@ -499,7 +505,8 @@ async function checkMarket(index, plugins) {
       error(label, `${name} lists ${versions.join(', ') || 'no version'} but plugins/${name}/package.json declares ${manifest.version}`)
     }
     for (const version of entry.versions ?? []) {
-      if (version.source?.path !== `plugins/${name}`) {
+      if (version.source?.type !== 'git') continue
+      if (version.source.path !== `plugins/${name}`) {
         warn(label, `${name}@${version.version} source.path should be plugins/${name}`)
       }
     }

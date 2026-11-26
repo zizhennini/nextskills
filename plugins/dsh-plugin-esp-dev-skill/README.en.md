@@ -32,7 +32,13 @@ Coverage: ESP-IDF, Arduino-ESP32, ESP8266 RTOS SDK; Matter, Zigbee, Thread, BLE/
 
 ## Install
 
-Pinned to a commit:
+From npm:
+
+```bash
+dsh plugin --profile desktop add dsh-plugin-esp-dev-skill
+```
+
+Pinned to a commit (from GitHub):
 
 ```bash
 dsh plugin --profile desktop add \

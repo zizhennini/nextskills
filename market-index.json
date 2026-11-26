@@ -65,12 +65,9 @@
       "versions": [
         {
           "version": "2.0.0",
-          "publishTimestamp": 1795688136,
+          "publishTimestamp": 1795690649,
           "source": {
-            "type": "git",
-            "url": "https://github.com/zizhennini/nextskills.git",
-            "commit": "6c8367caa02ca543f94ca3ac26c72868f339058b",
-            "path": "plugins/dsh-plugin-esp-dev-skill"
+            "type": "npm"
           },
           "engines": {
             "dsh": ">=0.2.2-0"

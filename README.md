@@ -12,7 +12,13 @@ DeepSeek Harness（DSH）插件合集。每个技能是 `plugins/` 下的一个�
 
 ## 安装
 
-按提交安装（可复现，推荐）：
+从 npm 安装（最快）：
+
+```bash
+dsh plugin --profile desktop add dsh-plugin-esp-dev-skill
+```
+
+按提交安装（从 GitHub 固定到某个提交，可复现）：
 
 ```bash
 git ls-remote https://github.com/zizhennini/nextskills.git refs/heads/main

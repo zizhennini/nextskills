@@ -292,7 +292,7 @@ async function checkPlugin(pluginDirName, options) {
     if (typeof range !== 'string') {
       error(label, 'engines.dsh must be a string range')
     } else {
-      notes.push(`${label}: engines.dsh = ${JSON.stringify(range)} (declarative; DSH does not enforce it)`)
+      notes.push(`${label}: engines.dsh = ${JSON.stringify(range)}`)
       checkPrereleaseRange(label, range)
     }
   }

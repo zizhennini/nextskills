@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "title": {
+    "en": "NextSkills Plugin Market",
+    "zh": "NextSkills 插件市场"
+  },
+  "description": {
+    "en": "Curated DeepSeek Harness (DSH) skill plugin collection repository",
+    "zh": "DeepSeek Harness (DSH) 多技能插件合集仓库"
+  },
+  "metadata": {
+    "categories": {
+      "embedded": {
+        "title": {
+          "en": "Embedded & IoT",
+          "zh": "嵌入式与物联网"
+        }
+      }
+    },
+    "labels": {
+      "featured": {
+        "title": {
+          "en": "Featured",
+          "zh": "精选"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-esp-dev-skill",
+      "title": {
+        "en": "ESP Dev Skill",
+        "zh": "ESP 开发技能"
+      },
+      "description": {
+        "en": "Unified AI development skill for the entire Espressif ecosystem. Covers 41 ESP framework/SDK repos with 554 scenario recipes, API references, and configuration guides. Supports ESP32, ESP32-S/C/H/P series, and ESP8266.",
+        "zh": "Espressif 全生态统一 AI 开发技能。覆盖 41 个 ESP 框架/SDK 仓库、554 个场景 recipe、API 速查及配置指南。支持 ESP32、ESP32-S/C/H/P 全系列及 ESP8266。"
+      },
+      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-esp-dev-skill/icons/esp-dev-skill.svg",
+      "author": {
+        "name": "zizhennini"
+      },
+      "repository": {
+        "url": "https://github.com/zizhennini/nextskills",
+        "directory": "plugins/dsh-plugin-esp-dev-skill"
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1732617600,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zizhennini/nextskills.git",
+            "commit": "fc46de04f6e9d412f9fd5fdff11d4707b948796d",
+            "path": "plugins/dsh-plugin-esp-dev-skill"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ],
+      "metadata": {
+        "category": "embedded",
+        "keywords": [
+          "espressif",
+          "esp32",
+          "esp8266",
+          "esp-idf",
+          "arduino",
+          "embedded",
+          "firmware",
+          "iot",
+          "matter",
+          "zigbee",
+          "bluetooth",
+          "wifi",
+          "ai",
+          "skill"
+        ],
+        "labels": ["featured"]
+      }
+    }
+  ]
+}

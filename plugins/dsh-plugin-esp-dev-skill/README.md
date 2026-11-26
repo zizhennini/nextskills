@@ -1,140 +1,114 @@
-[简体中文](#) | [English](#english)
-
 # dsh-plugin-esp-dev-skill
 
-Espressif 全生态统一 AI 开发技能 — DeepSeek Harness 插件版。
+[简体中文](README.md) | [English](README.en.md)
 
-将 **41 个** ESP 框架/SDK 仓库的开发知识（**554 个**场景 recipe + API/配置/陷阱参考）打包为可在 dsh-market 一键安装的 Cordis 插件 Bundle。所有内容均基于各仓库的真实文档与源码。
+把 **Espressif 全生态**的开发知识打包成一个可安装的 DeepSeek Harness 插件。安装后 `esp-dev-skill` 会出现在技能目录里，Agent 处理 ESP32 / ESP8266 固件任务时按需加载。
 
-## 支持芯片
+内容来自 **41 个** Espressif 官方仓库的真实文档与源码：**554 个**场景 recipe、171 份 API / 配置 / 陷阱参考。
 
-ESP32、ESP32-S2/S3、ESP32-C2/C3/C5/C6/C61、ESP32-H2/H4/H21、ESP32-P4、ESP8266
+## 提供什么
 
-## 功能特性
+插件在 Host 侧注册一个技能提供者（`ctx.skills.registerProvider`），对外只暴露一个技能条目：
 
-- 基于 41 个 Espressif 官方仓库的真实文档与源码
-- 覆盖核心框架：ESP-IDF、Arduino-ESP32、ESP8266 RTOS SDK
-- 覆盖协议与连接：Matter、Zigbee、Thread、BLE (NimBLE)、ESP-NOW、MQTT、Modbus、USB
-- 覆盖 AI/语音/视觉：ESP-SR、ESP-DL、ESP-Skainet、ESP-DSP、ESP-Vision、ESP-Who
-- 覆盖领域框架：ADF/GMF 音频、Brookesia、Claw、IoT Solution、RainMaker
-- 覆盖安全：mbedTLS、TF-PSA-Crypto、安全认证管理
-- 每个子技能含 recipe（完整调用链）、API 速查、配置参考、常见陷阱
-- 提供跨仓库 recipe 总索引（554 个场景一表通查）
+| 字段 | 值 |
+|---|---|
+| 技能名 | `esp-dev-skill` |
+| 正文 | `skills/esp-dev-skill/SKILL.md`（路由器：先定位仓库模块，再进 recipe） |
+| 资料根目录 | `skills/esp-dev-skill/`（模型按需读取子目录下的 Markdown） |
 
-## 项目结构
+模型看到的只是技能名、描述和正文；41 个仓库的正文不会被一次性塞进上下文，只有真正用到时才读。
+
+内容分层：
 
 ```text
-dsh-plugin-esp-dev-skill/
-├── package.json          # npm 包清单 + dsh.bundle 声明
-├── dsh.plugin.json       # DSH 插件注册清单（Discover 页面展示信息）
-├── cordis.patch.yml      # Cordis 插件挂载补丁
-├── build.mjs             # esbuild 构建脚本
-├── market-index.json     # dsh-market 插件市场索引文件（Format 1）
-├── src/
-│   └── index.ts          # 插件宿主入口（TypeScript 源码）
-├── lib/
-│   └── index.js          # 预构建产物（ESM，可直接 git 安装）
-├── skills/
-│   └── esp-dev-skill/    # 完整技能内容（SKILL.md + repos/ + resources/ + scripts/）
-├── icons/
-│   └── esp-dev-skill.svg # 插件图标
-└── locale/
-    ├── zh-CN.yml         # 中文本地化
-    └── en-US.yml         # 英文本地化
+skills/esp-dev-skill/
+├── SKILL.md                 # 路由：定位 → 进模块 → 匹配 recipe → 查参考 → 校验
+├── agents/openai.yaml       # Codex / ChatGPT 用的展示元数据（可选）
+├── resources/               # 跨仓库总索引、术语表、检索策略、校验脚本说明
+├── repos/<repo>/
+│   ├── SKILL.md             # 单个仓库的模块说明
+│   ├── AGENTS.md
+│   ├── recipes/*.md         # 场景 recipe（完整调用链）
+│   └── resources/*.md       # API / 配置 / 示例 / 陷阱
+└── scripts/                 # 结构校验、符号证据扫描
 ```
+
+覆盖范围：
+
+- **核心框架** — ESP-IDF、Arduino-ESP32、ESP8266 RTOS SDK
+- **协议与连接** — Matter、Zigbee、Thread、BLE(NimBLE)、ESP-NOW、MQTT、Modbus、USB
+- **AI / 语音 / 视觉** — ESP-SR、ESP-DL、ESP-Skainet、ESP-DSP、ESP-Vision、ESP-WHO
+- **领域框架** — ADF/GMF 音频、Brookesia、Claw、IoT Solution、RainMaker、Wasmachine
+- **安全** — mbedTLS、TF-PSA-Crypto、esp_secure_cert_mgr
 
 ## 安装
 
-### 方式一：通过 dsh-market 插件市场
-
-在 DeepSeek Harness 的 **Discover** 标签页中搜索 `esp-dev-skill`，点击安装。
-
-### 方式二：通过 CLI 命令行安装
+### 从本仓库按固定提交安装（推荐）
 
 ```bash
-# 从 npm 安装
-dsh plugin --profile web add dsh-plugin-esp-dev-skill
-
-# 从本地目录安装
-dsh plugin --profile desktop add /path/to/dsh-plugin-esp-dev-skill
-
-# 从 Git 仓库子目录安装
-dsh plugin --profile web add "git+https://github.com/zizhennini/nextskills.git#path=plugins/dsh-plugin-esp-dev-skill"
+dsh plugin --profile desktop add \
+  "git+https://github.com/zizhennini/nextskills.git#<40-hex-commit>&path:/plugins/dsh-plugin-esp-dev-skill"
 ```
 
-### 方式三：手动安装技能（无需插件）
+`<40-hex-commit>` 用 `git ls-remote https://github.com/zizhennini/nextskills.git refs/heads/main`
+取到的提交号。固定提交后，仓库后续新增技能不会影响这个版本。要跟着 `main` 走，把
+`#<commit>&path:/...` 换成 `#main&path:/plugins/dsh-plugin-esp-dev-skill`（pnpm 也接受 `#path=...` 写法）。
 
-如果只需要技能内容而不需要完整插件能力，可以直接复制 `skills/esp-dev-skill/` 目录：
+### 从本地目录安装（开发用）
 
 ```bash
-cp -r skills/esp-dev-skill ~/.agents/skills/
+dsh plugin --profile desktop add "D:/path/to/nextskills/plugins/dsh-plugin-esp-dev-skill"
 ```
+
+本地安装是**链接**而不是复制：改完源码在 Plugins 里关掉再打开，或重启 DSH，即生效，不必重装。
+
+### 通过插件市场安装
+
+把仓库根目录的 `market-index.json` 加为市场的索引地址（Discover → 添加索引）：
+
+```text
+https://raw.githubusercontent.com/zizhennini/nextskills/main/market-index.json
+```
+
+市场索引需要 DSH 的 `plugin-market` 组件；只装插件不需要。
 
 ## 使用
 
-安装并启用后，在 DSH 对话中输入 `/` 并在 **Skills** 分组中选择 `esp-dev-skill`，然后描述你的 ESP 开发需求即可。
+安装并启用后：
 
-## 开发
+1. 对话里输入 `/`，在 **Skills** 分组选择 `esp-dev-skill`；或
+2. 直接描述任务（"ESP32-S3 上用新 I2C 主机 API 读 SHT30"、"ESP32-C6 Zigbee 终端设备"、
+   "用 esp-matter 做一个灯"），Agent 会按技能描述自动加载。
+
+技能生效时，模型先读 `SKILL.md` 的路由规则，再打开 `repos/<repo>/SKILL.md` 和对应 recipe，
+最后对照 `resources/` 里的 API / 配置参考再写代码。
+
+## 关闭与卸载
+
+关闭插件只是移除技能条目，磁盘上的内容不会被删除：
 
 ```bash
-# 安装依赖
-pnpm install
-
-# 构建
-pnpm run build
-
-# 本地测试
-dsh plugin --profile web add .
-pnpm dsh web
+dsh plugin --profile desktop remove dsh-plugin-esp-dev-skill
 ```
 
-## 覆盖仓库（41 个）
+## 设计上的取舍
 
-### 核心框架（3）
-`esp-idf` · `arduino-esp32` · `ESP8266_RTOS_SDK`
+- **只注册一个技能，而不是 41 个。** 技能目录会进每一轮请求；41 个条目会长期占住上下文。
+  统一入口 + 按需读取文件，token 成本可预期。
+- **Host-only，无依赖、无构建。** `index.js` 是手写 ESM，安装时不需要 `pnpm install` 下载任何东西，
+  也不需要打包步骤，Git 里的字节就是运行时的字节。
+- **自带 front-matter 解析器。** 只解析 `name` / `description` / `whenToUse` 这几个标量，
+  因此不必为 YAML 引入依赖。
+- **文件缺失不会拖垮 DSH。** 读不到或解析失败只记录一次警告并把条目从目录里去掉，
+  不会让技能服务报错。
 
-### 领域框架（12）
-`esp-adf` · `esp-gmf` · `esp-wdf` · `esp-wasmachine` · `esp-brookesia` · `esp-iot-solution` · `esp-vision` · `esp-who` · `esp-insights` · `esp-claw` · `esp-amp` · `esp-lowcode-matter` · `esp-agents-firmware`
+## 已知限制
 
-### 协议与连接（13）
-`esp-matter` · `esp-zigbee-sdk` · `esp-thread-br` · `connectedhomeip` · `esp-now` · `esp-hosted-mcu` · `esp-nimble` · `esp-mqtt` · `esp-modbus` · `esp-usb` · `tinyusb` · `esp-at` · `esp-protocols`
-
-### AI/语音/视觉/DSP（7）
-`esp-skainet` · `esp-sr` · `esp-dl` · `esp-dsp` · `esp-detection` · `esp-video-components` · `esp-rainmaker`
-
-### 安全/加密（3）
-`mbedtls` · `TF-PSA-Crypto` · `esp_secure_cert_mgr`
-
-### 其他组件库（2）
-`esp-bist` · `esp-serial-flasher`
+- 资料是 2026 年整理的快照，不代表你本地 checkout 的 ESP-IDF 版本。技能要求先核对用户工程的
+  `sdkconfig` / `idf_component.yml` / `CMakeLists.txt`，发现冲突以用户工程为准。
+- 技能只读插件自带目录，不联网、不修改项目文件、不执行构建。
+- 41 个模块的 API 签名随上游变化；`SKILL.md` 里明确要求"查不到就标未验证"，不要凭空补 API。
 
 ## 许可
 
-内容遵循各上游仓库许可（多为 Apache-2.0）。本插件元数据 Apache-2.0。
-
----
-
-<a name="english"></a>
-
-# dsh-plugin-esp-dev-skill (English)
-
-Unified AI development skill for the entire Espressif ecosystem — DeepSeek Harness plugin edition.
-
-Packages development knowledge from **41** ESP framework/SDK repositories (**554** scenario recipes + API/configuration/pitfall references) as a Cordis bundle plugin installable via dsh-market.
-
-## Install
-
-```bash
-# Via npm
-dsh plugin --profile web add dsh-plugin-esp-dev-skill
-
-# Via local path
-dsh plugin --profile desktop add /path/to/dsh-plugin-esp-dev-skill
-
-# Via Git
-dsh plugin --profile web add "git+https://github.com/zizhennini/nextskills.git#path=plugins/dsh-plugin-esp-dev-skill"
-```
-
-## License
-
-Apache-2.0
+插件元数据 Apache-2.0。技能内容来自各上游 Espressif 仓库（多为 Apache-2.0），以各仓库许可为准。

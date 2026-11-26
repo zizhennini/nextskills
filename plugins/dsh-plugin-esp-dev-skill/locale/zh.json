@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ESP 开发技能",
+    "description": "在技能目录中登记 esp-dev-skill 条目：覆盖 41 个 Espressif SDK 仓库的 ESP32 / ESP8266 固件开发指引，含 554 个场景 recipe 以及 API、配置、陷阱参考。当请求涉及 Espressif SDK、芯片、外设、无线协议或构建流程时，可从技能选择器或 skill 工具加载。该技能只读取插件自带的仓库资料，不修改项目文件；关闭插件即移除该条目。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

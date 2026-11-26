@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ESP dev skill",
+    "description": "Add the esp-dev-skill entry to the skill catalog: guidance for Espressif ESP32 and ESP8266 firmware across 41 SDK repositories, with 554 scenario recipes plus API, configuration, and pitfall references. Load it from the skills picker or with the skill tool when a request names an Espressif SDK, chip, peripheral, radio protocol, or build workflow. It reads the repositories bundled with the plugin and changes no project files; turning the plugin off removes the entry.",
+    "detail": "docs/DETAIL.md"
+  }
+}

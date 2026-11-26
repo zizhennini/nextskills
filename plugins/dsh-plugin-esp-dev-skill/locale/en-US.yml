@@ -1,6 +1,0 @@
-# esp-dev-skill English locale
-esp-dev-skill:
-  title: "ESP Dev Skill"
-  description: "Unified AI skill for the entire Espressif ecosystem, covering ESP-IDF, Arduino-ESP32, ESP8266 RTOS SDK and 41 repositories"
-  commands:
-    help: "Show ESP dev skill usage help"

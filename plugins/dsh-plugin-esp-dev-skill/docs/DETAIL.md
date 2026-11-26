@@ -1,0 +1,1 @@
+![A grid of Espressif repository modules feeding one routing skill](preview.svg)

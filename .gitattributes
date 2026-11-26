@@ -1,0 +1,18 @@
+# Keep the repository byte-stable across platforms: the bundled skill is
+# compared file by file with its standalone source, so a checkout must not
+# rewrite line endings.
+* text=auto eol=lf
+
+*.svg text
+*.md text
+*.json text
+*.yaml text
+*.yml text
+*.js text
+*.mjs text
+*.py text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

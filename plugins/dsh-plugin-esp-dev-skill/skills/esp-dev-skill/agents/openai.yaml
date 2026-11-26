@@ -1,0 +1,17 @@
+# agents/openai.yaml — OpenAI Codex / ChatGPT skill metadata.
+#
+# Additive, optional metadata only: SKILL.md frontmatter stays the source of
+# truth for what this skill does and when it triggers. This file only tunes how
+# Codex-family hosts present the skill and whether they may invoke it implicitly.
+#
+# Schema: https://developers.openai.com/codex/skills#optional-metadata
+interface:
+  display_name: "ESP Dev Skill"
+  short_description: "Espressif ESP32/ESP8266 firmware guidance for 41 SDKs."
+  brand_color: "#E0432F"
+  default_prompt: "Use $esp-dev-skill to plan and implement this ESP firmware task."
+
+policy:
+  # Route automatically when a request names an ESP SDK, peripheral, protocol,
+  # or the ESP32/ESP8266 family. Set to false to require an explicit $esp-dev-skill.
+  allow_implicit_invocation: true

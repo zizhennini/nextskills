@@ -1,50 +1,57 @@
 {
   "name": "dsh-plugin-esp-dev-skill",
-  "version": "1.1.0",
-  "description": "Espressif ESP32/ESP8266 全生态统一 AI 开发技能插件，覆盖 41 个 ESP 仓库、554 个场景 recipe。",
+  "version": "2.0.0",
+  "description": "Espressif ESP32/ESP8266 development skill for DeepSeek Harness: 41 SDK repositories, 554 scenario recipes, API/configuration/pitfall references.",
   "type": "module",
-  "main": "lib/index.js",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
   "files": [
-    "lib",
+    "index.js",
     "cordis.patch.yml",
-    "dsh.plugin.json",
-    "skills/",
-    "icons/",
-    "locale/"
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "skills"
   ],
-  "scripts": {
-    "build": "node build.mjs",
-    "test": "echo \"no tests yet\""
+  "engines": {
+    "dsh": ">=0.2.2-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
   },
   "keywords": [
     "dsh-plugin",
+    "dsh-bundle",
     "espressif",
     "esp32",
     "esp8266",
     "esp-idf",
-    "arduino",
-    "embedded",
-    "firmware",
+    "arduino-esp32",
     "matter",
     "zigbee",
-    "bluetooth",
+    "thread",
+    "ble",
     "wifi",
-    "iot"
+    "embedded",
+    "firmware",
+    "iot",
+    "skill"
   ],
-  "author": {
-    "name": "Community"
-  },
+  "author": "zizhennini",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zizhennini/nextskills.git",
+    "url": "git+https://github.com/zizhennini/nextskills.git",
     "directory": "plugins/dsh-plugin-esp-dev-skill"
   },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh": ">=0.2.0"
-  },
-  "dsh": {
-    "bundle": "cordis.patch.yml"
-  }
+  "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-esp-dev-skill"
 }

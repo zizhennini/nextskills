@@ -117,7 +117,7 @@ if (mn_state == ESP_MN_STATE_DETECTED) {
 
 ## 参考
 
-- `espressif-repos/esp-sr/src/include/esp_mn_speech_commands.h` — 全部命令 API 真实声明
-- `espressif-repos/esp-sr/include/esp32s3/esp_mn_iface.h` — `ESP_MN_MAX_PHRASE_NUM` 等宏、`esp_mn_error_t`
+- `repos/esp-sr/src/include/esp_mn_speech_commands.h` — 全部命令 API 真实声明
+- `repos/esp-sr/include/esp32s3/esp_mn_iface.h` — `ESP_MN_MAX_PHRASE_NUM` 等宏、`esp_mn_error_t`
 - `examples/cn_speech_commands_recognition/README.md`、`examples/en_speech_commands_recognition/README.md` — add/update 示例
-- `espressif-repos/esp-sr/src/include/esp_process_sdkconfig.h` — `esp_mn_commands_update_from_sdkconfig`
+- `repos/esp-sr/src/include/esp_process_sdkconfig.h` — `esp_mn_commands_update_from_sdkconfig`

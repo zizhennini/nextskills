@@ -98,7 +98,7 @@ switch 的按键回调里，对绑定的远端 endpoint 调用 OnOff 命令（in
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light_switch/main/app_main.cpp`（`on_off_light_switch::create`、`BindingsChanged` 处理、`client::connect`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light_switch/README.md`（Bind light to switch 步骤）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`on_off_light_switch` / `dimmer_switch` / `color_dimmer_switch`）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst`（Cluster Control）
+- `repos/esp-matter/examples/light_switch/main/app_main.cpp`（`on_off_light_switch::create`、`BindingsChanged` 处理、`client::connect`）
+- `repos/esp-matter/examples/light_switch/README.md`（Bind light to switch 步骤）
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`on_off_light_switch` / `dimmer_switch` / `color_dimmer_switch`）
+- `repos/esp-matter/docs/en/developing.rst`（Cluster Control）

@@ -134,5 +134,5 @@ ESP_ERROR_CHECK(esp_pm_light_sleep_register_cbs(&cbs));
 ## 参考
 
 - `examples/light_sleep/` — linker fragment + PM 配置完整示例
-- `espressif-repos/esp-amp/docs/light_sleep.md`
-- `espressif-repos/esp-amp/docs/subcore_build_tips.md`
+- `repos/esp-amp/docs/light_sleep.md`
+- `repos/esp-amp/docs/subcore_build_tips.md`

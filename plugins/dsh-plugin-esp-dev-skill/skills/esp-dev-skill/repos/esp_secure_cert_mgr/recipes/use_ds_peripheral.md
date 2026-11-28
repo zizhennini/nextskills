@@ -22,7 +22,7 @@
 | Kconfig | `CONFIG_ESP_SECURE_CERT_DS_PERIPHERAL=y`（默认开，依赖该 SoC 能力，会 `select MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL`） |
 | eFuse | DS 相关密钥已在预置/工具流程中烧入对应 block |
 | 分区 | 含 `ESP_SECURE_CERT_DS_DATA_TLV`(3) 与 `ESP_SECURE_CERT_DS_CONTEXT_TLV`(4)，subtype 0 |
-| 参考示例 | `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_ciphertext_validity`） |
+| 参考示例 | `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_ciphertext_validity`） |
 
 ## 分步说明
 
@@ -117,7 +117,7 @@ mbedtls_pk_verify(&crt.pk, MBEDTLS_MD_SHA256,
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_read.h`（`#else /* DS_PERIPHERAL */` 分支）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_ciphertext_validity`）
-- `espressif-repos/esp_secure_cert_mgr/README.md`（"What is Pre-Provisioning?" / DS 章节）
-- `espressif-repos/esp_secure_cert_mgr/Kconfig`（`ESP_SECURE_CERT_DS_PERIPHERAL`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_read.h`（`#else /* DS_PERIPHERAL */` 分支）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_ciphertext_validity`）
+- `repos/esp_secure_cert_mgr/README.md`（"What is Pre-Provisioning?" / DS 章节）
+- `repos/esp_secure_cert_mgr/Kconfig`（`ESP_SECURE_CERT_DS_PERIPHERAL`）

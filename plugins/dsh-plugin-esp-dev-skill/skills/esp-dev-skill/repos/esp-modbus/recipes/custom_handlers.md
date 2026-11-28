@@ -138,8 +138,8 @@ mbc_get_handler_count(master_handle, &count);   // 上限 CONFIG_FMB_FUNC_HANDLE
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
-- `espressif-repos/esp-modbus/docs/en/master_api_overview.rst`（Master Customize Function Handlers）
-- `espressif-repos/esp-modbus/docs/en/slave_api_overview.rst`（Slave Customize Function Handlers）
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_common.h`
+- `repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
+- `repos/esp-modbus/docs/en/master_api_overview.rst`（Master Customize Function Handlers）
+- `repos/esp-modbus/docs/en/slave_api_overview.rst`（Slave Customize Function Handlers）
+- `repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_common.h`

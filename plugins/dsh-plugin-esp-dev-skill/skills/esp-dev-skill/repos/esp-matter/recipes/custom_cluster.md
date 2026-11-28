@@ -132,6 +132,6 @@ chip::app::LogEvent(/* event data */, /* endpoint */, /* event_id */);
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Custom Cluster（Cluster XML Template / Cluster Implementation / Custom Cluster Attributes/Commands/Events/Functions）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/app_guide.rst`（带 delegate 的 cluster 列表）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/esp_matter_data_model.h`（`cluster::create` / `attribute::create` / `command::create`）
+- `repos/esp-matter/docs/en/developing.rst` — Custom Cluster（Cluster XML Template / Cluster Implementation / Custom Cluster Attributes/Commands/Events/Functions）
+- `repos/esp-matter/docs/en/app_guide.rst`（带 delegate 的 cluster 列表）
+- `repos/esp-matter/components/esp_matter/data_model/esp_matter_data_model.h`（`cluster::create` / `attribute::create` / `command::create`）

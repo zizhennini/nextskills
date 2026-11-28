@@ -138,6 +138,6 @@ esp_zigbee_lock_release();
 
 ## Do Not Modify
 
-- `espressif-repos/esp-zigbee-sdk/components/esp-zigbee-lib/` — 预编译库与公共头（`ezbee/`、`compat/`），只读引用
+- `repos/esp-zigbee-sdk/components/esp-zigbee-lib/` — 预编译库与公共头（`ezbee/`、`compat/`），只读引用
 - `SKILL.md` frontmatter — Skill 元数据
 - 仓库 `docs/en/` — 原始文档，仅作引用来源

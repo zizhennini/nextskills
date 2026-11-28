@@ -152,5 +152,5 @@ AFE 最多同时运行两个 WakeNet 模型，`wakenet_model_index` 区分是哪
 
 - `examples/wake_word_detection/afe/main/main.c` — 本 recipe 的真实来源
 - `examples/wake_word_detection/afe/README.md` — 双模型加载与阈值说明
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_sr_iface.h` — `esp_afe_sr_iface_t` 接口定义
-- `espressif-repos/esp-sr/include/esp32s3/esp_wn_iface.h` — `wakenet_state_t`、`det_mode_t`
+- `repos/esp-sr/include/esp32s3/esp_afe_sr_iface.h` — `esp_afe_sr_iface_t` 接口定义
+- `repos/esp-sr/include/esp32s3/esp_wn_iface.h` — `wakenet_state_t`、`det_mode_t`

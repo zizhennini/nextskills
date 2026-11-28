@@ -231,12 +231,12 @@ Wi-Fi 产品配合 Thread BR 时，TC-SC-4.9 测试要求 Wi-Fi 设备能处理 
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/thread_border_router/README.md` — 硬件、刷 RCP、commission、ThreadBorderRouterManagement 三步
-- `D:/esp-skill/espressif-repos/esp-matter/examples/thread_border_router/`（host SoC 工程）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/README.md`（OTBR 章节：`ot_cli dataset` / `ifconfig up` / `thread start` / `pairing ble-thread`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/sdkconfig.defaults.otbr`（OTBR 完整 Kconfig）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/main/app_main.cpp`（`esp_openthread_border_router_init()` / `set_openthread_platform_config()` / `esp_ot_update_rcp_if_different()`）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/controller.rst` — OTBR pairing ble-thread 流程
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/certification.rst` — RIO / TC-SC-4.9 说明
+- `repos/esp-matter/examples/thread_border_router/README.md` — 硬件、刷 RCP、commission、ThreadBorderRouterManagement 三步
+- `repos/esp-matter/examples/thread_border_router/`（host SoC 工程）
+- `repos/esp-matter/examples/controller/README.md`（OTBR 章节：`ot_cli dataset` / `ifconfig up` / `thread start` / `pairing ble-thread`）
+- `repos/esp-matter/examples/controller/sdkconfig.defaults.otbr`（OTBR 完整 Kconfig）
+- `repos/esp-matter/examples/controller/main/app_main.cpp`（`esp_openthread_border_router_init()` / `set_openthread_platform_config()` / `esp_ot_update_rcp_if_different()`）
+- `repos/esp-matter/docs/en/controller.rst` — OTBR pairing ble-thread 流程
+- `repos/esp-matter/docs/en/certification.rst` — RIO / TC-SC-4.9 说明
 - ESP-IDF `examples/openthread/ot_rcp`（H2 RCP 固件源）
 - esp-thread-br `components/esp_rcp_update`（RCP 自动更新组件）

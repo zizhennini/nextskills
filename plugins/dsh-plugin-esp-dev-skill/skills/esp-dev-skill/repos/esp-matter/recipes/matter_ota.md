@@ -92,8 +92,8 @@ esp_matter_ota_requestor_set_config(cfg);   // 必须在 esp_matter::start() 之
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/esp_matter_ota.h`（`esp_matter_ota_requestor_init/start/encrypted_init/set_config`、`esp_matter_ota_config_t`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_main.cpp`（加密 OTA 初始化片段）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/sdkconfig.defaults`（`CONFIG_ENABLE_OTA_REQUESTOR=y`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/ota_provider/`（OTA Provider host 工程）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Matter OTA / Encrypted Matter OTA
+- `repos/esp-matter/components/esp_matter/esp_matter_ota.h`（`esp_matter_ota_requestor_init/start/encrypted_init/set_config`、`esp_matter_ota_config_t`）
+- `repos/esp-matter/examples/light/main/app_main.cpp`（加密 OTA 初始化片段）
+- `repos/esp-matter/examples/light/sdkconfig.defaults`（`CONFIG_ENABLE_OTA_REQUESTOR=y`）
+- `repos/esp-matter/examples/ota_provider/`（OTA Provider host 工程）
+- `repos/esp-matter/docs/en/developing.rst` — Matter OTA / Encrypted Matter OTA

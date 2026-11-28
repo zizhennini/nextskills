@@ -1,6 +1,6 @@
 # ESP-AMP 真实 example 索引
 
-> 所有路径相对 `espressif-repos/esp-amp/examples/`。支持目标列来自各 example 的 `README.md`。
+> 所有路径相对 `repos/esp-amp/examples/`。支持目标列来自各 example 的 `README.md`。
 
 | example 路径 | 一句话描述 | 支持目标 |
 |---|---|---|

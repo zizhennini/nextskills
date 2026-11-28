@@ -172,6 +172,6 @@ void detect_Task(void *arg)
 
 ## Do Not Modify
 
-- `espressif-repos/esp-skainet/components/`、`espressif-repos/esp-sr/` —— 仓库源码，仅作为参考依据，不要在生成代码里改动其头文件或实现
+- `repos/esp-skainet/components/`、`repos/esp-sr/` —— 仓库源码，仅作为参考依据，不要在生成代码里改动其头文件或实现
 - `SKILL.md` frontmatter —— Skill 元数据
 - 任何 `managed_components/` 下由 `idf.py` 自动拉取的组件

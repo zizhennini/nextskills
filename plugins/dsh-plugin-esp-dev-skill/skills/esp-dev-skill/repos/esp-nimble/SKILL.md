@@ -390,5 +390,5 @@ ble_gap_adv_start(own_addr_type, NULL, 100, &adv_params, cb, NULL);
 - 配置项参考 → `resources/config_reference.md`
 - 常见陷阱汇总 → `resources/pitfalls.md`
 - 仓库示例索引 → `resources/example_list.md`
-- 仓库官方文档 → `D:/esp-skill/espressif-repos/esp-nimble/docs/`（index.rst、ble_setup/、ble_hs/、ble_sec.rst、mesh/）
-- 仓库示例 → `D:/esp-skill/espressif-repos/esp-nimble/apps/`（bleprph、blecent、blehr、scanner、advertiser、ext_advertiser、blemesh 等）
+- 仓库官方文档 → `repos/esp-nimble/docs/`（index.rst、ble_setup/、ble_hs/、ble_sec.rst、mesh/）
+- 仓库示例 → `repos/esp-nimble/apps/`（bleprph、blecent、blehr、scanner、advertiser、ext_advertiser、blemesh 等）

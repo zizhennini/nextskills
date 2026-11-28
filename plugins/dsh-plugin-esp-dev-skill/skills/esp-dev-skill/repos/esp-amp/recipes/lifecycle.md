@@ -109,5 +109,5 @@ void app_main(void)
 ## 参考
 
 - `examples/rpmsg_send_recv/maincore/main/app_main.c` — 加载/启动/握手完整流程
-- `espressif-repos/esp-amp/docs/system.md`
-- `espressif-repos/esp-amp/components/esp_amp/system/include/esp_amp_system.h`
+- `repos/esp-amp/docs/system.md`
+- `repos/esp-amp/components/esp_amp/system/include/esp_amp_system.h`

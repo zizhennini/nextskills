@@ -1,6 +1,6 @@
 # ESP-Insights Real Example Index
 
-> 仓库 `D:/esp-skill/espressif-repos/esp-insights` 下真实存在的示例与关键文件。路径相对仓库根。
+> 仓库 `repos/esp-insights` 下真实存在的示例与关键文件。路径相对仓库根。
 
 ## 示例工程
 

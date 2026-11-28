@@ -21,7 +21,7 @@
 | 完整性校验 | 分区含 `ESP_SECURE_CERT_INTEGRITY_TLV`（工具生成时自动追加） |
 | 签名校验 | `CONFIG_ESP_SECURE_CERT_SECURE_VERIFICATION=y`，依赖 `SECURE_BOOT_V2_RSA_ENABLED` 或 `SECURE_BOOT_V2_ECDSA_ENABLED` |
 | 头文件 | `esp_secure_cert_tlv_read.h`（完整性）、`esp_secure_cert_signature_verify.h`（签名） |
-| 参考文档 | `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md` |
+| 参考文档 | `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md` |
 
 ## 分步说明
 
@@ -101,8 +101,8 @@ OTA 下载到 staging 后，先 `esp_secure_cert_tlv_set_partition(staging)` 切
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_read.h`（`verify_partition_integrity`）
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_signature_verify.h`（`verify_partition_signature` / `esp_sign_verify_ctx_t`）
-- `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md`（签名块、多签名、命令行签名）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（启动期签名校验段）
-- `espressif-repos/esp_secure_cert_mgr/Kconfig`（`ESP_SECURE_CERT_SECURE_VERIFICATION`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_read.h`（`verify_partition_integrity`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_signature_verify.h`（`verify_partition_signature` / `esp_sign_verify_ctx_t`）
+- `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md`（签名块、多签名、命令行签名）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（启动期签名校验段）
+- `repos/esp_secure_cert_mgr/Kconfig`（`ESP_SECURE_CERT_SECURE_VERIFICATION`）

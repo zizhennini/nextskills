@@ -8,10 +8,11 @@ description: >-
 license: Apache-2.0
 metadata:
   author: Community
-  version: "1.1.0"
+  version: "1.2.0"
   compatibility: >-
     Targets ESP32, ESP32-S2/S3, ESP32-C2/C3/C5/C6/C61, ESP32-H2/H4/H21, ESP32-P4, and ESP8266.
-    Build via ESP-IDF, Arduino-ESP32, ESP8266 RTOS SDK, or the selected Espressif component workflow.
+    Build via ESP-IDF 5.x (content verified against v5.5.5), Arduino-ESP32 core 3.x, ESP8266 RTOS SDK v3.x,
+    or the selected Espressif component workflow. Version floors and breakpoints: resources/version_matrix.md.
   tags:
     - embedded
     - espressif
@@ -38,6 +39,17 @@ Use this skill for Espressif firmware, SDK, and component work. The `repos/` tre
 4. For implementation, read the selected `repos/<repo>/SKILL.md`, then the matching recipe and source/example files.
 5. Read `resources/development_workflow.md` and `resources/source_strategy.md` before broad searches across `repos/`.
 
+## Version Check
+
+The bundled content is a snapshot written against ESP-IDF v5.x (verified on v5.5.5), Arduino-ESP32 core 3.x, and ESP8266 RTOS SDK v3.x. It is not pinned to one release, so establish the toolchain version before choosing any API, and say which version an answer assumes.
+
+1. ESP-IDF: `idf.py --version`, or `$IDF_PATH/version.txt`.
+2. Project configuration: `sdkconfig`, `sdkconfig.defaults`, `idf_component.yml`, and the `REQUIRES`/`PRIV_REQUIRES` component names in `CMakeLists.txt`.
+3. Arduino: the core version from `platformio.ini` or the board manager.
+4. ESP8266 RTOS SDK: the SDK `version.txt` (this skill covers v3.x only).
+
+Read `resources/version_matrix.md` before using a component name or an API whose availability depends on the release. Two floors matter most: `esp_driver_*` component names exist from ESP-IDF **5.3**, and the redesigned I2C master API (`i2c_new_master_bus`) exists from **5.2**. When the project's version differs from this baseline, follow the project and state the difference rather than silently adapting.
+
 ## Evidence Order
 
 Before emitting code or build steps, verify names in this order:
@@ -63,6 +75,7 @@ If sources conflict, follow the user's checked-out project and state the version
 - `resources/repo_index.md` - repo/module selection.
 - `resources/recipe_index.md` - scenario search across all modules.
 - `resources/development_workflow.md` - shared implementation workflow.
+- `resources/version_matrix.md` - version floors, cross-release breakpoints, and the version-confirmation steps.
 - `resources/source_strategy.md` - narrow search strategy for the large repo collection.
 - `resources/recipe_quality.md` - required metadata and evidence standard for recipes.
 - `scripts/validate_mcu_skill.py` - structural and recipe-quality smoke check.
@@ -73,4 +86,4 @@ If sources conflict, follow the user's checked-out project and state the version
 
 ## Stop Conditions
 
-Ask for target SoC and framework version when they materially change the answer. If a repo module marks a topic as a gap, or a symbol cannot be found in the selected project/source/reference, mark it unverified instead of inventing an API.
+Ask for target SoC and framework version when they materially change the answer; if the version cannot be established from the project files, say an assertion is version-dependent instead of presenting it as universal. If a repo module marks a topic as a gap, or a symbol cannot be found in the selected project/source/reference, mark it unverified instead of inventing an API.

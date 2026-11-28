@@ -411,4 +411,4 @@ mbc_master_create_tcp(&cfg, &master_handle);
 - Kconfig / configuration reference → `resources/config_reference.md`
 - Consolidated pitfalls → `resources/pitfalls.md`
 - Example project index → `resources/example_list.md`
-- Source repo: `D:/esp-skill/espressif-repos/esp-modbus` (docs in `docs/en/`, headers in `modbus/mb_controller/common/include/`, examples in `examples/`)
+- Source repo: `repos/esp-modbus` (docs in `docs/en/`, headers in `modbus/mb_controller/common/include/`, examples in `examples/`)

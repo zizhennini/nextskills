@@ -1,6 +1,6 @@
 # esp-modbus Configuration Reference
 
-All symbols below are defined in `espressif-repos/esp-modbus/Kconfig` under the menu **Modbus configuration**, set via `idf.py menuconfig` or `sdkconfig.defaults`. Example-level symbols (prefixed `CONFIG_MB_*`) come from each example's `main/Kconfig.projbuild`.
+All symbols below are defined in `repos/esp-modbus/Kconfig` under the menu **Modbus configuration**, set via `idf.py menuconfig` or `sdkconfig.defaults`. Example-level symbols (prefixed `CONFIG_MB_*`) come from each example's `main/Kconfig.projbuild`.
 
 ## Communication mode enable
 

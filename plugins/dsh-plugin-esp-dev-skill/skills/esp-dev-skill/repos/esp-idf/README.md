@@ -83,4 +83,4 @@ Apache-2.0（与 ESP-IDF 仓库一致）。
 
 ## 数据来源
 
-ESP-IDF 仓库本地副本：`D:/esp-skill/espressif-repos/esp-idf`（README、`docs/en/`、`examples/`、`components/*/include`）。
+ESP-IDF 仓库本地副本：`repos/esp-idf`（README、`docs/en/`、`examples/`、`components/*/include`）。

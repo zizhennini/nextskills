@@ -1,6 +1,6 @@
 # connectedhomeip — Example Index
 
-> 列出仓库 `examples/` 下真实示例目录（来源：`D:/esp-skill/espressif-repos/connectedhomeip/examples/`）。
+> 列出仓库 `examples/` 下真实示例目录（来源：`repos/connectedhomeip/examples/`）。
 > ESP32 支持列标记该示例是否含 `esp32/` 子目录（本仓库中真正可烧录到 ESP32/ESP32-C3 的示例）。
 
 ## 顶层示例（按目录）

@@ -29,7 +29,7 @@
 或直接指向本目录：
 
 ```
-D:/esp-skill/skills/connectedhomeip-skill/
+/path/to/skills/connectedhomeip-skill/
 ```
 
 安装后，Agent 在遇到 "Matter"、"CHIP"、"connectedhomeip"、"chip-tool"、"配网"、"cluster" 等触发词时会自动加载本 Skill。

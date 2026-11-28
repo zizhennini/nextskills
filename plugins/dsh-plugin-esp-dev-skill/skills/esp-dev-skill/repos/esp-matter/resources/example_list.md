@@ -1,6 +1,6 @@
 # esp-matter 示例工程索引（真实路径）
 
-> 路径均相对 `D:/esp-skill/espressif-repos/esp-matter/examples/`。描述取自各示例的 `README.md` 首行。
+> 路径均相对 `repos/esp-matter/examples/`。描述取自各示例的 `README.md` 首行。
 
 | 示例路径 | 说明 |
 |---|---|

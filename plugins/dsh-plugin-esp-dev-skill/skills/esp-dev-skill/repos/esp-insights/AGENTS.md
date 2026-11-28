@@ -154,7 +154,7 @@ idf.py -p <serial-port> erase_flash flash monitor
 - [ ] 上传 `build/<project>-<ver>.zip` 到仪表盘 Firmware Images（用于 rodata 交叉引用）
 
 ## Do Not Modify
-- `D:/esp-skill/espressif-repos/esp-insights/components/**` — 仓库源码（含各组件 `include/` 头文件、`Kconfig`、`src/`）
+- `repos/esp-insights/components/**` — 仓库源码（含各组件 `include/` 头文件、`Kconfig`、`src/`）
 - 仓库 `examples/` 与 `unit_test_app/` — 仅作参考/拷贝起点，勿原地改
 - `SKILL.md` frontmatter — Skill 元数据
 - 本 skill 的 `resources/` 文档应与头文件保持一致；如仓库升级，需同步核对 `esp_insights.h` 等真实签名

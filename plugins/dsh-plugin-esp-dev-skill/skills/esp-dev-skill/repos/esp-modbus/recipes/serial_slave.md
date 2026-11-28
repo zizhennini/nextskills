@@ -18,8 +18,8 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/` |
-| 共享参数组件 | `espressif-repos/esp-modbus/examples/mb_example_common/`（`holding_reg_params_t` 等） |
+| 参考示例 | `repos/esp-modbus/examples/serial/mb_serial_slave/` |
+| 共享参数组件 | `repos/esp-modbus/examples/mb_example_common/`（`holding_reg_params_t` 等） |
 | Kconfig | `CONFIG_FMB_COMM_MODE_RTU_EN=y`（或 `CONFIG_FMB_COMM_MODE_ASCII_EN=y`）；`CONFIG_MB_SLAVE_ADDR=1`；`CONFIG_MB_UART_*` |
 | 硬件 | RS485 收发器，TX/RX/RTS 引脚按 `CONFIG_MB_UART_TXD/RXD/RTS` 接线 |
 
@@ -173,8 +173,8 @@ ESP_ERROR_CHECK(mbc_slave_delete(mbc_slave_handle));
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/Kconfig.projbuild`
-- `espressif-repos/esp-modbus/docs/en/slave_api_overview.rst`
-- `espressif-repos/esp-modbus/docs/en/port_initialization.rst`
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/Kconfig.projbuild`
+- `repos/esp-modbus/docs/en/slave_api_overview.rst`
+- `repos/esp-modbus/docs/en/port_initialization.rst`
 - `resources/api_reference.md`、`resources/config_reference.md`

@@ -1,6 +1,6 @@
 # esp-detection API Quick Reference
 
-> 所有签名均来自仓库源码（`D:/esp-skill/espressif-repos/esp-detection/`）。未在源码出现的 API 一律不列出。
+> 所有签名均来自仓库源码（`repos/esp-detection/`）。未在源码出现的 API 一律不列出。
 
 ## Python — 训练 / 导出 / 量化
 

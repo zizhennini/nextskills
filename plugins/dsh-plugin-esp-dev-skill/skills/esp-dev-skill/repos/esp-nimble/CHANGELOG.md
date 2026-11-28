@@ -33,4 +33,4 @@
 - `CHANGELOG.md`：本文件。
 
 ### 来源
-- 全部内容基于 `D:/esp-skill/espressif-repos/esp-nimble` 的 `docs/`（index.rst、ble_setup/、ble_hs/、ble_sec.rst、mesh/）、`nimble/host/include/host/` 头文件与 `apps/` 示例（bleprph、blecent、blehr、scanner、advertiser、ext_advertiser、blemesh 等）。
+- 全部内容基于 `repos/esp-nimble` 的 `docs/`（index.rst、ble_setup/、ble_hs/、ble_sec.rst、mesh/）、`nimble/host/include/host/` 头文件与 `apps/` 示例（bleprph、blecent、blehr、scanner、advertiser、ext_advertiser、blemesh 等）。

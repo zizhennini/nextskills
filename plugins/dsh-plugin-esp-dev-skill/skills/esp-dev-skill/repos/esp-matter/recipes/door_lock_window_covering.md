@@ -95,7 +95,7 @@ cluster_t *cluster = window_covering::create(endpoint, &wc_cfg, CLUSTER_FLAG_SER
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/door_lock/`（门锁示例）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Defining your own data model（window_covering / pump 构造参数）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`door_lock` / `window_covering_device`）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_attribute_impl.h`（`cluster::door_lock::attribute` / `cluster::window_covering::attribute`）
+- `repos/esp-matter/examples/door_lock/`（门锁示例）
+- `repos/esp-matter/docs/en/developing.rst` — Defining your own data model（window_covering / pump 构造参数）
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`door_lock` / `window_covering_device`）
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_attribute_impl.h`（`cluster::door_lock::attribute` / `cluster::window_covering::attribute`）

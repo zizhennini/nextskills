@@ -194,10 +194,10 @@ idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.ram_optimiza
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/optimizations.rst` — 每项优化的 measured before/after 表（esp32h2 + esp32c3 / light）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/sdkconfig.defaults.ram_optimization` + `examples/controller/main/linker.lf` — SPIRAM + BSS 外置实战
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/sdkconfig.defaults.otbr` — OTBR 默认启用 RAM 优化
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/` — 基准测量工程
-- `D:/esp-skill/espressif-repos/esp-matter/examples/multiple_on_off_plugin_units/` — 多 endpoint 内存参考
+- `repos/esp-matter/docs/en/optimizations.rst` — 每项优化的 measured before/after 表（esp32h2 + esp32c3 / light）
+- `repos/esp-matter/examples/controller/sdkconfig.defaults.ram_optimization` + `examples/controller/main/linker.lf` — SPIRAM + BSS 外置实战
+- `repos/esp-matter/examples/controller/sdkconfig.defaults.otbr` — OTBR 默认启用 RAM 优化
+- `repos/esp-matter/examples/light/` — 基准测量工程
+- `repos/esp-matter/examples/multiple_on_off_plugin_units/` — 多 endpoint 内存参考
 - ESP-IDF 性能指南：`ram-usage` / `size` / `speed`（链接见 `optimizations.rst` 末尾）
 - ESP-IoT-Solution `cmake_utilities` gcc 文档 — LTO 启用与示例

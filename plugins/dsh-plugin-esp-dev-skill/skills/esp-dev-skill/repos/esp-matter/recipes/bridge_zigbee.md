@@ -81,8 +81,8 @@ matter esp bridge add <parent_endpoint_id> <device_type_id>
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/bridge_apps/zigbee_bridge/main/app_main.cpp`（`aggregator::create`、`app_bridge_initialize`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/common/app_bridge/`（桥接框架）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/bridge_apps/blemesh_bridge/`、`esp-now_bridge_light/`、`esp_rainmaker_bridge/`、`bridge_cli/`
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Device console（`matter esp bridge`）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`aggregator` / `bridged_node`）
+- `repos/esp-matter/examples/bridge_apps/zigbee_bridge/main/app_main.cpp`（`aggregator::create`、`app_bridge_initialize`）
+- `repos/esp-matter/examples/common/app_bridge/`（桥接框架）
+- `repos/esp-matter/examples/bridge_apps/blemesh_bridge/`、`esp-now_bridge_light/`、`esp_rainmaker_bridge/`、`bridge_cli/`
+- `repos/esp-matter/docs/en/developing.rst` — Device console（`matter esp bridge`）
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`aggregator` / `bridged_node`）

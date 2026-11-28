@@ -20,7 +20,7 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/`（从站侧设置）；`espressif-repos/esp-modbus/examples/serial/mb_serial_master/`（主站侧读回） |
+| 参考示例 | `repos/esp-modbus/examples/serial/mb_serial_slave/`（从站侧设置）；`repos/esp-modbus/examples/serial/mb_serial_master/`（主站侧读回） |
 | Kconfig | `CONFIG_FMB_CONTROLLER_SLAVE_ID_SUPPORT=y`（启用 FC 0x11 支持，默认开启）；`CONFIG_FMB_CONTROLLER_SLAVE_ID=0x00112233`（默认短 ID，可被覆盖）；`CONFIG_FMB_CONTROLLER_SLAVE_ID_MAX_SIZE`（厂商数据最大字节数） |
 | 协议栈状态 | 调用 `mbc_set_slave_id` 前，从站对象必须已通过 `mbc_slave_create_serial` / `mbc_slave_create_tcp` 创建；建议在 `mbc_slave_start` 之后调用，以便同时上报真实的运行状态 |
 | 互配主站 | 主站通过 `mbc_master_send_request` 以 `.command = 0x11` 读取；主站侧用法见 `recipes/serial_master.md` 第 6 节 |
@@ -191,10 +191,10 @@ mbc_master_send_request(master_handle, &req, &info_buf[0]);
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`（`INIT_DEV_ID` 宏与 `mbc_set_slave_id` 调用）
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`（主站 FC 0x11 读回）
-- `espressif-repos/esp-modbus/docs/en/slave_api_overview.rst`（`mbc_set_slave_id` / `mbc_get_slave_id` 文档与示例）
-- `espressif-repos/esp-modbus/docs/en/master_api_overview.rst`
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_slave.h`（函数签名）
-- `espressif-repos/esp-modbus/modbus/mb_objects/include/mb_config.h`（`MB_FUNC_OTHER_REP_SLAVEID_ENABLED` / `MB_FUNC_OTHER_REP_SLAVEID_BUF`）
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`（`INIT_DEV_ID` 宏与 `mbc_set_slave_id` 调用）
+- `repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`（主站 FC 0x11 读回）
+- `repos/esp-modbus/docs/en/slave_api_overview.rst`（`mbc_set_slave_id` / `mbc_get_slave_id` 文档与示例）
+- `repos/esp-modbus/docs/en/master_api_overview.rst`
+- `repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_slave.h`（函数签名）
+- `repos/esp-modbus/modbus/mb_objects/include/mb_config.h`（`MB_FUNC_OTHER_REP_SLAVEID_ENABLED` / `MB_FUNC_OTHER_REP_SLAVEID_BUF`）
 - `recipes/serial_slave.md`、`recipes/serial_master.md`

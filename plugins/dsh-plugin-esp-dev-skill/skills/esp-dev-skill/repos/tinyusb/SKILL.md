@@ -375,4 +375,4 @@ cd examples/device/cdc_msc && cmake -DBOARD=stm32h743eval -B build && cmake --bu
 - 配置宏/选项速查 → `resources/config_reference.md`
 - 高频陷阱汇总 → `resources/pitfalls.md`
 - 真实示例索引 → `resources/example_list.md`
-- 仓库原始文档 → `D:/esp-skill/espressif-repos/tinyusb/docs/`（getting_started.rst、integration.rst、reference/）
+- 仓库原始文档 → `repos/tinyusb/docs/`（getting_started.rst、integration.rst、reference/）

@@ -21,7 +21,7 @@
 | 芯片 | `SOC_ECDSA_SUPPORTED` |
 | 私钥类型 | 分区中私钥 TLV flags 标记为 `ESP_SECURE_CERT_TLV_FLAG_KEY_ECDSA_PERIPHERAL` |
 | 格式 | TLV（`get_priv_key_type` 仅 TLV 可用，未启用 `SUPPORT_LEGACY_FORMATS`） |
-| 参考示例 | `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_priv_key_validity`） |
+| 参考示例 | `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_priv_key_validity`） |
 
 ## 分步说明
 
@@ -124,6 +124,6 @@ psa_destroy_key(priv_key_id);
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_read.h`（`key_type_t` / `get_priv_key_type` / `get_priv_key_efuse_id`）
-- `espressif-repos/esp_secure_cert_mgr/private_include/esp_secure_cert_tlv_private.h`（`ESP_SECURE_CERT_TLV_FLAG_KEY_ECDSA_PERIPHERAL`）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_priv_key_validity`，含 IDF/PSA 分支）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_read.h`（`key_type_t` / `get_priv_key_type` / `get_priv_key_efuse_id`）
+- `repos/esp_secure_cert_mgr/private_include/esp_secure_cert_tlv_private.h`（`ESP_SECURE_CERT_TLV_FLAG_KEY_ECDSA_PERIPHERAL`）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_priv_key_validity`，含 IDF/PSA 分支）

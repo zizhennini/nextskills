@@ -209,5 +209,5 @@ The examples deliberately raise verbosity for the stack's own tags and silence t
 
 ## Do Not Modify
 
-- The esp-modbus library source under `espressif-repos/esp-modbus/modbus/` — treat it as a read-only component; configure behaviour only through Kconfig and the documented `mbc_*` API.
+- The esp-modbus library source under `repos/esp-modbus/modbus/` — treat it as a read-only component; configure behaviour only through Kconfig and the documented `mbc_*` API.
 - `SKILL.md` frontmatter (skill metadata).

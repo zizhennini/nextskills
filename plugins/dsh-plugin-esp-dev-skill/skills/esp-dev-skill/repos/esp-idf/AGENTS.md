@@ -174,6 +174,6 @@ static void IRAM_ATTR gpio_isr_handler(void *arg)
 
 ## Do Not Modify
 
-- ESP-IDF 仓库源码 `D:/esp-skill/espressif-repos/esp-idf/components/`、`tools/` —— 仅作参考与复制样例来源，不要就地修改。
+- ESP-IDF 仓库源码 `repos/esp-idf/components/`、`tools/` —— 仅作参考与复制样例来源，不要就地修改。
 - 本 skill 的 `resources/` —— API 文档来源，保持与仓库一致。
 - `SKILL.md` front matter —— 技能元数据，勿擅改。

@@ -1,6 +1,6 @@
 # esp-protocols 真实 Example 索引
 
-> 以下路径均为仓库内真实存在的 example 目录（相对 `components/`）。每个 example 可作为改造起点。路径可加前缀 `D:/esp-skill/espressif-repos/esp-protocols/components/`。
+> 以下路径均为仓库内真实存在的 example 目录（相对 `components/`）。每个 example 可作为改造起点。路径可加前缀 `repos/esp-protocols/components/`。
 
 ## esp_modem
 

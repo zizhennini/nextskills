@@ -154,6 +154,6 @@ wav_encoder_close(wav_encoder);
 
 - `examples/chinese_tts/main/main.c` — 本 recipe 真实来源
 - `examples/chinese_tts/main/tts_urat.c` — UART ringbuf 任务
-- `espressif-repos/esp-sr/esp-tts/esp_tts_chinese/include/esp_tts.h` — `esp_tts_create/parse_chinese`
-- `espressif-repos/esp-sr/esp-tts/esp_tts_chinese/include/esp_tts_player.h` — `esp_tts_stream_play/stream_reset`
-- `espressif-repos/esp-skainet/components/hardware_driver/include/esp_board_init.h` — `esp_audio_play`
+- `repos/esp-sr/esp-tts/esp_tts_chinese/include/esp_tts.h` — `esp_tts_create/parse_chinese`
+- `repos/esp-sr/esp-tts/esp_tts_chinese/include/esp_tts_player.h` — `esp_tts_stream_play/stream_reset`
+- `repos/esp-skainet/components/hardware_driver/include/esp_board_init.h` — `esp_audio_play`

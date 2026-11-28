@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to this **Skill** (not the upstream esp-insights repo) are documented here.
-Upstream repo history lives at `D:/esp-skill/espressif-repos/esp-insights/CHANGELOG.md`.
+Upstream repo history lives at `repos/esp-insights/CHANGELOG.md`.
 
 ## [1.0.0] - 2026-06-18
 
@@ -30,5 +30,5 @@ Initial release of `esp-insights-skill`.
 - `CHANGELOG.md` — this file.
 
 ### Grounding
-- All function names, structs, typedefs, macros, enums, Kconfig symbols, file paths, and code snippets sourced from `D:/esp-skill/espressif-repos/esp-insights`: `components/*/include/*.h`, `components/*/Kconfig`, `components/*/idf_component.yml`, `examples/*/`, `README.md`, `FEATURES.md`, `CHANGELOG.md`, `docs/en/*.rst`.
+- All function names, structs, typedefs, macros, enums, Kconfig symbols, file paths, and code snippets sourced from `repos/esp-insights`: `components/*/include/*.h`, `components/*/Kconfig`, `components/*/idf_component.yml`, `examples/*/`, `README.md`, `FEATURES.md`, `CHANGELOG.md`, `docs/en/*.rst`.
 - No fabricated APIs. Where the repo is thin (e.g., Flash data store is documented as unsupported), the skill states that rather than inventing usage.

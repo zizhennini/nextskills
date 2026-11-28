@@ -27,7 +27,7 @@ cp -r esp-brookesia-skill  <your-project>/.claude/skills/
 cp -r esp-brookesia-skill  ~/.claude/skills/
 ```
 
-也可直接在 `D:/esp-skill/skills/esp-brookesia-skill/` 原地使用。
+也可直接在 `/path/to/skills/esp-brookesia-skill/` 原地使用。
 
 ## 目录结构
 

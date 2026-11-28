@@ -6,6 +6,8 @@ Espressif 全生态统一 AI 技能。把 **41 个** ESP 框架/SDK 仓库的开
 
 支持芯片：ESP32、ESP32-S2/S3、ESP32-C2/C3/C5/C6/C61、ESP32-H2/H4/H21、ESP32-P4、ESP8266。
 
+**版本基线**：ESP-IDF 5.x（内容用 v5.5.5 核对）、Arduino-ESP32 core 3.x、ESP8266 RTOS SDK v3.x。内容不绑定单一版本，也不会替你猜版本：`esp_driver_*` 组件名需 IDF **5.3+**、新 I2C 主机 API 需 **5.2+**。版本分界、最低版本表与取证步骤见 [`resources/version_matrix.md`](resources/version_matrix.md)。
+
 ## 功能特性
 
 - 基于 41 个 Espressif 官方仓库的真实文档与源码

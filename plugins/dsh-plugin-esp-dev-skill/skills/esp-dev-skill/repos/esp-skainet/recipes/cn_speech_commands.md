@@ -170,5 +170,5 @@ void feed_Task(void *arg)
 - `examples/cn_speech_commands_recognition/main/main.c` — 本 recipe 真实来源
 - `examples/cn_speech_commands_recognition/main/speech_commands_action.c` — 命令命中后播放提示音
 - `examples/cn_speech_commands_recognition/README.md` — 修改命令词说明
-- `espressif-repos/esp-sr/include/esp32s3/esp_mn_iface.h` — `esp_mn_state_t`、`esp_mn_results_t`
-- `espressif-repos/esp-sr/Kconfig.projbuild` — `SR_MN_CN_MULTINET7_QUANT` 等模型选择
+- `repos/esp-sr/include/esp32s3/esp_mn_iface.h` — `esp_mn_state_t`、`esp_mn_results_t`
+- `repos/esp-sr/Kconfig.projbuild` — `SR_MN_CN_MULTINET7_QUANT` 等模型选择

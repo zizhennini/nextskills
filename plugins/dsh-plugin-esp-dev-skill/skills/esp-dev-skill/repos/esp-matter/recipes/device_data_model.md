@@ -151,9 +151,9 @@ attribute::set_deferred_persistence(cur);
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Developing your Product / Defining your own data model
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_main.cpp`
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/esp_matter_data_model.h`
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_cluster_impl.h`
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_attribute_impl.h`
+- `repos/esp-matter/docs/en/developing.rst` — Developing your Product / Defining your own data model
+- `repos/esp-matter/examples/light/main/app_main.cpp`
+- `repos/esp-matter/components/esp_matter/data_model/esp_matter_data_model.h`
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_cluster_impl.h`
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_attribute_impl.h`

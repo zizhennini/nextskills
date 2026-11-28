@@ -1,6 +1,6 @@
 # ESP-BIST Examples & Samples Index
 
-Real paths under the upstream repo (`D:/esp-skill/espressif-repos/esp-bist/`).
+Real paths under the upstream repo (`repos/esp-bist/`).
 Use these as starting points; do not fabricate example names.
 
 ## Samples (full integration)

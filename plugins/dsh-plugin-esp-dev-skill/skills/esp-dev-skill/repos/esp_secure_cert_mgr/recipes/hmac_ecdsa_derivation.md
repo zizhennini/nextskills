@@ -22,7 +22,7 @@
 | eFuse | 已烧入 purpose=`ESP_EFUSE_KEY_PURPOSE_HMAC_UP` 的密钥 block（或用 `derive_hmac_ecdsa_key` 一次性生成并烧录） |
 | IDF 版本 | >= 5.3（写入 API） |
 | 头文件 | `esp_secure_cert_write.h`、`esp_secure_cert_crypto.h`、`esp_random.h` |
-| 参考文档 | `espressif-repos/esp_secure_cert_mgr/docs/write_support.md`、`docs/format.md` |
+| 参考文档 | `repos/esp_secure_cert_mgr/docs/write_support.md`、`docs/format.md` |
 
 ## 分步说明
 
@@ -101,8 +101,8 @@ if (err == ESP_OK) {
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_write.h`（`append_tlv_with_hmac_ecdsa_derivation` / `append_tlv_with_hmac_encryption` / `derive_hmac_ecdsa_key`）
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_crypto.h`（`esp_pbkdf2_hmac_sha256` / `esp_secure_cert_validate_ecdsa_key` / `esp_secure_cert_calc_public_key`）
-- `espressif-repos/esp_secure_cert_mgr/private_include/esp_secure_cert_tlv_private.h`（迭代数 / 派生尺寸常量）
-- `espressif-repos/esp_secure_cert_mgr/docs/write_support.md`（HMAC-ECDSA 派生流程图）
-- `espressif-repos/esp_secure_cert_mgr/docs/format.md`（"TLV storage algorithms"）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_write.h`（`append_tlv_with_hmac_ecdsa_derivation` / `append_tlv_with_hmac_encryption` / `derive_hmac_ecdsa_key`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_crypto.h`（`esp_pbkdf2_hmac_sha256` / `esp_secure_cert_validate_ecdsa_key` / `esp_secure_cert_calc_public_key`）
+- `repos/esp_secure_cert_mgr/private_include/esp_secure_cert_tlv_private.h`（迭代数 / 派生尺寸常量）
+- `repos/esp_secure_cert_mgr/docs/write_support.md`（HMAC-ECDSA 派生流程图）
+- `repos/esp_secure_cert_mgr/docs/format.md`（"TLV storage algorithms"）

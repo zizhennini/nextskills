@@ -68,6 +68,6 @@
 ### Grounding
 
 所有函数名、结构体、宏、Kconfig 选项、文件路径、代码片段均取自：
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/`（`index.rst`、`developing.rst`、`controller.rst`、`app_guide.rst`、`production.rst`、`api-reference/`）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/`（`esp_matter_core.h`、`esp_matter_ota.h`、`esp_matter_identify.h`、`Kconfig`，及 `data_model/` 下的 `esp_matter_data_model.h` 与 `legacy/*_impl.h`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/`（`light`、`light_switch`、`sensors`、`door_lock`、`bridge_apps`、`ota_provider` 等的 `app_main.cpp` / `README.md`）
+- `repos/esp-matter/docs/en/`（`index.rst`、`developing.rst`、`controller.rst`、`app_guide.rst`、`production.rst`、`api-reference/`）
+- `repos/esp-matter/components/esp_matter/`（`esp_matter_core.h`、`esp_matter_ota.h`、`esp_matter_identify.h`、`Kconfig`，及 `data_model/` 下的 `esp_matter_data_model.h` 与 `legacy/*_impl.h`）
+- `repos/esp-matter/examples/`（`light`、`light_switch`、`sensors`、`door_lock`、`bridge_apps`、`ota_provider` 等的 `app_main.cpp` / `README.md`）

@@ -137,5 +137,5 @@ int main(void)
 - `examples/event/maincore/main/app_main.c` — create/bind/notify/wait 完整流程
 - `examples/event/subcore/main/main.c` — bare-metal poll/notify
 - `examples/rpmsg_send_recv/common/event.h` — `EVENT_SUBCORE_READY` 定义
-- `espressif-repos/esp-amp/docs/event.md`
-- `espressif-repos/esp-amp/components/esp_amp/include/esp_amp_event.h`
+- `repos/esp-amp/docs/event.md`
+- `repos/esp-amp/components/esp_amp/include/esp_amp_event.h`

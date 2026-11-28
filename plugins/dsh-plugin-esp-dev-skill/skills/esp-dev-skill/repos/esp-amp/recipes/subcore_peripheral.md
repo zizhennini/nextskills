@@ -16,7 +16,7 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考文档 | `espressif-repos/esp-amp/docs/peripheral.md` |
+| 参考文档 | `repos/esp-amp/docs/peripheral.md` |
 | 外设能力 | 见下表（来自官方文档） |
 
 ## 分步说明
@@ -98,6 +98,6 @@ void lp_gpio_toggle(void)
 
 ## 参考
 
-- `espressif-repos/esp-amp/docs/peripheral.md`
+- `repos/esp-amp/docs/peripheral.md`
 - ESP-IDF ULP LP Core 文档（C6/C5）
 - ESP-IDF hal 组件 `components/hal/<target>/include/hal/<peripheral>_ll.h`

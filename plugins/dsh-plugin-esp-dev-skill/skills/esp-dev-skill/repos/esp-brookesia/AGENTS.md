@@ -180,6 +180,6 @@ public:
 
 ## Do Not Modify
 
-- 仓库源码目录 `D:/esp-skill/espressif-repos/esp-brookesia/` 下的所有文件（只读参考，改动不要提交）
+- 仓库源码目录 `repos/esp-brookesia/` 下的所有文件（只读参考，改动不要提交）
 - 本 Skill 的 `SKILL.md` frontmatter（Skill 元数据）
 - `resources/` 是文档速查，如需更正应基于仓库 `docs/` 重新核对

@@ -2,7 +2,7 @@
 
 ## [1.0.0] - 2026-06-18
 
-初始版本。面向 ESP-IDF `esp_secure_cert_mgr` 组件的 AI Skill，全部内容基于仓库 `D:/esp-skill/espressif-repos/esp_secure_cert_mgr/` 的真实文档与代码。
+初始版本。面向 ESP-IDF `esp_secure_cert_mgr` 组件的 AI Skill，全部内容基于仓库 `repos/esp_secure_cert_mgr/` 的真实文档与代码。
 
 ### Added
 - `SKILL.md`：核心原则（12 条）、When to Use、10 个 recipe 索引、分区格式/TLV 类型/partitions.csv 参考表、13 条 Critical Pitfalls（含 WRONG/CORRECT 代码）、执行工作流、失败策略。

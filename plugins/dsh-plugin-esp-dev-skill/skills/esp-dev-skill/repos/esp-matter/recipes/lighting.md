@@ -160,8 +160,8 @@ app_driver_light_set_defaults(light_endpoint_id);   // 读数据库当前值，�
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_main.cpp`
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_driver.cpp`
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_priv.h`
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`on_off_light` / `dimmable_light` / `color_temperature_light` / `extended_color_light`）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Building a Color Temperature Lightbulb
+- `repos/esp-matter/examples/light/main/app_main.cpp`
+- `repos/esp-matter/examples/light/main/app_driver.cpp`
+- `repos/esp-matter/examples/light/main/app_priv.h`
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`on_off_light` / `dimmable_light` / `color_temperature_light` / `extended_color_light`）
+- `repos/esp-matter/docs/en/developing.rst` — Building a Color Temperature Lightbulb

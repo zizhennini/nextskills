@@ -1,6 +1,6 @@
 # arduino-esp32 仓库示例索引
 
-> 所有路径相对于仓库根 `D:/esp-skill/espressif-repos/arduino-esp32/`。仅列举真实存在的示例（取自 `libraries/*/examples/` 与 `libraries/ESP32/examples/`）。
+> 所有路径相对于仓库根 `repos/arduino-esp32/`。仅列举真实存在的示例（取自 `libraries/*/examples/` 与 `libraries/ESP32/examples/`）。
 
 ## 核心 ESP32 库示例（`libraries/ESP32/examples/`）
 

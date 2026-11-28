@@ -6,6 +6,8 @@ Unified AI Skill for the entire Espressif ecosystem. Aggregates development know
 
 Supported chips: ESP32, ESP32-S2/S3, ESP32-C2/C3/C5/C6/C61, ESP32-H2/H4/H21, ESP32-P4, ESP8266.
 
+**Version baseline**: ESP-IDF 5.x (content verified on v5.5.5), Arduino-ESP32 core 3.x, ESP8266 RTOS SDK v3.x. The content is not pinned to a single release and will not guess one: `esp_driver_*` component names need IDF **5.3+**, and the redesigned I2C master API needs **5.2+**. Version floors, breakpoints, and the version-confirmation steps live in [`resources/version_matrix.md`](resources/version_matrix.md).
+
 ## Features
 
 - Based on real documentation and source code from 41 Espressif official repositories

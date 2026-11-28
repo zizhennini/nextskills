@@ -166,4 +166,4 @@ ESP-IDF 项目通过 IDF 自带 `tinyusb` 组件管理（非本仓库直接 make
 - `src/` — TinyUSB 栈核心源码（如需自定义类驱动，用 `usbd_app_driver_get_cb()` / `usbh_app_driver_get_cb()` 注入，不改栈源码）
 - `hw/mcu/` — 第三方 MCU 驱动（由 `get_deps.py` 管理）
 - `SKILL.md` frontmatter — Skill 元数据
-- 真实仓库源码路径 `D:/esp-skill/espressif-repos/tinyusb/` — 仅作只读引用来源
+- 真实仓库源码路径 `repos/tinyusb/` — 仅作只读引用来源

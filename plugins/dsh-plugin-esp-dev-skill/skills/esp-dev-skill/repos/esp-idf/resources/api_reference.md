@@ -1,6 +1,6 @@
 # ESP-IDF API 速查（按模块）
 
-> 所有签名取自 ESP-IDF 仓库 `components/*/include`。版本对应仓库 `D:/esp-skill/espressif-repos/esp-idf`。
+> 所有签名取自 ESP-IDF 仓库 `components/*/include`，整理基准为 **ESP-IDF v5.5.x**（`repos/esp-idf` 是快照）。你的工程版本不同时，以你的 `components/*/include` 与 `sdkconfig` 为准；`esp_driver_*` 组件名需 5.3+、新 I2C 主机 API 需 5.2+，版本分界见技能根目录 `resources/version_matrix.md`。
 
 ## 系统 / 日志
 

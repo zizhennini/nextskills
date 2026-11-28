@@ -404,4 +404,4 @@ idf.py -p /dev/ttyUSB0 erase_flash
 - Configuration reference → `resources/config_reference.md`
 - Consolidated pitfalls → `resources/pitfalls.md`
 - Example index → `resources/example_list.md`
-- 仓库本体 → `D:/esp-skill/espressif-repos/connectedhomeip`
+- 仓库本体 → `repos/connectedhomeip`

@@ -1,6 +1,6 @@
 # ESP-AMP API 速查（按组件分组）
 
-> 所有签名来自 `espressif-repos/esp-amp/components/esp_amp/include/*.h` 与 `port/include/*.h`、`system/include/esp_amp_system.h`。`#include "esp_amp.h"` 即聚合所有组件头（maincore 额外含 `esp_amp_system.h`，由 `IS_MAIN_CORE` 控制）。
+> 所有签名来自 `repos/esp-amp/components/esp_amp/include/*.h` 与 `port/include/*.h`、`system/include/esp_amp_system.h`。`#include "esp_amp.h"` 即聚合所有组件头（maincore 额外含 `esp_amp_system.h`，由 `IS_MAIN_CORE` 控制）。
 
 ## 初始化（顶层）
 

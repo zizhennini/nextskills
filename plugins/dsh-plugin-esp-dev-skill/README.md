@@ -28,6 +28,8 @@ skills/esp-dev-skill/
 
 模型只看到技能名、描述与正文；41 个仓库的正文在需要时才由模型读取。
 
+**版本基线**：ESP-IDF 5.x（内容用 v5.5.5 核对）、Arduino-ESP32 core 3.x、ESP8266 RTOS SDK v3.x。技能不绑定单一 IDF 版本，也不替你猜版本——`esp_driver_*` 组件名需 IDF **5.3+**、新 I2C 主机 API 需 **5.2+**，其余分界见技能内 `resources/version_matrix.md`。`SKILL.md` 的 **Version Check** 章节要求动手前先取证工具链与工程版本。
+
 覆盖范围：
 
 - 核心框架：ESP-IDF、Arduino-ESP32、ESP8266 RTOS SDK

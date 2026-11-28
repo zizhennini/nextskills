@@ -99,4 +99,4 @@ ESP_ERROR_CHECK(esp_amp_start_subcore());
 ## 参考
 
 - `examples/build_system/separate_build/` — separate build 完整示例（含手动 esptool 烧录步骤）
-- `espressif-repos/esp-amp/docs/build_system.md`
+- `repos/esp-amp/docs/build_system.md`

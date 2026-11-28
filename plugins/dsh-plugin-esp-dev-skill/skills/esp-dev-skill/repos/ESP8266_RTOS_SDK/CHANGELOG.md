@@ -19,7 +19,7 @@
 
 ### Grounding
 
-所有新增函数名、结构体、枚举、宏、Kconfig 符号、文件路径、代码片段均取自仓库 `D:/esp-skill/espressif-repos/ESP8266_RTOS_SDK` 的真实头文件（`components/esp8266/include/esp_sleep.h`、`components/esp_http_server/include/esp_http_server.h`、`components/mqtt/Kconfig`）、示例源码（`examples/protocols/mqtt/*`、`examples/protocols/sntp`、`examples/protocols/sockets/*`、`examples/protocols/http_server/*`、`examples/wifi/power_save`）与文档（`examples/protocols/*/README.md`、`docs/en/api-reference/system/sleep_modes.rst`），无臆造内容。esp-mqtt 配置结构体与 API 签名依据真实头文件 `D:/esp-skill/espressif-repos/esp-mqtt/include/mqtt_client.h`（736 行，完整 `esp_mqtt_client_config_t` 嵌套定义 + 全部 `esp_mqtt_client_*` 签名 + `esp_mqtt_event_id_t` / `esp_mqtt_error_codes_t`）校准，已替换 1.0.0 中"子模块未检出、按示例推导"的临时说明。
+所有新增函数名、结构体、枚举、宏、Kconfig 符号、文件路径、代码片段均取自仓库 `repos/ESP8266_RTOS_SDK` 的真实头文件（`components/esp8266/include/esp_sleep.h`、`components/esp_http_server/include/esp_http_server.h`、`components/mqtt/Kconfig`）、示例源码（`examples/protocols/mqtt/*`、`examples/protocols/sntp`、`examples/protocols/sockets/*`、`examples/protocols/http_server/*`、`examples/wifi/power_save`）与文档（`examples/protocols/*/README.md`、`docs/en/api-reference/system/sleep_modes.rst`），无臆造内容。esp-mqtt 配置结构体与 API 签名依据真实头文件 `repos/esp-mqtt/include/mqtt_client.h`（736 行，完整 `esp_mqtt_client_config_t` 嵌套定义 + 全部 `esp_mqtt_client_*` 签名 + `esp_mqtt_event_id_t` / `esp_mqtt_error_codes_t`）校准，已替换 1.0.0 中"子模块未检出、按示例推导"的临时说明。
 
 ## [1.0.0] - 2026-06-18
 
@@ -44,4 +44,4 @@
 
 ### Grounding
 
-所有函数名、结构体、枚举、宏、Kconfig 符号、文件路径、代码片段均取自仓库 `D:/esp-skill/espressif-repos/ESP8266_RTOS_SDK` 的真实头文件（`components/esp8266/include/`、`components/*/include/`）、文档（`docs/en/`）与示例（`examples/`），无臆造内容。
+所有函数名、结构体、枚举、宏、Kconfig 符号、文件路径、代码片段均取自仓库 `repos/ESP8266_RTOS_SDK` 的真实头文件（`components/esp8266/include/`、`components/*/include/`）、文档（`docs/en/`）与示例（`examples/`），无臆造内容。

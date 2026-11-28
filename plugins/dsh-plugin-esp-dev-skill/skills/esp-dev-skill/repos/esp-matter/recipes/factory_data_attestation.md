@@ -163,8 +163,8 @@ static_cast<ESP32FactoryDataProvider *>(dac_provider)->SetCertificationDeclarati
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Factory Data Providers / Using esp_secure_cert partition / Certification Declaration / Factory Partition
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/partitions.csv`（fctry 分区偏移 `0x3E0000`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_main.cpp`（`SetCertificationDeclaration` 用法）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/Kconfig`（四组 Provider `choice`）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/production.rst`（生产考量）
+- `repos/esp-matter/docs/en/developing.rst` — Factory Data Providers / Using esp_secure_cert partition / Certification Declaration / Factory Partition
+- `repos/esp-matter/examples/light/partitions.csv`（fctry 分区偏移 `0x3E0000`）
+- `repos/esp-matter/examples/light/main/app_main.cpp`（`SetCertificationDeclaration` 用法）
+- `repos/esp-matter/components/esp_matter/Kconfig`（四组 Provider `choice`）
+- `repos/esp-matter/docs/en/production.rst`（生产考量）

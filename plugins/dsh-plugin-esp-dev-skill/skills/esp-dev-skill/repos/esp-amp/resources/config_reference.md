@@ -1,6 +1,6 @@
 # ESP-AMP 配置项速查（Kconfig）
 
-> 所有符号来自 `espressif-repos/esp-amp/components/esp_amp/Kconfig`。默认值与取值范围因目标芯片不同（已标注）。
+> 所有符号来自 `repos/esp-amp/components/esp_amp/Kconfig`。默认值与取值范围因目标芯片不同（已标注）。
 
 ## 总开关与 subcore 类型
 

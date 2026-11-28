@@ -239,11 +239,11 @@ idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults.otbr" set-target esp32s3 build
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/controller.rst` — 完整 controller/commissioner 文档（pairing / invoke / read / write / subscribe / group-settings / attestation / NOC issuer）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/main/app_main.cpp` — `matter_controller_client::init(112233, 1, 5580)` + `setup_commissioner()`
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/sdkconfig.defaults` / `sdkconfig.defaults.esp32s3` / `sdkconfig.defaults.otbr` / `sdkconfig.defaults.ram_optimization`
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/partitions.csv`（`paa_cert data spiffs 0x20000`）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/controller/README.md`（OTBR dataset init / ifconfig up / thread start / pairing ble-thread / invoke-cmd）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter_controller/Kconfig` — `ESP_MATTER_CONTROLLER_ENABLE` / `ESP_MATTER_COMMISSIONER_ENABLE` / trust store choice / creds issuer choice
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter_controller/core/esp_matter_controller_client.h` — `matter_controller_client::get_instance().init(...)` / `setup_commissioner()` / `unpair()`
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/utils/json_to_tlv/` — invoke-cmd / write-attr 的 DataType 枚举
+- `repos/esp-matter/docs/en/controller.rst` — 完整 controller/commissioner 文档（pairing / invoke / read / write / subscribe / group-settings / attestation / NOC issuer）
+- `repos/esp-matter/examples/controller/main/app_main.cpp` — `matter_controller_client::init(112233, 1, 5580)` + `setup_commissioner()`
+- `repos/esp-matter/examples/controller/sdkconfig.defaults` / `sdkconfig.defaults.esp32s3` / `sdkconfig.defaults.otbr` / `sdkconfig.defaults.ram_optimization`
+- `repos/esp-matter/examples/controller/partitions.csv`（`paa_cert data spiffs 0x20000`）
+- `repos/esp-matter/examples/controller/README.md`（OTBR dataset init / ifconfig up / thread start / pairing ble-thread / invoke-cmd）
+- `repos/esp-matter/components/esp_matter_controller/Kconfig` — `ESP_MATTER_CONTROLLER_ENABLE` / `ESP_MATTER_COMMISSIONER_ENABLE` / trust store choice / creds issuer choice
+- `repos/esp-matter/components/esp_matter_controller/core/esp_matter_controller_client.h` — `matter_controller_client::get_instance().init(...)` / `setup_commissioner()` / `unpair()`
+- `repos/esp-matter/components/esp_matter/utils/json_to_tlv/` — invoke-cmd / write-attr 的 DataType 枚举

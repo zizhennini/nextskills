@@ -117,7 +117,7 @@ matter esp bridge add <parent_endpoint_id> <device_type_id>
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Device console
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter_console/`（console 组件）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/optimizations.rst`（关闭 chip-shell 的优化收益）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/main/app_main.cpp`（console 注册代码）
+- `repos/esp-matter/docs/en/developing.rst` — Device console
+- `repos/esp-matter/components/esp_matter_console/`（console 组件）
+- `repos/esp-matter/docs/en/optimizations.rst`（关闭 chip-shell 的优化收益）
+- `repos/esp-matter/examples/light/main/app_main.cpp`（console 注册代码）

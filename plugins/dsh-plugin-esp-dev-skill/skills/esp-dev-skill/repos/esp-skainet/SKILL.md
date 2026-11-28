@@ -416,4 +416,4 @@ CONFIG_SR_MN_CN_MULTINET7_QUANT=y      # 中文命令词 MultiNet7
 - 配置项速查 → `resources/config_reference.md`
 - 陷阱汇总 → `resources/pitfalls.md`
 - 示例工程索引 → `resources/example_list.md`
-- 真实源码：`espressif-repos/esp-skainet/examples/` 与 `espressif-repos/esp-sr/include/esp32s3/`
+- 真实源码：`repos/esp-skainet/examples/` 与 `repos/esp-sr/include/esp32s3/`

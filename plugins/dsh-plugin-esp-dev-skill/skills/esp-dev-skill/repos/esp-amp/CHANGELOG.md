@@ -19,6 +19,6 @@
 
 ### Grounding
 
-- 所有 API、结构体、宏、Kconfig 符号、文件路径、代码片段均来自 `espressif-repos/esp-amp/` 的 `docs/`、`include/`、`Kconfig` 与 `examples/`。
+- 所有 API、结构体、宏、Kconfig 符号、文件路径、代码片段均来自 `repos/esp-amp/` 的 `docs/`、`include/`、`Kconfig` 与 `examples/`。
 - 目标芯片支持、IDF 版本要求来自 `README.md` 与各 example `README.md`。
 - 未在仓库中找到的内容一律省略，未做任何臆造。

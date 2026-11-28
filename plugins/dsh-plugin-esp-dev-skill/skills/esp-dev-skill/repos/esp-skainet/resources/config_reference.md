@@ -1,6 +1,6 @@
 # 配置项速查（Kconfig / sdkconfig / partitions）
 
-> 全部 Kconfig 符号取自 `espressif-repos/esp-sr/Kconfig.projbuild` 与 `espressif-repos/esp-skainet/components/hardware_driver/Kconfig.projbuild`。
+> 全部 Kconfig 符号取自 `repos/esp-sr/Kconfig.projbuild` 与 `repos/esp-skainet/components/hardware_driver/Kconfig.projbuild`。
 
 ## 1. 板子选择（hardware_driver / Audio Media HAL）
 

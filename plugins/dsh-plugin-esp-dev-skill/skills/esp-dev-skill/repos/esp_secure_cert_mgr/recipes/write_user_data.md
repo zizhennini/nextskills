@@ -21,7 +21,7 @@
 | IDF 版本 | >= 5.3（`ESP_SECURE_CERT_WRITE_SUPPORT` 已定义） |
 | 头文件 | `esp_secure_cert_write.h`、`esp_secure_cert_tlv_read.h`、`esp_secure_cert_tlv_config.h` |
 | 分区 | TLV 格式，可写 flash |
-| 参考示例 | `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`run_write_demo`） |
+| 参考示例 | `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`run_write_demo`） |
 
 > **警告**：写入会修改分区内容。生产设备务必先备份（见示例的 backup/restore 流程）。
 
@@ -125,7 +125,7 @@ esp_secure_cert_append_tlv_batch(entries,
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_write.h`（`append_tlv` / `append_tlv_batch` / `erase_partition` / `write_config_init`）
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_write_errors.h`
-- `espressif-repos/esp_secure_cert_mgr/docs/write_support.md`（写流程、并发、批量）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`run_write_demo`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_write.h`（`append_tlv` / `append_tlv_batch` / `erase_partition` / `write_config_init`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_write_errors.h`
+- `repos/esp_secure_cert_mgr/docs/write_support.md`（写流程、并发、批量）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`run_write_demo`）

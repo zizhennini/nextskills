@@ -23,7 +23,7 @@
 
 ### Grounding
 
-- 全部新 recipe 的函数、结构体、宏、Kconfig 符号、事件名均对照 ESP-IDF 仓库 `D:/esp-skill/espressif-repos/esp-idf` 的 `components/bt/host/bluedroid/api/include/api/*.h`、`components/bt/include/esp32/include/esp_bt.h`、`components/bt/esp_ble_mesh/api/*/include/*.h`、`components/esp_eth/include/*.h`、`examples/` 真实源码核对。
+- 全部新 recipe 的函数、结构体、宏、Kconfig 符号、事件名均对照 ESP-IDF 仓库 `repos/esp-idf` 的 `components/bt/host/bluedroid/api/include/api/*.h`、`components/bt/include/esp32/include/esp_bt.h`、`components/bt/esp_ble_mesh/api/*/include/*.h`、`components/esp_eth/include/*.h`、`examples/` 真实源码核对。
 - 经典蓝牙（SPP/A2DP/HFP）明确标注仅 esp32 双模支持（`SOC_BT_CLASSIC_SUPPORTED`）；BLE/BLE Mesh/Wi-Fi Mesh/以太网标注适用 SoC 范围。
 
 ## [1.0.0] - 2026-06-18
@@ -43,5 +43,5 @@
 
 ### Grounding
 
-- 全部 API、结构体、宏、Kconfig 选项、文件路径取自 ESP-IDF 仓库 `D:/esp-skill/espressif-repos/esp-idf` 的 `components/*/include`、`docs/en/`、`examples/` 与根 `Kconfig`。
+- 全部 API、结构体、宏、Kconfig 选项、文件路径取自 ESP-IDF 仓库 `repos/esp-idf` 的 `components/*/include`、`docs/en/`、`examples/` 与根 `Kconfig`。
 - 所有示例代码改编自仓库 `examples/` 真实工程（hello_world、blink、wifi/getting_started、peripherals/、storage/、system/ota、system/deep_sleep）。

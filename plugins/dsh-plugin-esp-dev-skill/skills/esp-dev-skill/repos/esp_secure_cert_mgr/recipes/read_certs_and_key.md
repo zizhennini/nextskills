@@ -21,7 +21,7 @@
 | 分区 | `partitions.csv` 含 `esp_secure_cert, 0x3F, , 0xD000, 0x2000, encrypted`（TLV 默认） |
 | 烧录 | 已用 `configure_esp_secure_cert.py` 生成并烧录 `esp_secure_cert.bin` |
 | Kconfig | DS 场景 `CONFIG_ESP_SECURE_CERT_DS_PERIPHERAL` 未启用（否则用 `get_priv_key` 编译不可见） |
-| 参考示例 | `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c` |
+| 参考示例 | `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c` |
 
 ## 分步说明
 
@@ -110,6 +110,6 @@ esp_tls_t *tls = esp_tls_conn_http_new("https://example.com", &cfg);
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_read.h`
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_read_existing_data`）
-- `espressif-repos/esp_secure_cert_mgr/README.md`
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_read.h`
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_read_existing_data`）
+- `repos/esp_secure_cert_mgr/README.md`

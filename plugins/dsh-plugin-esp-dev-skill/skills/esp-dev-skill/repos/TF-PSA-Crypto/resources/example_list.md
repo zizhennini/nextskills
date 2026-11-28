@@ -1,6 +1,6 @@
 # Example Programs in TF-PSA-Crypto
 
-All paths are relative to the repository root (`D:/esp-skill/espressif-repos/TF-PSA-Crypto/`). Sourced from `programs/README.md`, `programs/psa/CMakeLists.txt`, and `programs/test/CMakeLists.txt`. These are the authoritative starting points to copy when implementing a scenario.
+All paths are relative to the repository root (`repos/TF-PSA-Crypto/`). Sourced from `programs/README.md`, `programs/psa/CMakeLists.txt`, and `programs/test/CMakeLists.txt`. These are the authoritative starting points to copy when implementing a scenario.
 
 ## PSA API examples (`programs/psa/`)
 

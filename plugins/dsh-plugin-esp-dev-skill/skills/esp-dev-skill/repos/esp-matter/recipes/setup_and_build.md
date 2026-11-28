@@ -96,7 +96,7 @@ idf.py erase_flash flash monitor
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Getting the Repository / Building Applications / Flashing the Firmware
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/README.md`
-- `D:/esp-skill/espressif-repos/esp-matter/install.sh`、`export.sh`
-- `D:/esp-skill/espressif-repos/esp-matter/idf_component.yml`（声明依赖的 IDF 版本）
+- `repos/esp-matter/docs/en/developing.rst` — Getting the Repository / Building Applications / Flashing the Firmware
+- `repos/esp-matter/examples/light/README.md`
+- `repos/esp-matter/install.sh`、`export.sh`
+- `repos/esp-matter/idf_component.yml`（声明依赖的 IDF 版本）

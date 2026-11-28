@@ -1,6 +1,6 @@
 # TinyUSB 示例索引
 
-> 所有路径为真实仓库目录（相对 `D:/esp-skill/espressif-repos/tinyusb/`）。每个示例均含 `src/main.c`、`src/tusb_config.h`，设备侧另含 `src/usb_descriptors.c`。
+> 所有路径为真实仓库目录（相对 `repos/tinyusb/`）。每个示例均含 `src/main.c`、`src/tusb_config.h`，设备侧另含 `src/usb_descriptors.c`。
 
 ## 设备示例（examples/device/）
 

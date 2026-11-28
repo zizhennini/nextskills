@@ -49,7 +49,7 @@
 
 ### 依据来源
 
-- API/结构/枚举：`espressif-repos/esp-sr/include/esp32s3/*.h`、`esp-sr/src/include/model_path.h`、`esp-sr/src/include/esp_mn_speech_commands.h`、`esp-sr/esp-tts/esp_tts_chinese/include/*.h`
-- Kconfig：`espressif-repos/esp-sr/Kconfig.projbuild`、`esp-skainet/components/hardware_driver/Kconfig.projbuild`
+- API/结构/枚举：`repos/esp-sr/include/esp32s3/*.h`、`esp-sr/src/include/model_path.h`、`esp-sr/src/include/esp_mn_speech_commands.h`、`esp-sr/esp-tts/esp_tts_chinese/include/*.h`
+- Kconfig：`repos/esp-sr/Kconfig.projbuild`、`esp-skainet/components/hardware_driver/Kconfig.projbuild`
 - 代码示例：`esp-skainet/examples/*/main/main.c` 及 README
 - 板级 API：`esp-skainet/components/hardware_driver/include/esp_board_init.h`

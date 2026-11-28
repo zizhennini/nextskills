@@ -131,5 +131,5 @@ void app_main()
 ## 参考
 
 - `examples/direction_of_arrival/main/main.c` — 本 recipe 真实来源
-- `espressif-repos/esp-sr/include/esp32s3/esp_doa.h` — `doa_handle_t`、`esp_doa_create/process/destroy`
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_config.h` — `aec_init` 字段
+- `repos/esp-sr/include/esp32s3/esp_doa.h` — `doa_handle_t`、`esp_doa_create/process/destroy`
+- `repos/esp-sr/include/esp32s3/esp_afe_config.h` — `aec_init` 字段

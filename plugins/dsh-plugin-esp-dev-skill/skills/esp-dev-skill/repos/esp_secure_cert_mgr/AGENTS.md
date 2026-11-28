@@ -135,5 +135,5 @@ void app_main(void)
 
 ## Do Not Modify
 
-- `espressif-repos/esp_secure_cert_mgr/` 仓库源码（`include/`、`private_include/`、`srcs/`、`tools/`）——只读引用
+- `repos/esp_secure_cert_mgr/` 仓库源码（`include/`、`private_include/`、`srcs/`、`tools/`）——只读引用
 - `SKILL.md` 的 YAML frontmatter —— Skill 元数据

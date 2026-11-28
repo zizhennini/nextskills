@@ -143,7 +143,7 @@ afe_handle->print_pipeline(afe_data);   // 打印流水线，如 [input]->|AEC|-
 
 ## 参考
 
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_config.h` — `afe_config_t` 全字段、`afe_config_init/check/print/free`
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_sr_iface.h` — 运行时 enable/disable 方法表
+- `repos/esp-sr/include/esp32s3/esp_afe_config.h` — `afe_config_t` 全字段、`afe_config_init/check/print/free`
+- `repos/esp-sr/include/esp32s3/esp_afe_sr_iface.h` — 运行时 enable/disable 方法表
 - `examples/wake_word_detection/afe/main/main.c` — `afe_config_init` 真实用法
 - `examples/voice_activity_detection/main/main.c` — vad_mode / vad_min_speech_ms 调节示例

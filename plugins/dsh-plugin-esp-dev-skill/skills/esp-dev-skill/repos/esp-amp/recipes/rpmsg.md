@@ -164,5 +164,5 @@ esp_amp_rpmsg_sub_init_by_id(&dev2, vq, true, true, MY_SYSINFO_ID);
 
 - `examples/rpmsg_send_recv/maincore/main/app_main.c` — 中断/轮询双模式、多端点
 - `examples/rpmsg_send_recv/subcore/main/main.c` — subcore RPC 风格端点响应
-- `espressif-repos/esp-amp/docs/rpmsg.md`
-- `espressif-repos/esp-amp/components/esp_amp/include/esp_amp_rpmsg.h`
+- `repos/esp-amp/docs/rpmsg.md`
+- `repos/esp-amp/components/esp_amp/include/esp_amp_rpmsg.h`

@@ -61,7 +61,7 @@ esp_secure_cert_mgr-skill/
 
 ## 数据来源
 
-全部内容来自 `D:/esp-skill/espressif-repos/esp_secure_cert_mgr/`：
+全部内容来自 `repos/esp_secure_cert_mgr/`：
 - `README.md`、`docs/format.md`、`docs/write_support.md`、`docs/esp_secure_cert_tools/*.md`
 - `include/*.h`（API 真相源）、`private_include/*.h`（结构/常量）
 - `Kconfig`、`idf_component.yml`

@@ -30,7 +30,7 @@
 或直接克隆：
 
 ```bash
-git clone <this-repo> D:/esp-skill/skills/esp-matter-skill
+git clone <this-repo> /path/to/skills/esp-matter-skill
 ```
 
 ## 目录结构
@@ -64,7 +64,7 @@ esp-matter-skill/
 
 ## 使用方式
 
-AI Agent 在用户提及 esp-matter / Matter / 入网 / endpoint / cluster / commissioning 等关键词时，先读 `SKILL.md`，按"Scenario Quick Reference"跳到对应 recipe，需要具体 API/配置时再查 `resources/`。所有 API 与路径均可在仓库 `D:/esp-skill/espressif-repos/esp-matter/` 中核对。
+AI Agent 在用户提及 esp-matter / Matter / 入网 / endpoint / cluster / commissioning 等关键词时，先读 `SKILL.md`，按"Scenario Quick Reference"跳到对应 recipe，需要具体 API/配置时再查 `resources/`。所有 API 与路径均可在仓库 `repos/esp-matter/` 中核对。
 
 ## 上游参考
 

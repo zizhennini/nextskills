@@ -108,5 +108,5 @@ void app_main(void *arg)
 ## 参考
 
 - `examples/wake_word_detection/wakenet/main/main.c` — 本 recipe 真实来源
-- `espressif-repos/esp-sr/include/esp32s3/esp_wn_iface.h` — `esp_wn_iface_t`、`det_mode_t`、`wakenet_state_t`
-- `espressif-repos/esp-sr/src/include/model_path.h` — `esp_srmodel_init` / `esp_srmodel_filter`
+- `repos/esp-sr/include/esp32s3/esp_wn_iface.h` — `esp_wn_iface_t`、`det_mode_t`、`wakenet_state_t`
+- `repos/esp-sr/src/include/model_path.h` — `esp_srmodel_init` / `esp_srmodel_filter`

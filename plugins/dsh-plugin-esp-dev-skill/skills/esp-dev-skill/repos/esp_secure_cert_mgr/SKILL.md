@@ -393,9 +393,9 @@ esp_secure_cert_verify_partition_signature(NULL);  // 链接错误或语义无�
 - 常见坑点汇总 → `resources/pitfalls.md`
 - 示例工程索引 → `resources/example_list.md`
 - 仓库真实文档：
-  - `espressif-repos/esp_secure_cert_mgr/README.md`
-  - `espressif-repos/esp_secure_cert_mgr/docs/format.md`
-  - `espressif-repos/esp_secure_cert_mgr/docs/write_support.md`
-  - `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md`
-  - `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/configure_esp_secure_cert_csv.md`
-  - `espressif-repos/esp_secure_cert_mgr/tools/README.md`
+  - `repos/esp_secure_cert_mgr/README.md`
+  - `repos/esp_secure_cert_mgr/docs/format.md`
+  - `repos/esp_secure_cert_mgr/docs/write_support.md`
+  - `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md`
+  - `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/configure_esp_secure_cert_csv.md`
+  - `repos/esp_secure_cert_mgr/tools/README.md`

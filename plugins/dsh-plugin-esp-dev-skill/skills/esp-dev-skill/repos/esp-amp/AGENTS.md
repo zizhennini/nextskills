@@ -248,7 +248,7 @@ idf_component_register(SRCS "greeting.c" INCLUDE_DIRS ".")
 
 ## Do Not Modify
 
-- `espressif-repos/esp-amp/components/esp_amp/` — ESP-AMP 组件源码（`include/`、`src/`、`system/`、`port/`、`Kconfig`、`cmake/`、`idf_stub/`）
-- `espressif-repos/esp-amp/docs/` — 原始文档（本 skill 的引用来源）
+- `repos/esp-amp/components/esp_amp/` — ESP-AMP 组件源码（`include/`、`src/`、`system/`、`port/`、`Kconfig`、`cmake/`、`idf_stub/`）
+- `repos/esp-amp/docs/` — 原始文档（本 skill 的引用来源）
 - `SKILL.md` front matter — Skill 元数据（name / description / tags / license / compatibility / metadata.version）
 - 用户既有工程的 `sdkconfig`（除非用户明确要求修改；修改 sdkconfig.defaults 后需 `idf.py reconfigure`）

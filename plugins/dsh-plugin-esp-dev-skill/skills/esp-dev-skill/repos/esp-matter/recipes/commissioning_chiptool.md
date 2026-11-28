@@ -96,7 +96,7 @@ PAA 证书须为 DER 格式。
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Commissioning and Control / Test Setup (CHIP Tool)
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/using_chip_tool.rst`（WSL 下用 chip-tool）
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/controller.rst`（设备端 controller）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/light/README.md`
+- `repos/esp-matter/docs/en/developing.rst` — Commissioning and Control / Test Setup (CHIP Tool)
+- `repos/esp-matter/docs/en/using_chip_tool.rst`（WSL 下用 chip-tool）
+- `repos/esp-matter/docs/en/controller.rst`（设备端 controller）
+- `repos/esp-matter/examples/light/README.md`

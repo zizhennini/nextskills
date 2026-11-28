@@ -1,6 +1,6 @@
 # ESP-AMP 分层架构与数据流
 
-> 来自 `espressif-repos/esp-amp/README.md` 与各组件 docs。本仓库无显式状态机文档；本文件汇总分层模型、SysInfo/Event 数据结构、subcore 生命周期与 printf/panic 流程。
+> 来自 `repos/esp-amp/README.md` 与各组件 docs。本仓库无显式状态机文档；本文件汇总分层模型、SysInfo/Event 数据结构、subcore 生命周期与 printf/panic 流程。
 
 ## 分层架构（自底向上）
 

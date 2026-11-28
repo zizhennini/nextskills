@@ -196,11 +196,11 @@ endmenu
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/README.md` — SIT/LIT 参数表、LIT 注册规则、电流波形图
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/main/app_main.cpp` — `esp_pm_configure()` + 普通 node/endpoint + Thread 平台配置
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/main/app_driver.cpp` — 按键 / 用户 active mode 触发
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/main/Kconfig.projbuild` — `ENABLE_USER_ACTIVE_MODE_TRIGGER_BUTTON` / 引脚范围
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/sdkconfig.defaults`（SIT）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/sdkconfig.defaults.esp32h2.lit` / `sdkconfig.defaults.esp32c6.lit`（LIT）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/icd_app/image/` — `H2-sit-icd.png` / `C6-sit-icd.png` / `H2-lit-icd.png` / `C6-lit-icd.png`
+- `repos/esp-matter/examples/icd_app/README.md` — SIT/LIT 参数表、LIT 注册规则、电流波形图
+- `repos/esp-matter/examples/icd_app/main/app_main.cpp` — `esp_pm_configure()` + 普通 node/endpoint + Thread 平台配置
+- `repos/esp-matter/examples/icd_app/main/app_driver.cpp` — 按键 / 用户 active mode 触发
+- `repos/esp-matter/examples/icd_app/main/Kconfig.projbuild` — `ENABLE_USER_ACTIVE_MODE_TRIGGER_BUTTON` / 引脚范围
+- `repos/esp-matter/examples/icd_app/sdkconfig.defaults`（SIT）
+- `repos/esp-matter/examples/icd_app/sdkconfig.defaults.esp32h2.lit` / `sdkconfig.defaults.esp32c6.lit`（LIT）
+- `repos/esp-matter/examples/icd_app/image/` — `H2-sit-icd.png` / `C6-sit-icd.png` / `H2-lit-icd.png` / `C6-lit-icd.png`
 - Matter 1.4 specification — LIT ICD 注册要求

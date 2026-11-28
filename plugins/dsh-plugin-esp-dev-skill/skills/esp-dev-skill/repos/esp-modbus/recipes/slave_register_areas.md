@@ -18,7 +18,7 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`、`examples/tcp/mb_tcp_slave/main/tcp_slave.c` |
+| 参考示例 | `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`、`examples/tcp/mb_tcp_slave/main/tcp_slave.c` |
 | 参数存储 | `holding_reg_params_t` 等（来自 `mb_example_common/include/modbus_params.h`） |
 | 已创建从站对象 | `mbc_slave_create_serial` / `mbc_slave_create_tcp` 已成功 |
 
@@ -135,8 +135,8 @@ portEXIT_CRITICAL(&g_spinlock);
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
-- `espressif-repos/esp-modbus/examples/tcp/mb_tcp_slave/main/tcp_slave.c`
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_slave.h`
-- `espressif-repos/esp-modbus/docs/en/slave_api_overview.rst`
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
+- `repos/esp-modbus/examples/tcp/mb_tcp_slave/main/tcp_slave.c`
+- `repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_slave.h`
+- `repos/esp-modbus/docs/en/slave_api_overview.rst`
 - `recipes/serial_slave.md`、`recipes/tcp_slave.md`

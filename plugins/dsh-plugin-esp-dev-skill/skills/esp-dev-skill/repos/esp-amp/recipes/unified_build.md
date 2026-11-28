@@ -152,4 +152,4 @@ ESP_ERROR_CHECK(esp_amp_load_sub_from_partition(p));
 
 - `examples/build_system/unified_build/` — unified build 完整示例
 - `examples/rpmsg_send_recv/` — 含完整 unified build 结构与 `subcore_config.cmake`
-- `espressif-repos/esp-amp/docs/build_system.md`
+- `repos/esp-amp/docs/build_system.md`

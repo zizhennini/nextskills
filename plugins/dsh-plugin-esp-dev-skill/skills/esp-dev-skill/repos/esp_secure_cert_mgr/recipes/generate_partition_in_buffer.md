@@ -19,7 +19,7 @@
 |---|---|
 | IDF 版本 | >= 5.3（写入 API） |
 | 头文件 | `esp_secure_cert_write.h`、`esp_secure_cert_tlv_config.h` |
-| 参考文档 | `espressif-repos/esp_secure_cert_mgr/docs/write_support.md`（buffer 模式）、`README.md` |
+| 参考文档 | `repos/esp_secure_cert_mgr/docs/write_support.md`（buffer 模式）、`README.md` |
 
 ## 分步说明
 
@@ -90,6 +90,6 @@ ESP_LOG_BUFFER_HEX(TAG, buffer, bytes_written);
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_write.h`（`esp_secure_cert_write_config_t` / `_init`）
-- `espressif-repos/esp_secure_cert_mgr/docs/write_support.md`（Write Modes / Configuration Structure）
-- `espressif-repos/esp_secure_cert_mgr/README.md`（"Advanced Usage: Buffer Mode"）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_write.h`（`esp_secure_cert_write_config_t` / `_init`）
+- `repos/esp_secure_cert_mgr/docs/write_support.md`（Write Modes / Configuration Structure）
+- `repos/esp_secure_cert_mgr/README.md`（"Advanced Usage: Buffer Mode"）

@@ -134,5 +134,5 @@ void feed_Task(void *arg)
 ## 参考
 
 - `examples/voice_activity_detection/main/main.c` — 本 recipe 真实来源（含 vad_cache 注释）
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_config.h` — `vad_mode`、`vad_min_speech_ms`、`vad_min_noise_ms`、`vad_delay_ms`
-- `espressif-repos/esp-sr/Kconfig.projbuild` — `SR_VADN_WEBRTC` / `SR_VADN_VADNET1_MEDIUM`
+- `repos/esp-sr/include/esp32s3/esp_afe_config.h` — `vad_mode`、`vad_min_speech_ms`、`vad_min_noise_ms`、`vad_delay_ms`
+- `repos/esp-sr/Kconfig.projbuild` — `SR_VADN_WEBRTC` / `SR_VADN_VADNET1_MEDIUM`

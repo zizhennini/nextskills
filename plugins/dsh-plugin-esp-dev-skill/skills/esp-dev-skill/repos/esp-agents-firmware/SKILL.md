@@ -384,5 +384,5 @@ app_display_init();
 - Kconfig / menuconfig 配置参考 → `resources/config_reference.md`
 - 陷阱汇总 → `resources/pitfalls.md`
 - 示例与板级清单 → `resources/example_list.md`
-- 仓库根 README → `espressif-repos/esp-agents-firmware/README.md`
-- 仓库 docs → `espressif-repos/esp-agents-firmware/docs/{agent,board,deployment,example}_customisation.md`
+- 仓库根 README → `repos/esp-agents-firmware/README.md`
+- 仓库 docs → `repos/esp-agents-firmware/docs/{agent,board,deployment,example}_customisation.md`

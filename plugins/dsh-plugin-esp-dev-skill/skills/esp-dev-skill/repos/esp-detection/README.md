@@ -29,7 +29,7 @@
 ### 方式一：克隆到项目级 skills 目录
 
 ```bash
-git clone <this-repo> D:/esp-skill/skills/esp-detection-skill
+git clone <this-repo> /path/to/skills/esp-detection-skill
 # 或把整个 esp-detection-skill 目录放入项目的 .claude/skills/
 ```
 
@@ -76,5 +76,5 @@ esp-detection-skill/
 
 ## 参考仓库
 
-- 源码（只读 grounding）：`D:/esp-skill/espressif-repos/esp-detection/`
+- 源码（只读 grounding）：`repos/esp-detection/`
 - 上游：[espressif/esp-detection](https://github.com/espressif/esp-detection)、[espressif/esp-dl](https://github.com/espressif/esp-dl)、[espressif/esp-ppq](https://github.com/espressif/esp-ppq)、[ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)

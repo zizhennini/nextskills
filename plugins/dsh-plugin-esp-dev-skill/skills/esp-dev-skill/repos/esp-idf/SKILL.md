@@ -410,4 +410,4 @@ esp_log_level_set(TAG, ESP_LOG_DEBUG);   // 运行时提级该 tag
 - Kconfig / sdkconfig 配置 → `resources/config_reference.md`
 - 常见陷阱汇总 → `resources/pitfalls.md`
 - 示例工程索引（真实 examples/ 路径） → `resources/example_list.md`
-- ESP-IDF 仓库本体 → `D:/esp-skill/espressif-repos/esp-idf`
+- ESP-IDF 仓库本体 → `repos/esp-idf`

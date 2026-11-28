@@ -193,7 +193,7 @@ extern "C" void app_main(void)
 
 ## Do Not Modify
 
-- 仓库源码 `D:/esp-skill/espressif-repos/esp-detection/` —— 仅作为只读 grounding 来源
+- 仓库源码 `repos/esp-detection/` —— 仅作为只读 grounding 来源
 - `SKILL.md` frontmatter —— Skill 元数据
 - `nn/modules/` 自定义模块的类签名与 `__all__` 导出顺序
 - 模板 `deploy/espdet_*_template/` 的 anchors、forward 绑定、letterbox 逻辑

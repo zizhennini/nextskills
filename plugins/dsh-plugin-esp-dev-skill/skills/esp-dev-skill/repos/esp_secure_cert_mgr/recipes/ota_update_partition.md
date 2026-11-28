@@ -18,7 +18,7 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考 | `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/`（三种 mode 的完整实现） |
+| 参考 | `repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/`（三种 mode 的完整实现） |
 | 网络 | HTTPS OTA 服务器托管新的 `esp_secure_cert.bin` |
 | 暂存（推荐） | unallocated flash 空间 ≥ 分区大小，或可用的 passive OTA 分区 |
 | NVS | 用于保存 staging 偏移/大小/label/type/subtype 以便恢复 |
@@ -122,7 +122,7 @@ esp_partition_deregister_external(staging);
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/main/app_main.c`（`esp_secure_cert_ota_update` / `check_and_recover_staging_partition`）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/README.md`（三种模式说明）
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_read.h`（`tlv_set_partition` / `verify_partition_integrity`）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/partitions.csv`、`partitions_passive_ota.csv`
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/main/app_main.c`（`esp_secure_cert_ota_update` / `check_and_recover_staging_partition`）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/README.md`（三种模式说明）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_read.h`（`tlv_set_partition` / `verify_partition_integrity`）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/partitions.csv`、`partitions_passive_ota.csv`

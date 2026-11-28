@@ -128,8 +128,8 @@ static int access_cb(uint16_t conn_handle, uint16_t attr_handle,
 
 ## Do Not Modify
 
-- `D:/esp-skill/espressif-repos/esp-nimble/nimble/` — 协议栈源码（host / controller / transport）
-- `D:/esp-skill/espressif-repos/esp-nimble/porting/` — NPL 端口实现
-- `D:/esp-skill/espressif-repos/esp-nimble/ext/` — 外部依赖
+- `repos/esp-nimble/nimble/` — 协议栈源码（host / controller / transport）
+- `repos/esp-nimble/porting/` — NPL 端口实现
+- `repos/esp-nimble/ext/` — 外部依赖
 - `SKILL.md` frontmatter — Skill 元数据
 - 如需自定义，在自己的工程 `main/` 目录中实现，仅引用 NimBLE 公开头文件。

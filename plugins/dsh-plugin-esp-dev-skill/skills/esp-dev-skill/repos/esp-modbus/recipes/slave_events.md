@@ -120,8 +120,8 @@ if ((err != ESP_ERR_TIMEOUT) && (reg_info.type & MB_READ_WRITE_MASK)) {
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
-- `espressif-repos/esp-modbus/examples/tcp/mb_tcp_slave/main/tcp_slave.c`
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_slave.h`
-- `espressif-repos/esp-modbus/docs/en/slave_api_overview.rst`（Table 4 `mb_param_info_t`）
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`
+- `repos/esp-modbus/examples/tcp/mb_tcp_slave/main/tcp_slave.c`
+- `repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_slave.h`
+- `repos/esp-modbus/docs/en/slave_api_overview.rst`（Table 4 `mb_param_info_t`）
 - `recipes/serial_slave.md`、`recipes/tcp_slave.md`

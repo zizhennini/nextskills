@@ -72,7 +72,7 @@ tinyusb-skill/
 
 ## 数据来源
 
-所有内容基于 `D:/esp-skill/espressif-repos/tinyusb/` 真实仓库，主要来源：
+所有内容基于 `repos/tinyusb/` 真实仓库，主要来源：
 - `docs/`（getting_started.rst、integration.rst、reference/architecture.rst、usb_concepts.rst、concurrency.rst、glossary.rst、dependencies.rst、boards.rst）
 - `src/tusb.h`、`src/tusb_option.h`、`src/device/usbd.h`
 - `src/class/{cdc,hid,msc,vendor}/{_device,_host}.h`

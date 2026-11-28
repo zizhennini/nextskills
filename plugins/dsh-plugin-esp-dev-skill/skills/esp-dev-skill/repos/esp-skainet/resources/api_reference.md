@@ -1,12 +1,12 @@
 # ESP-Skainet / esp-sr API 速查
 
-> 全部签名取自 `espressif-repos/esp-sr/include/esp32s3/` 与 `espressif-repos/esp-skainet/components/` 真实头文件。
+> 全部签名取自 `repos/esp-sr/include/esp32s3/` 与 `repos/esp-skainet/components/` 真实头文件。
 > 仅收录可验证的函数/结构/枚举/宏。芯片相关 API 以 ESP32-S3 路径为准（其它目标在 `include/<target>/` 下同名）。
 
 ## 1. 模型加载（model_path.h）
 
 ```c
-// espressif-repos/esp-sr/src/include/model_path.h
+// repos/esp-sr/src/include/model_path.h
 typedef struct {
     char **model_name;
     char **model_info;

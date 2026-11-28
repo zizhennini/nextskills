@@ -1,6 +1,6 @@
 # ESP-IDF 示例工程索引（真实路径）
 
-> 全部为 ESP-IDF 仓库 `examples/` 下真实存在的目录（已校验）。路径相对 `D:/esp-skill/espressif-repos/esp-idf/examples/`。
+> 全部为 ESP-IDF 仓库 `examples/` 下真实存在的目录（已校验）。路径相对 `repos/esp-idf/examples/`。
 
 ## 起步
 

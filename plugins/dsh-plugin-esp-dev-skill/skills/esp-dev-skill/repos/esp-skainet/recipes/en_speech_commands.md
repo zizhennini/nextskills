@@ -153,5 +153,5 @@ multinet->print_active_speech_commands(model_data);
 
 - `examples/en_speech_commands_recognition/main/main.c` — 本 recipe 真实来源
 - `examples/en_speech_commands_recognition/README.md` — 修改命令词
-- `espressif-repos/esp-sr/include/esp32s3/esp_mn_models.h` — `ESP_MN_PREFIX`/`ESP_MN_ENGLISH`/`esp_mn_handle_from_name`
-- `espressif-repos/esp-sr/Kconfig.projbuild` — `SR_MN_EN_MULTINET7_QUANT`
+- `repos/esp-sr/include/esp32s3/esp_mn_models.h` — `ESP_MN_PREFIX`/`ESP_MN_ENGLISH`/`esp_mn_handle_from_name`
+- `repos/esp-sr/Kconfig.projbuild` — `SR_MN_EN_MULTINET7_QUANT`

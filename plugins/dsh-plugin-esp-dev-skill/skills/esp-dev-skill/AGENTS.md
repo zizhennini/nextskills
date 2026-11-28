@@ -23,7 +23,7 @@ esp-dev-skill 聚合 41 个 ESP 框架/SDK 子技能。主 `SKILL.md` 是路由�
 
 ## 跨仓库注意
 
-- **版本对齐**：组件的 API 与你用的 ESP-IDF 版本要对齐（子技能里已尽量用 v5.x API）。
+- **版本对齐**：动手前先确认工具链版本（`idf.py --version`、`sdkconfig`、`idf_component.yml`、`CMakeLists.txt` 的组件名）。本技能按 ESP-IDF v5.x 编写（用 v5.5.5 核对）：`esp_driver_*` 组件名需 5.3+，新 I2C 主机 API 需 5.2+。版本分界与最低版本表见 `resources/version_matrix.md`。
 - **组件来源**：优先 ESP Component Registry（`idf.py add-dependency espressif/<comp>`），其次源码集成。
 - **接地纪律**：所有 recipe/resource 均基于真实仓库；改动 API 签名前先查 `repos/<repo>/resources/api_reference.md` 或真实头文件。
 

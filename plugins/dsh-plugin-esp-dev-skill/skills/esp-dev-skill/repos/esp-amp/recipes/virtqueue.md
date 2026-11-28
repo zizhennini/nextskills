@@ -114,5 +114,5 @@ if (esp_amp_queue_recv_try(&queue, &buf, &size) == ESP_OK) {
 ## 参考
 
 - `examples/virtqueue/` — subcore(master)→maincore(remote) 完整示例
-- `espressif-repos/esp-amp/docs/queue.md`
-- `espressif-repos/esp-amp/components/esp_amp/include/esp_amp_queue.h`
+- `repos/esp-amp/docs/queue.md`
+- `repos/esp-amp/components/esp_amp/include/esp_amp_queue.h`

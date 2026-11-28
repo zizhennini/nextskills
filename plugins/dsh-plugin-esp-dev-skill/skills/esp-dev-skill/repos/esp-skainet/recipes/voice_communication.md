@@ -107,4 +107,4 @@ void feed_Task(void *arg)
 
 - `examples/voice_communication/main/main.c` — 本 recipe 真实来源
 - `examples/deep_noise_suppression/main/main.c` — 含 PCM 落盘的更完整版本
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_config.h` — `AFE_TYPE_VC` / `AFE_TYPE_VC_8K` / `AFE_TYPE_FD`
+- `repos/esp-sr/include/esp32s3/esp_afe_config.h` — `AFE_TYPE_VC` / `AFE_TYPE_VC_8K` / `AFE_TYPE_FD`

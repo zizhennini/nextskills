@@ -452,4 +452,4 @@ xTaskCreate(esp_zigbee_stack_main_task, "Zigbee_main", 4096, NULL, 5, NULL);
 - 配置参考（Kconfig / sdkconfig / 分区 / idf_component.yml） → `resources/config_reference.md`
 - 陷阱汇总 → `resources/pitfalls.md`
 - 示例索引 → `resources/example_list.md`
-- 仓库原始文档 → `espressif-repos/esp-zigbee-sdk/docs/en/`（`introduction.rst`、`developing.rst`、`faq.rst`、`api-reference/`）
+- 仓库原始文档 → `repos/esp-zigbee-sdk/docs/en/`（`introduction.rst`、`developing.rst`、`faq.rst`、`api-reference/`）

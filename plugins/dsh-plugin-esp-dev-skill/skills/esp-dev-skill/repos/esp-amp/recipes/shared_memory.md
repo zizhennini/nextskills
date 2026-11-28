@@ -106,6 +106,6 @@ esp_amp_sys_info_dump();   // 打印所有 SysInfo 条目（ID/size/addr）
 
 ## 参考
 
-- `espressif-repos/esp-amp/docs/shared_memory.md`
-- `espressif-repos/esp-amp/components/esp_amp/include/esp_amp_sys_info.h`
+- `repos/esp-amp/docs/shared_memory.md`
+- `repos/esp-amp/components/esp_amp/include/esp_amp_sys_info.h`
 - `examples/rpmsg_send_recv/common/event.h`（跨核共享头文件示例）

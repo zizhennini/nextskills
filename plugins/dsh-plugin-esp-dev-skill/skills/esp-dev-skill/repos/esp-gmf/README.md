@@ -35,20 +35,20 @@ ESP-GMF 是乐鑫为 IoT 多媒体应用打造的轻量框架（RAM 占用最低
 ### 方式 A：项目级（仅当前项目可用）
 
 ```bash
-git clone <本仓库> /d/esp-skill/skills/esp-gmf-skill
+git clone <本仓库> /path/to/skills/esp-gmf-skill
 # 软链或拷贝到项目内
 mkdir -p <your_project>/.claude/skills
-cp -r /d/esp-skill/skills/esp-gmf-skill <your_project>/.claude/skills/
+cp -r /path/to/skills/esp-gmf-skill <your_project>/.claude/skills/
 ```
 
 ### 方式 B：用户级（全局可用）
 
 ```bash
 # Windows (Git Bash)
-cp -r /d/esp-skill/skills/esp-gmf-skill ~/.claude/skills/
+cp -r /path/to/skills/esp-gmf-skill ~/.claude/skills/
 
 # Linux / macOS
-cp -r /d/esp-skill/skills/esp-gmf-skill ~/.claude/skills/
+cp -r /path/to/skills/esp-gmf-skill ~/.claude/skills/
 ```
 
 安装后在涉及 ESP-GMF 的对话中，Claude 会自动加载 `SKILL.md`，并按需读取 `recipes/` 与 `resources/`。

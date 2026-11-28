@@ -28,6 +28,8 @@ The plugin registers one catalog entry:
 
 The model sees the name, description, and body; the 41 repositories are read only when needed.
 
+**Version baseline**: ESP-IDF 5.x (content verified on v5.5.5), Arduino-ESP32 core 3.x, ESP8266 RTOS SDK v3.x. The skill is not pinned to a single IDF release and will not guess one — `esp_driver_*` component names need IDF **5.3+**, the redesigned I2C master API needs **5.2+**, and the rest of the floors are in `resources/version_matrix.md`. Its **Version Check** section requires establishing the toolchain and project version before choosing an API.
+
 Coverage: ESP-IDF, Arduino-ESP32, ESP8266 RTOS SDK; Matter, Zigbee, Thread, BLE/NimBLE, ESP-NOW, MQTT, Modbus, USB; ESP-SR/DL/Skainet/DSP/Vision/WHO; ADF/GMF, Brookesia, Claw, IoT Solution, RainMaker, Wasmachine; mbedTLS, TF-PSA-Crypto, esp_secure_cert_mgr.
 
 ## Install

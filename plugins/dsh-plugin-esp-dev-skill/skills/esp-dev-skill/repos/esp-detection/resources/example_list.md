@@ -1,6 +1,6 @@
 # 仓库内示例与模板索引
 
-> 仅列出仓库 `D:/esp-skill/espressif-repos/esp-detection/` 下真实存在的示例、模板与关键文件。
+> 仅列出仓库 `repos/esp-detection/` 下真实存在的示例、模板与关键文件。
 
 ## 预训练模型示例 — examples/cat_detection/
 

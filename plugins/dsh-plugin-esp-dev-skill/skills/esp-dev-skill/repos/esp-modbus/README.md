@@ -60,7 +60,7 @@ esp-modbus-skill/
 
 ## 数据来源声明
 
-本技能所有函数名、结构体、宏、Kconfig 选项、文件路径与代码片段均直接取自 `espressif-repos/esp-modbus` 仓库的 `docs/en/`、`modbus/mb_controller/common/include/`、`Kconfig`、`examples/`。仓库文档较薄处（如部分内部端口层）未做臆测补充。
+本技能所有函数名、结构体、宏、Kconfig 选项、文件路径与代码片段均直接取自 `repos/esp-modbus` 仓库的 `docs/en/`、`modbus/mb_controller/common/include/`、`Kconfig`、`examples/`。仓库文档较薄处（如部分内部端口层）未做臆测补充。
 
 ## 许可证
 

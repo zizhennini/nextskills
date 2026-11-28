@@ -37,7 +37,7 @@ mkdir -p ~/.claude/skills
 cp -r esp-amp-skill ~/.claude/skills/
 ```
 
-确保 `esp-amp` 仓库可访问（skill 引用路径为 `espressif-repos/esp-amp/`，可按需调整 `SKILL.md` 与 recipes 中的路径）。
+确保 `esp-amp` 仓库可访问（skill 引用路径为 `repos/esp-amp/`，可按需调整 `SKILL.md` 与 recipes 中的路径）。
 
 ## 目录结构
 

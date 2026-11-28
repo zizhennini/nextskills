@@ -116,5 +116,5 @@ esp_amp_sw_intr_handler_dump();   // 打印 handler 表
 
 - `examples/software_interrupt/maincore/main/app_main.c` — 注册多个 handler、触发
 - `examples/software_interrupt/subcore/main/main.c`
-- `espressif-repos/esp-amp/docs/software_interrupt.md`
-- `espressif-repos/esp-amp/components/esp_amp/include/esp_amp_sw_intr.h`
+- `repos/esp-amp/docs/software_interrupt.md`
+- `repos/esp-amp/components/esp_amp/include/esp_amp_sw_intr.h`

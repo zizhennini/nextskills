@@ -389,4 +389,4 @@ RTC_IRAM_ATTR void lp_isr(void) { ... }
 - 陷阱汇总 → `resources/pitfalls.md`
 - 真实 example 索引 → `resources/example_list.md`
 - 分层架构/状态机 → `resources/architecture.md`
-- 仓库原始文档 → `espressif-repos/esp-amp/docs/*.md`（`shared_memory.md` / `software_interrupt.md` / `event.md` / `queue.md` / `rpmsg.md` / `rpc.md` / `build_system.md` / `memory_layout.md` / `system.md` / `light_sleep.md` / `peripheral.md` / `port.md` / `subcore_build_tips.md`）
+- 仓库原始文档 → `repos/esp-amp/docs/*.md`（`shared_memory.md` / `software_interrupt.md` / `event.md` / `queue.md` / `rpmsg.md` / `rpc.md` / `build_system.md` / `memory_layout.md` / `system.md` / `light_sleep.md` / `peripheral.md` / `port.md` / `subcore_build_tips.md`）

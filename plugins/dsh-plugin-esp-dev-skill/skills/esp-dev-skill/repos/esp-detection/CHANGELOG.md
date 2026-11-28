@@ -22,5 +22,5 @@
 
 ### Grounding
 
-- 全部 API、结构体、宏、配置项、Kconfig 符号、文件路径、代码片段均来自 `D:/esp-skill/espressif-repos/esp-detection/` 真实源码（README、docs/tutorials、train.py、val.py、espdet_run.py、deploy/{export,quantize,eval_quantized_model}.py、nn/{esp_tasks,modules/*}、data/esp_dataset.py、cfg/{models,datasets}/*.yaml、deploy/espdet_*_template/*、requirements.txt）。
+- 全部 API、结构体、宏、配置项、Kconfig 符号、文件路径、代码片段均来自 `repos/esp-detection/` 真实源码（README、docs/tutorials、train.py、val.py、espdet_run.py、deploy/{export,quantize,eval_quantized_model}.py、nn/{esp_tasks,modules/*}、data/esp_dataset.py、cfg/{models,datasets}/*.yaml、deploy/espdet_*_template/*、requirements.txt）。
 - 未在源码出现的内容一律不写入；文档较薄处以「更少 recipe / 更短参考」处理，未臆造。

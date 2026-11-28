@@ -209,14 +209,14 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/refrigerator/main/app_main.cpp` — refrigerator + cabinet + `set_parent_endpoint` + TemperatureControl delegate
-- `D:/esp-skill/espressif-repos/esp-matter/examples/refrigerator/README.md` — TemperatureLevel feature / endpoint count 配置
-- `D:/esp-skill/espressif-repos/esp-matter/examples/room_air_conditioner/main/app_main.cpp` — `room_air_conditioner::create` + OnOff 默认值 + 启动后 set_defaults
-- `D:/esp-skill/espressif-repos/esp-matter/examples/room_air_conditioner/README.md`
-- `D:/esp-skill/espressif-repos/esp-matter/examples/all_device_types_app/` — 所有 esp-matter device type 综合测试 App
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h` — `refrigerator` / `temperature_controlled_cabinet` / `room_air_conditioner` / `pump` / `thermostat` namespace
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_cluster_impl.h` — `thermostat::config_t` (features.heating/cooling/...) / `pump_configuration_and_control::config_t` (feature::constant_pressure)
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/esp_matter_data_model.h` — `set_parent_endpoint(endpoint_t *, endpoint_t *)`
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/developing.rst` — Thermostat heating feature / Pump ctor 示例
-- `D:/esp-skill/espressif-repos/esp-matter/docs/en/app_guide.rst` — 需要 delegate 的 cluster 列表与参考实现头文件
+- `repos/esp-matter/examples/refrigerator/main/app_main.cpp` — refrigerator + cabinet + `set_parent_endpoint` + TemperatureControl delegate
+- `repos/esp-matter/examples/refrigerator/README.md` — TemperatureLevel feature / endpoint count 配置
+- `repos/esp-matter/examples/room_air_conditioner/main/app_main.cpp` — `room_air_conditioner::create` + OnOff 默认值 + 启动后 set_defaults
+- `repos/esp-matter/examples/room_air_conditioner/README.md`
+- `repos/esp-matter/examples/all_device_types_app/` — 所有 esp-matter device type 综合测试 App
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h` — `refrigerator` / `temperature_controlled_cabinet` / `room_air_conditioner` / `pump` / `thermostat` namespace
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_cluster_impl.h` — `thermostat::config_t` (features.heating/cooling/...) / `pump_configuration_and_control::config_t` (feature::constant_pressure)
+- `repos/esp-matter/components/esp_matter/data_model/esp_matter_data_model.h` — `set_parent_endpoint(endpoint_t *, endpoint_t *)`
+- `repos/esp-matter/docs/en/developing.rst` — Thermostat heating feature / Pump ctor 示例
+- `repos/esp-matter/docs/en/app_guide.rst` — 需要 delegate 的 cluster 列表与参考实现头文件
 - connectedhomeip `app/clusters/temperature-control-server/`、`mode-select-server/`、`operational-state-server/` 等 delegate 头文件

@@ -18,8 +18,8 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/tcp/mb_tcp_master/` |
-| 共享参数组件 | `espressif-repos/esp-modbus/examples/mb_example_common/` |
+| 参考示例 | `repos/esp-modbus/examples/tcp/mb_tcp_master/` |
+| 共享参数组件 | `repos/esp-modbus/examples/mb_example_common/` |
 | Kconfig | `CONFIG_FMB_COMM_MODE_TCP_EN=y`；`CONFIG_FMB_MDNS_INTEGRATION_ENABLE=y`（用 MDNS 名字时）；`CONFIG_FMB_MASTER_TIMEOUT_MS_RESPOND` |
 | 网络 | `example_connect()` 已建立连接；`CONFIG_EXAMPLE_CONNECT_IPV6=y` 时用 `MB_IPV6` |
 | 从站表 | `slave_ip_address_table[]` 中条目数 = 数据字典里不同 UID 的数量，且以 `NULL` 结尾 |
@@ -130,7 +130,7 @@ nvs_flash_deinit();
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/tcp/mb_tcp_master/main/tcp_master.c`
-- `espressif-repos/esp-modbus/docs/en/port_initialization.rst`（TCP master 配置与从站表说明）
-- `espressif-repos/esp-modbus/docs/en/master_api_overview.rst`
+- `repos/esp-modbus/examples/tcp/mb_tcp_master/main/tcp_master.c`
+- `repos/esp-modbus/docs/en/port_initialization.rst`（TCP master 配置与从站表说明）
+- `repos/esp-modbus/docs/en/master_api_overview.rst`
 - `recipes/data_dictionary.md`、`recipes/serial_master.md`（CID 轮询逻辑相同）

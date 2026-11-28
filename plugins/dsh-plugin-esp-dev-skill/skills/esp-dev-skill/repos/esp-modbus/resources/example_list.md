@@ -1,6 +1,6 @@
 # esp-modbus Example Index
 
-Real example directories found under `espressif-repos/esp-modbus/examples/`. Each row lists the path and a one-line description drawn from the example's own README / source.
+Real example directories found under `repos/esp-modbus/examples/`. Each row lists the path and a one-line description drawn from the example's own README / source.
 
 ## Top-level
 

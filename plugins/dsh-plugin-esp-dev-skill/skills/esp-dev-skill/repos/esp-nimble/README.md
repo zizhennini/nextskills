@@ -2,7 +2,7 @@
 
 面向 Apache NimBLE BLE 协议栈（Espressif 的 esp-nimble 分支）的 AI Skill。本 Skill 让 AI 代理（如 Claude Code）能够基于仓库真实文档与源码，正确开发、修改、调试 NimBLE Host 固件——涵盖 GAP 广播/扫描/连接、GATT 服务端/客户端、SMP 配对绑定、扩展/周期广播、Bluetooth Mesh 等场景。
 
-所有 API、结构体、宏、配置项、代码片段均取自仓库 `D:/esp-skill/espressif-repos/esp-nimble` 的 `docs/`、`nimble/host/include/host/` 头文件与 `apps/` 示例，不臆造任何不存在的接口。
+所有 API、结构体、宏、配置项、代码片段均取自仓库 `repos/esp-nimble` 的 `docs/`、`nimble/host/include/host/` 头文件与 `apps/` 示例，不臆造任何不存在的接口。
 
 ## 功能特性
 

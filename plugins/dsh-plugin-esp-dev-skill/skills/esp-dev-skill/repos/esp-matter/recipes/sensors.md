@@ -133,7 +133,7 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
 
 ## 参考
 
-- `D:/esp-skill/espressif-repos/esp-matter/examples/sensors/main/app_main.cpp`（temp/humidity/occupancy notification 范式）
-- `D:/esp-skill/espressif-repos/esp-matter/examples/sensors/README.md`（SHTC3 + PIR 接线）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`temperature_sensor` / `humidity_sensor` / `occupancy_sensor` / `contact_sensor` / `light_sensor`）
-- `D:/esp-skill/espressif-repos/esp-matter/components/esp_matter/data_model/esp_matter_attribute_utils.h`（`update` / `get` / `get_val`）
+- `repos/esp-matter/examples/sensors/main/app_main.cpp`（temp/humidity/occupancy notification 范式）
+- `repos/esp-matter/examples/sensors/README.md`（SHTC3 + PIR 接线）
+- `repos/esp-matter/components/esp_matter/data_model/legacy/esp_matter_endpoint_impl.h`（`temperature_sensor` / `humidity_sensor` / `occupancy_sensor` / `contact_sensor` / `light_sensor`）
+- `repos/esp-matter/components/esp_matter/data_model/esp_matter_attribute_utils.h`（`update` / `get` / `get_val`）

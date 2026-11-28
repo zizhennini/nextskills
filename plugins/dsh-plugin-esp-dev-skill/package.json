@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-esp-dev-skill",
-  "version": "2.0.0",
-  "description": "Espressif ESP32/ESP8266 development skill for DeepSeek Harness: 41 SDK repositories, 554 scenario recipes, API/configuration/pitfall references.",
+  "version": "2.0.1",
+  "description": "Espressif ESP32/ESP8266 development skill for DeepSeek Harness: 41 SDK repositories, 554 scenario recipes, API/configuration/pitfall references, and explicit version floors for ESP-IDF, Arduino-ESP32, and the ESP8266 RTOS SDK.",
   "type": "module",
   "main": "index.js",
   "exports": {

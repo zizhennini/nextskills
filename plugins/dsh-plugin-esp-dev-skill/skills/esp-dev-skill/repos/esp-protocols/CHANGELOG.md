@@ -58,7 +58,7 @@
 
 ### 数据来源
 
-- 仓库：`D:/esp-skill/espressif-repos/esp-protocols`
+- 仓库：`repos/esp-protocols`
 - 文档：`docs/esp_modem/en/`（README.rst、api_docs.rst、index.rst）、`docs/mdns/en/`、`docs/esp_websocket_client/en/`
 - 头文件：`components/{esp_modem,mdns,esp_websocket_client,eppp_link,esp_dns}/include/*.h`
 - Kconfig：`components/{esp_modem,mdns,eppp_link}/Kconfig`

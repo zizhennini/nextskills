@@ -20,7 +20,7 @@
 |---|---|
 | 工具 | `pip install esp-secure-cert-tool`，或直接用 `tools/configure_esp_secure_cert.py` |
 | 输入 | CA 证书、设备证书、私钥（PEM/DER），或一份 CSV |
-| 参考 | `espressif-repos/esp_secure_cert_mgr/tools/README.md`、`docs/esp_secure_cert_tools/configure_esp_secure_cert_csv.md`、`configure_esp_secure_cert_parser.md` |
+| 参考 | `repos/esp_secure_cert_mgr/tools/README.md`、`docs/esp_secure_cert_tools/configure_esp_secure_cert_csv.md`、`configure_esp_secure_cert_parser.md` |
 
 ## 分步说明
 
@@ -127,9 +127,9 @@ configure_esp_secure_cert.py --parse_bin esp_secure_cert_data/esp_secure_cert.bi
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/tools/configure_esp_secure_cert.py`
-- `espressif-repos/esp_secure_cert_mgr/tools/README.md`（安装、命令行、QEMU）
-- `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/configure_esp_secure_cert_csv.md`（CSV 字段）
-- `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/configure_esp_secure_cert_parser.md`（解析输出）
-- `espressif-repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md`（签名命令）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/esp_secure_cert_config_examples.csv`（示例 CSV）
+- `repos/esp_secure_cert_mgr/tools/configure_esp_secure_cert.py`
+- `repos/esp_secure_cert_mgr/tools/README.md`（安装、命令行、QEMU）
+- `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/configure_esp_secure_cert_csv.md`（CSV 字段）
+- `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/configure_esp_secure_cert_parser.md`（解析输出）
+- `repos/esp_secure_cert_mgr/docs/esp_secure_cert_tools/secure_verification.md`（签名命令）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/esp_secure_cert_config_examples.csv`（示例 CSV）

@@ -18,7 +18,7 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`、`examples/tcp/mb_tcp_master/main/tcp_master.c` |
+| 参考示例 | `repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`、`examples/tcp/mb_tcp_master/main/tcp_master.c` |
 | 参数存储 | `holding_reg_params_t` 等结构（来自 `mb_example_common/include/modbus_params.h`） |
 | Kconfig | 用扩展类型（`PARAM_TYPE_*_ABCD` 等）需 `CONFIG_FMB_EXT_TYPE_SUPPORT=y` |
 
@@ -132,7 +132,7 @@ mbc_master_set_descriptor(master_handle,
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_master.h`
-- `espressif-repos/esp-modbus/docs/en/master_api_overview.rst`（Table 1/2/3 映射示例）
+- `repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`
+- `repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_master.h`
+- `repos/esp-modbus/docs/en/master_api_overview.rst`（Table 1/2/3 映射示例）
 - `recipes/extended_types.md`、`recipes/custom_handlers.md`

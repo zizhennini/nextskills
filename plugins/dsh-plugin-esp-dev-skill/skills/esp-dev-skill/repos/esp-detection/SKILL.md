@@ -382,4 +382,4 @@ python espdet_run.py \
 - 流水线状态机与阶段产物 → `resources/model_pipeline.md`
 - 仓库内示例与模板索引 → `resources/example_list.md`
 - 汇总常见陷阱 → `resources/pitfalls.md`
-- 仓库源码 → `D:/esp-skill/espressif-repos/esp-detection/`（不可修改）
+- 仓库源码 → `repos/esp-detection/`（不可修改）

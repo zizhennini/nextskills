@@ -18,8 +18,8 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/tcp/mb_tcp_slave/` |
-| 共享参数组件 | `espressif-repos/esp-modbus/examples/mb_example_common/` |
+| 参考示例 | `repos/esp-modbus/examples/tcp/mb_tcp_slave/` |
+| 共享参数组件 | `repos/esp-modbus/examples/mb_example_common/` |
 | Kconfig | `CONFIG_FMB_COMM_MODE_TCP_EN=y`（依赖 `LWIP_ENABLE`）；`CONFIG_FMB_TCP_PORT_DEFAULT`；`CONFIG_FMB_TCP_PORT_MAX_CONN`；`CONFIG_FMB_TCP_KEEP_ALIVE_TOUT_SEC` |
 | 网络 | `example_connect()` 完成 Wi-Fi/以太网连接，`get_example_netif()` 可用 |
 
@@ -123,7 +123,7 @@ nvs_flash_deinit();
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/tcp/mb_tcp_slave/main/tcp_slave.c`
-- `espressif-repos/esp-modbus/docs/en/slave_api_overview.rst`
-- `espressif-repos/esp-modbus/docs/en/overview_messaging_and_mapping.rst`（多连接 / keep-alive / 竞态章节）
+- `repos/esp-modbus/examples/tcp/mb_tcp_slave/main/tcp_slave.c`
+- `repos/esp-modbus/docs/en/slave_api_overview.rst`
+- `repos/esp-modbus/docs/en/overview_messaging_and_mapping.rst`（多连接 / keep-alive / 竞态章节）
 - `recipes/serial_slave.md`（寄存器区域注册逻辑相同）

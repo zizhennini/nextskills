@@ -1,6 +1,6 @@
 # NimBLE 仓库示例索引
 
-> 路径相对于仓库根 `D:/esp-skill/espressif-repos/esp-nimble/apps/`。所有示例均为 Mynewt 风格（`sysinit()` + `os_eventq_run`）。移植到 ESP-IDF 时需替换为 `nimble_port_init` + `nimble_port_freertos_init`（见 `recipes/host_init.md`）。
+> 路径相对于仓库根 `repos/esp-nimble/apps/`。所有示例均为 Mynewt 风格（`sysinit()` + `os_eventq_run`）。移植到 ESP-IDF 时需替换为 `nimble_port_init` + `nimble_port_freertos_init`（见 `recipes/host_init.md`）。
 
 | 示例路径 | 说明 |
 |---|---|

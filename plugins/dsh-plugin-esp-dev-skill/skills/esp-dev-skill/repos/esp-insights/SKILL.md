@@ -389,4 +389,4 @@ esp_insights_init(&new_config);
 - Kconfig 配置项 → `resources/config_reference.md`
 - 常见陷阱汇总 → `resources/pitfalls.md`
 - 真实 example 索引 → `resources/example_list.md`
-- 仓库本体 → `D:/esp-skill/espressif-repos/esp-insights`
+- 仓库本体 → `repos/esp-insights`

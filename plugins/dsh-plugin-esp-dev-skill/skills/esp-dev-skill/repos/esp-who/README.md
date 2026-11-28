@@ -35,7 +35,7 @@ ESP-WHO（乐鑫人像/视觉处理平台）AI 开发技能，面向 Claude Code
 
 ```bash
 mkdir -p /path/to/your-esp-who-project/.claude/skills
-cp -r /d/esp-skill/skills/esp-who-skill /path/to/your-esp-who-project/.claude/skills/
+cp -r /path/to/skills/esp-who-skill /path/to/your-esp-who-project/.claude/skills/
 ```
 
 ### 方式二：用户级（全局可用）
@@ -43,7 +43,7 @@ cp -r /d/esp-skill/skills/esp-who-skill /path/to/your-esp-who-project/.claude/sk
 放入用户级 skills 目录（如 `~/.claude/skills/`）：
 
 ```bash
-cp -r /d/esp-skill/skills/esp-who-skill ~/.claude/skills/
+cp -r /path/to/skills/esp-who-skill ~/.claude/skills/
 ```
 
 安装后，在 Claude Code 会话中提及 ESP-WHO / 人脸识别 / 目标检测等触发词，技能会自动激活并引导按真实 API 开发。

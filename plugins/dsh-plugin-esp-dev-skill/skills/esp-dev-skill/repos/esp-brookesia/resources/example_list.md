@@ -1,6 +1,6 @@
 # ESP-Brookesia 官方示例清单
 
-> 路径相对仓库根 `espressif-repos/esp-brookesia/`。每条描述基于各示例 `README.md` / `main.cpp` 与 `docs/`。复制示例目录改造是创建工程的推荐方式。
+> 路径相对仓库根 `repos/esp-brookesia/`。每条描述基于各示例 `README.md` / `main.cpp` 与 `docs/`。复制示例目录改造是创建工程的推荐方式。
 
 ## 应用示例（examples/）
 

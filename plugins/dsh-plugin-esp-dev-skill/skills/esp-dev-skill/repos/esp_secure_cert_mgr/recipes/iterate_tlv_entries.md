@@ -20,7 +20,7 @@
 |---|---|
 | 格式 | TLV（`cust_flash_tlv`） |
 | 头文件 | `esp_secure_cert_tlv_read.h`、`esp_secure_cert_tlv_config.h` |
-| 参考示例 | `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`、`examples/esp_secure_cert_ota_example/main/app_main.c`（`read_custom_data`） |
+| 参考示例 | `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`、`examples/esp_secure_cert_ota_example/main/app_main.c`（`read_custom_data`） |
 
 ## 分步说明
 
@@ -103,7 +103,7 @@ esp_secure_cert_unmap_partition();
 
 ## 参考
 
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_read.h`（`get_tlv_info` / `iterate_to_next_tlv` / `list_tlv_entries` / `map_partition`）
-- `espressif-repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_config.h`（type / subtype 枚举）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_read_existing_data` 末尾 TLV 段）
-- `espressif-repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/main/app_main.c`（`read_custom_data`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_read.h`（`get_tlv_info` / `iterate_to_next_tlv` / `list_tlv_entries` / `map_partition`）
+- `repos/esp_secure_cert_mgr/include/esp_secure_cert_tlv_config.h`（type / subtype 枚举）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_app/main/app_main.c`（`test_read_existing_data` 末尾 TLV 段）
+- `repos/esp_secure_cert_mgr/examples/esp_secure_cert_ota_example/main/app_main.c`（`read_custom_data`）

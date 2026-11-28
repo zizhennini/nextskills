@@ -166,5 +166,5 @@ void debug_pcm_save_Task(void *arg)
 ## 参考
 
 - `examples/deep_noise_suppression/main/main.c` — 本 recipe 真实来源
-- `espressif-repos/esp-sr/Kconfig.projbuild` — `SR_NSN_NSNET2` 选择项
-- `espressif-repos/esp-sr/include/esp32s3/esp_afe_config.h` — `AFE_TYPE_VC`、`afe_ns_mode_t`
+- `repos/esp-sr/Kconfig.projbuild` — `SR_NSN_NSNET2` 选择项
+- `repos/esp-sr/include/esp32s3/esp_afe_config.h` — `AFE_TYPE_VC`、`afe_ns_mode_t`

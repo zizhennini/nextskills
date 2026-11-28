@@ -238,5 +238,5 @@ esp_amp_rpc_server_run(server, pdMS_TO_TICKS(100));
 - `examples/rpc/maincore_client_subcore_server/maincore/main/app_main.c` — FreeRTOS client（阻塞+超时+abort）
 - `examples/rpc/maincore_client_subcore_server/subcore/main/main.c` — bare-metal server
 - `examples/rpc/subcore_client_maincore_server/` — 反向：subcore client / maincore server
-- `espressif-repos/esp-amp/docs/rpc.md`
-- `espressif-repos/esp-amp/components/esp_amp/include/esp_amp_rpc.h`
+- `repos/esp-amp/docs/rpc.md`
+- `repos/esp-amp/components/esp_amp/include/esp_amp_rpc.h`

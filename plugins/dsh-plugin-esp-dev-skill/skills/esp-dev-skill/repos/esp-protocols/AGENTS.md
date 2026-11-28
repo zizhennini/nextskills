@@ -135,6 +135,6 @@ void app_main(void)
 
 ## Do Not Modify
 
-- `D:/esp-skill/espressif-repos/esp-protocols/` 源码仓库本体（仅作为参考与 example 来源）
+- `repos/esp-protocols/` 源码仓库本体（仅作为参考与 example 来源）
 - `resources/` —— API 文档源（只读）
 - `SKILL.md` front matter —— Skill 元数据

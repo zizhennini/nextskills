@@ -58,4 +58,4 @@
 ### 依据（grounding）
 
 全部 API、枚举、宏、Kconfig 符号、文件路径与代码片段来自：
-`espressif-repos/esp-brookesia/docs/en/**`、`examples/**/main.cpp`、各组件 `include/` 与 `Kconfig`、`idf_component.yml`。
+`repos/esp-brookesia/docs/en/**`、`examples/**/main.cpp`、各组件 `include/` 与 `Kconfig`、`idf_component.yml`。

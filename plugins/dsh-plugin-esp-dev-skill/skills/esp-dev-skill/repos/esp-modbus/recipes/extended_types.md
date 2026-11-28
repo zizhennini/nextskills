@@ -127,8 +127,8 @@ portEXIT_CRITICAL(&param_lock);
 
 ## 参考
 
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/mb_endianness_utils.h`
-- `espressif-repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_master.h`（`mb_descr_type_t` 枚举）
-- `espressif-repos/esp-modbus/docs/en/overview_messaging_and_mapping.rst`（Table 1/2/3 类型与字节序）
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`（`setup_reg_data`）
+- `repos/esp-modbus/modbus/mb_controller/common/include/mb_endianness_utils.h`
+- `repos/esp-modbus/modbus/mb_controller/common/include/esp_modbus_master.h`（`mb_descr_type_t` 枚举）
+- `repos/esp-modbus/docs/en/overview_messaging_and_mapping.rst`（Table 1/2/3 类型与字节序）
+- `repos/esp-modbus/examples/serial/mb_serial_slave/main/serial_slave.c`（`setup_reg_data`）
 - `recipes/data_dictionary.md`

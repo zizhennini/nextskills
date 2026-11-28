@@ -18,8 +18,8 @@
 
 | 条件 | 要求 |
 |---|---|
-| 参考示例 | `espressif-repos/esp-modbus/examples/serial/mb_serial_master/` |
-| 共享参数组件 | `espressif-repos/esp-modbus/examples/mb_example_common/` |
+| 参考示例 | `repos/esp-modbus/examples/serial/mb_serial_master/` |
+| 共享参数组件 | `repos/esp-modbus/examples/mb_example_common/` |
 | Kconfig | `CONFIG_FMB_COMM_MODE_RTU_EN=y`（或 ASCII）；`CONFIG_FMB_MASTER_TIMEOUT_MS_RESPOND` 大于从站最坏 RTT；`CONFIG_MB_UART_*` |
 | 硬件 | 与从站共用同一 RS485 总线，波特率/校验/数据位一致，从站地址已知 |
 
@@ -169,8 +169,8 @@ ESP_ERROR_CHECK(mbc_master_delete(master_handle));
 
 ## 参考
 
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`
-- `espressif-repos/esp-modbus/examples/serial/mb_serial_master/main/Kconfig.projbuild`
-- `espressif-repos/esp-modbus/docs/en/master_api_overview.rst`
-- `espressif-repos/esp-modbus/docs/en/applications_and_references.rst`（错误码表）
+- `repos/esp-modbus/examples/serial/mb_serial_master/main/serial_master.c`
+- `repos/esp-modbus/examples/serial/mb_serial_master/main/Kconfig.projbuild`
+- `repos/esp-modbus/docs/en/master_api_overview.rst`
+- `repos/esp-modbus/docs/en/applications_and_references.rst`（错误码表）
 - `recipes/data_dictionary.md`、`recipes/custom_handlers.md`

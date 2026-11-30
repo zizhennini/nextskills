@@ -112,4 +112,9 @@ node scripts/validate.mjs --source <独立技能源码目录>   # 额外校验�
 
 ## 许可
 
-各插件元数据以其 `package.json` 为准；技能内容遵循上游 Espressif 仓库许可（多为 Apache-2.0）。
+[Apache License 2.0](LICENSE) © 2026 zizhennini。
+
+- 你可以自由使用、修改、商用、再分发，需保留版权声明与许可证文本，并在修改过的文件里说明改动。
+- 本仓库不提供任何担保（LICENSE 第 7、8 条）。
+- 第三方内容与各自许可见 [NOTICE](NOTICE)：技能内容整理自 Espressif 各仓库（多为 Apache-2.0），`dsh-plugin-nexlink-mcp/server/` 来自 [zizhennini/nexlink](https://github.com/zizhennini/nexlink)（Apache-2.0）。
+- 各插件的 `package.json` 同样声明 `Apache-2.0`，包内带有一份 `LICENSE`。

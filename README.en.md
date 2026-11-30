@@ -112,4 +112,9 @@ It checks: package name against directory name; that `exports`, `main`, `icon`, 
 
 ## License
 
-Each plugin's metadata follows its `package.json`; skill content follows its upstream Espressif repository licenses (mostly Apache-2.0).
+[Apache License 2.0](LICENSE) © 2026 zizhennini.
+
+- Use, modify, ship commercially, and redistribute freely, provided the copyright line and license text stay with the work and modified files are marked as changed.
+- No warranty of any kind (sections 7 and 8 of the license).
+- Third-party components and their licenses are listed in [NOTICE](NOTICE): the skill content is derived from Espressif repositories (mostly Apache-2.0), and `dsh-plugin-nexlink-mcp/server/` comes from [zizhennini/nexlink](https://github.com/zizhennini/nexlink) (Apache-2.0).
+- Every plugin's `package.json` also declares `Apache-2.0` and ships a copy of `LICENSE`. 

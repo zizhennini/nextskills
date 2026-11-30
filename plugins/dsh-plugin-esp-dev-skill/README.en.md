@@ -89,4 +89,4 @@ python skills/esp-dev-skill/scripts/verify_against_idf.py skills/esp-dev-skill \
 
 ## License
 
-Plugin metadata is Apache-2.0. Skill content follows the upstream Espressif repositories (mostly Apache-2.0).
+[Apache-2.0](LICENSE). The skill content is derived from the upstream Espressif repositories (mostly Apache-2.0); see [NOTICE](../../NOTICE) in the repository root.

@@ -77,4 +77,4 @@ Enable it in Plugins, then a new session exposes the `mcp__nexlink__*` tools.
 
 ## License
 
-Plugin metadata is Apache-2.0. `server/` comes from [zizhennini/nexlink](https://github.com/zizhennini/nexlink) (Apache-2.0); see `server/NOTICE.md`.
+[Apache-2.0](LICENSE). `server/` comes from [zizhennini/nexlink](https://github.com/zizhennini/nexlink) (Apache-2.0); changes are recorded in `server/NOTICE.md`.

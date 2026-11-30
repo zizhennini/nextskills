@@ -95,4 +95,4 @@ python skills/esp-dev-skill/scripts/verify_against_idf.py skills/esp-dev-skill \
 
 ## 许可
 
-插件元数据 Apache-2.0。技能内容遵循各上游 Espressif 仓库许可（多为 Apache-2.0）。
+[Apache-2.0](LICENSE)。技能内容整理自各上游 Espressif 仓库，其许可多为 Apache-2.0，详见仓库根目录的 [NOTICE](../../NOTICE)。

@@ -119,4 +119,4 @@ Skill 定义了一套工作流，AI Agent 在生成代码时会遵循：
 
 ## 许可
 
-内容遵循各上游仓库许可（多为 Apache-2.0）。本聚合技能元数据 Apache-2.0。
+[Apache-2.0](LICENSE)。内容整理自各上游 Espressif 仓库（多为 Apache-2.0），第三方声明见 [NOTICE](../nextskills/NOTICE)。

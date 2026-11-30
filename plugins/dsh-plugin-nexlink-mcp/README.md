@@ -86,4 +86,4 @@ dsh plugin --profile desktop add "D:/path/to/nextskills/plugins/dsh-plugin-nexli
 
 ## 许可
 
-插件元数据 Apache-2.0。`server/` 来自 [zizhennini/nexlink](https://github.com/zizhennini/nexlink)（Apache-2.0），见 `server/NOTICE.md`。
+[Apache-2.0](LICENSE)。`server/` 来自 [zizhennini/nexlink](https://github.com/zizhennini/nexlink)（Apache-2.0），改动见 `server/NOTICE.md`。

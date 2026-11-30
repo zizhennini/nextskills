@@ -1,0 +1,34 @@
+# NOTICE
+
+NextSkills — DeepSeek Harness skill plugins.
+Copyright 2026 zizhennini. Licensed under the Apache License, Version 2.0.
+
+This distribution includes third-party material. Each item below remains under
+its own license; the Apache-2.0 grant covers the original work in this
+repository, not those components.
+
+## plugins/dsh-plugin-esp-dev-skill
+
+The skill's `skills/esp-dev-skill/repos/` content is derived from Espressif
+repositories (ESP-IDF, Arduino-ESP32, ESP8266 RTOS SDK, esp-matter,
+esp-zigbee-sdk, esp-adf, esp-iot-solution, connectedhomeip, and others), each
+under its own upstream license, most commonly Apache-2.0. Recipe text, routing,
+and the API summaries in `resources/` are original work written for this
+project; the underlying APIs, headers, and documentation belong to their
+respective projects.
+
+## plugins/dsh-plugin-nexlink-mcp
+
+`server/mcp_server.py`, `server/requirements.txt`, and `server/README.md` are
+copied from [zizhennini/nexlink](https://github.com/zizhennini/nexlink) (Apache
+License 2.0), directory `mcp/`, commit
+`f958d0fbc24f1019989b3cb3d26a4a86cd7e8e23`. Local modifications are documented
+in `plugins/dsh-plugin-nexlink-mcp/server/NOTICE.md`; the `main/dap/` CMSIS-DAP
+kernel referenced by that project comes from ARMmbed DAPLink via CherryDAP and
+is also Apache-2.0.
+
+## Bundled skill registries
+
+The plugins register local skills only. No upstream SDK source tree is
+redistributed in full; the skill files cite upstream APIs and quote short
+excerpts for reference.

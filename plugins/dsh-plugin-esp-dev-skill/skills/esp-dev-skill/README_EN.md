@@ -117,4 +117,4 @@ The skill defines a workflow that the AI Agent follows when generating code:
 
 ## License
 
-Content follows each upstream repository's license (mostly Apache-2.0). This aggregated skill metadata: Apache-2.0.
+[Apache-2.0](LICENSE). Content is derived from the upstream Espressif repositories (mostly Apache-2.0); third-party attribution is in [NOTICE](../nextskills/NOTICE).

@@ -26,7 +26,9 @@ metadata:
 # NexLink
 
 NexLink is an ESP32-S3 board that acts as a wireless serial bridge, a protocol
-analyzer (PWM / SPI / I2C), and a USB CMSIS-DAP probe. This bundle exposes its
+analyzer (PWM / SPI / I2C), and a USB CMSIS-DAP probe. Repository:
+<https://github.com/zizhennini/nexlink>; its MCP tool reference is
+<https://github.com/zizhennini/nexlink/blob/main/mcp/README.md>. This bundle exposes its
 MCP server, so every capability arrives as `mcp__nexlink__<tool>`. The tools call
 the device's HTTP API: they do not take over the web UI, and they do not consume
 the raw TCP serial stream.

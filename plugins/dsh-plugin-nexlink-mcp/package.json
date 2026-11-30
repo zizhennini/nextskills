@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-nexlink-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drive the NexLink ESP32-S3 wireless debugger from DeepSeek Harness over MCP: serial, protocol capture, PWM/SPI/I2C, target reset, and USB role control.",
   "type": "module",
   "main": "index.js",

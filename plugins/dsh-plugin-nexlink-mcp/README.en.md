@@ -4,6 +4,10 @@
 
 Connects [NexLink](https://github.com/zizhennini/nexlink) — an ESP32-S3 wireless hardware debugger — to DeepSeek Harness. The plugin bundles NexLink's MCP server (24 tools) and mounts it over stdio through `dsh-mcp-client`, so an agent can read serial output, inspect protocol captures, drive PWM/SPI/I2C, reset the target, and switch the USB role.
 
+> 🔗 **NexLink repository**: <https://github.com/zizhennini/nexlink> ·
+> **Firmware releases**: <https://github.com/zizhennini/nexlink/releases/latest> ·
+> **MCP server docs**: <https://github.com/zizhennini/nexlink/blob/main/mcp/README.md>
+
 ## What it provides
 
 | Item | Value |

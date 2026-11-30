@@ -4,6 +4,10 @@
 
 把 [NexLink](https://github.com/zizhennini/nexlink)（ESP32-S3 无线硬件调试器）接入 DeepSeek Harness。插件内置 NexLink 的 MCP Server（24 个工具），通过 DSH 的 `dsh-mcp-client` 以 stdio 挂载，Agent 就能直接读串口、看协议抓包、驱动 PWM/SPI/I2C、复位目标板、切换 USB 角色。
 
+> 🔗 **NexLink 仓库**：<https://github.com/zizhennini/nexlink> ·
+> **固件发布**：<https://github.com/zizhennini/nexlink/releases/latest> ·
+> **MCP 服务器说明**：<https://github.com/zizhennini/nexlink/blob/main/mcp/README.md>
+
 ## 提供什么
 
 | 项 | 值 |

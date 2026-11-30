@@ -101,6 +101,26 @@ description:
 
 Prerequisites: the package declares `dsh.bundle`, the repository is at least one day old, the repository carries the `dsh-plugin` topic, and the description matches the code. After merge, dsh-market and the community index pick it up automatically. See the [contributing guide](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md) for details.
 
+## Categories and labels
+
+The market index has two separate axes; do not mix them:
+
+| Axis | Field | Count | Purpose |
+|---|---|---|---|
+| Category | `metadata.category` | one | Topic filter: `embedded`, `developer-tools`, `productivity`, `tools` |
+| Label | `metadata.labels` | many | Kind badge: `featured`, `new`, `skill` (skill pack), `tools` (tools & capabilities) |
+
+Both must be declared in `metadata.categories` / `metadata.labels` first; a plugin may only reference declared ids.
+
+Current assignment:
+
+| Plugin | Category | Labels |
+|---|---|---|
+| `dsh-plugin-esp-dev-skill` | `embedded` | `featured`, `new`, `skill` |
+| `dsh-plugin-nexlink-mcp` | `tools` | `new`, `tools` |
+
+Rule of thumb: **the category says what it covers, the label says what it is**. Bundles that ship a skill carry `skill`; bundles that add tools, MCP connections, or external device capabilities carry `tools` and are filed under the `tools` category so they can be filtered.
+
 ## Validation
 
 ```bash

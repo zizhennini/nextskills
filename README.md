@@ -101,6 +101,26 @@ description:
 
 前置条件：包内声明 `dsh.bundle`、仓库创建满 1 天、仓库带 `dsh-plugin` topic、描述与代码一致。合并后 dshmarket 与社区索引自动收录。细节见 [贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)。
 
+## 分类与标签
+
+市场索引里有两套体系，别混用：
+
+| 体系 | 字段 | 数量 | 作用 |
+|---|---|---|---|
+| 分类 | `metadata.category` | 单选 | 题材筛选：`embedded`、`developer-tools`、`productivity`、`tools` |
+| 标签 | `metadata.labels` | 可多个 | 形态徽章：`featured`、`new`、`skill`（技能包）、`tools`（工具与能力） |
+
+两者都必须在 `metadata.categories` / `metadata.labels` 里先声明，插件只能引用已声明的 id。
+
+当前分配：
+
+| 插件 | 分类 | 标签 |
+|---|---|---|
+| `dsh-plugin-esp-dev-skill` | `embedded` | `featured`、`new`、`skill` |
+| `dsh-plugin-nexlink-mcp` | `tools` | `new`、`tools` |
+
+约定：**分类答“讲什么”，标签答“是什么”**。带技能的包打 `skill`；提供工具、MCP 连接、外部设备能力的包打 `tools`，并归到 `tools` 分类下方便筛选。
+
 ## 校验
 
 ```bash

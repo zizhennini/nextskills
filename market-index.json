@@ -27,6 +27,12 @@
           "en": "Productivity",
           "zh": "效率"
         }
+      },
+      "tools": {
+        "title": {
+          "en": "Tools & capabilities",
+          "zh": "工具与能力"
+        }
       }
     },
     "labels": {
@@ -40,6 +46,18 @@
         "title": {
           "en": "New",
           "zh": "新上线"
+        }
+      },
+      "skill": {
+        "title": {
+          "en": "Skill pack",
+          "zh": "技能包"
+        }
+      },
+      "tools": {
+        "title": {
+          "en": "Tools & capabilities",
+          "zh": "工具与能力"
         }
       }
     }
@@ -94,7 +112,8 @@
         ],
         "labels": [
           "featured",
-          "new"
+          "new",
+          "skill"
         ]
       }
     },
@@ -128,7 +147,7 @@
         }
       ],
       "metadata": {
-        "category": "embedded",
+        "category": "tools",
         "keywords": [
           "nexlink",
           "mcp",
@@ -139,7 +158,8 @@
           "probe"
         ],
         "labels": [
-          "new"
+          "new",
+          "tools"
         ]
       }
     }

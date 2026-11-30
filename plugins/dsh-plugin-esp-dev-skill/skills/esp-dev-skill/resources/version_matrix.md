@@ -77,3 +77,25 @@ Arduino 工程先确认 core 版本；仍是 2.x 的话，配方里的函数名�
 - 符号在本文件、`repos/<repo>/resources/`、组件头文件里都找不到 → 标 **unverified**，不要补造；
 - 版本冲突时优先级：用户工程的 `sdkconfig` / 头文件 > 本技能快照 > 通用记忆；
 - 涉及跨版本行为差异（same API 不同默认值、默认 Kconfig 变化）时，明确写出"该结论基于哪个版本"。
+
+---
+
+## 7. 自检工具
+
+两个脚本都在 `scripts/` 下，不修改任何文件，可直接跑：
+
+```bash
+# 1. 先确认环境版本
+python scripts/check_env.py
+#   → baseline: ESP-IDF 5.5.5 ... ;  ESP-IDF: 5.5.5 [D:/.../esp-idf-v5.5.5]  vs baseline: same-major
+
+# 2. 用真实 IDF 源码核对本技能引用的符号
+python scripts/verify_against_idf.py . --idf D:/path/to/esp-idf --glob "repos/esp-idf/**/*.md"
+#   → OK: 28 files, 0 unverified, 65 shorthand
+```
+
+`verify_against_idf.py` 会建四类索引：头文件里的标识符、`components/` 下的组件名、所有 Kconfig（含根目录与 `tools/`）里的 `CONFIG_*`、以及示例目录名与分区标签。命中任一类即视为已验证。
+
+**适用范围**：只有 `repos/esp-idf/` 的 Kconfig 符号属于 IDF。其它模块（connectedhomeip、esp-adf、esp-matter、arduino-esp32 等）的 `CONFIG_*` 来自各自仓库的 Kconfig，用本脚本扫会产生大量"未验证"——那不代表有问题，去对应仓库的 `Kconfig*` 里查。
+
+已知良性标记写在 `resources/.verify-ignore` 里（choice 名、PHY 型号等），新增时按行追加并注明原因。

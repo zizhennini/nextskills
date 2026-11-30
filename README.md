@@ -8,7 +8,7 @@ DeepSeek Harness（DSH）插件合集。每个技能是 `plugins/` 下的一个�
 
 | 插件 | 提供的技能 | 说明 | 版本 |
 |---|---|---|---|
-| [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif 全生态开发：41 个 SDK 仓库、554 个场景 recipe，含版本基线与断层表 | 2.0.1 |
+| [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif 全生态开发：41 个 SDK 仓库、554 个场景 recipe，含版本基线与断层表 | 2.1.0 |
 
 ## 安装
 

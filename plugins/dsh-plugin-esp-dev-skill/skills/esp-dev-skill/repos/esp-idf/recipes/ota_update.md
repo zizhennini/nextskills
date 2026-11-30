@@ -112,7 +112,7 @@ esp_err_t esp_https_ota(const esp_https_ota_config_t *ota_config);
 
 ### 关键 Kconfig
 
-- `CONFIG_PARTITION_TABLE_TYPE` = `Factory app, two OTA`
+- `CONFIG_PARTITION_TABLE_TWO_OTA=y`（menuconfig 里是 `Partition Table → Factory app, two OTA`；`PARTITION_TABLE_TYPE` 只是 choice 名）
 - `CONFIG_ESP_HTTPS_OTA_DECRYPT_CB`：启用解密回调（加密镜像，可选）
 - HTTP client 相关：`CONFIG_ESP_HTTP_CLIENT_ENABLE_HTTPS`
 

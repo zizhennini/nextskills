@@ -25,7 +25,7 @@
 | 头文件 | `esp_eth.h`（伞头，含 `esp_eth_driver.h` + `esp_eth_netif_glue.h`）、`esp_eth_mac_esp.h`、`esp_eth_phy.h`、`esp_netif.h`、`esp_event.h` |
 | 参考 | `examples/ethernet/basic`（内部 MAC，本 recipe 主来源）、`iperf`（吞吐测试）、`ptp`（精密时钟） |
 
-> **PHY 驱动选择**：v5.x 推荐 `esp_eth_phy_new_generic`（通用 IEEE 802.3 驱动，支持自动协商，免专用驱动）。仍可按芯片选 `esp_eth_phy_new_ip101` / `lan8720` / `rtl8201` 等（向后兼容），但 generic 适配性最好。
+> **PHY 驱动选择**：v5.x 推荐 `esp_eth_phy_new_generic`（通用 IEEE 802.3 驱动，支持自动协商，免专用驱动）。也可按芯片选专用驱动：`esp_eth_phy_new_ip101` / `esp_eth_phy_new_lan87xx` / `esp_eth_phy_new_rtl8201` / `esp_eth_phy_new_dp83848` / `esp_eth_phy_new_ksz80xx`。
 
 ## 分步说明
 
@@ -192,9 +192,9 @@ esp_err_t esp_netif_attach(esp_netif_t *netif, void *base);   /* base = glue han
 | 拿不到 IP | DHCP 超时或网线没插 | 确认网线插好、路由器 DHCP 开；netif 默认启 DHCP client，勿手动禁 |
 | 用了 `create_default_wifi_*` | netif 类型错 | 以太网用 `ESP_NETIF_DEFAULT_ETH()` + `esp_netif_new` + `esp_eth_new_netif_glue` 挂载 |
 | RMII 时钟模式不对 | esp32 的 REF_CLK 来源 | `clock_config.rmii.clock_mode`：`EMAC_CLK_EXT_IN`（外部供）或 `EMAC_CLK_OUT`（GPIO0 输出），由硬件设计决定 |
-| `esp_eth_phy_new_generic` 不识别 PHY | 极少数非标 PHY | 改用专用驱动如 `esp_eth_phy_new_ip101` / `lan8720`；或用 `esp_eth_ioctl` 直接读写 PHY 寄存器（见 basic 示例 YT8531 配置） |
+| `esp_eth_phy_new_generic` 不识别 PHY | 极少数非标 PHY | 改用专用驱动如 `esp_eth_phy_new_ip101` / `esp_eth_phy_new_lan87xx`；或用 `esp_eth_ioctl` 直接读写 PHY 寄存器 |
 | esp32c3/s3 上无 EMAC | SoC 无内部以太网 MAC | 这些芯片需外挂 SPI-Ethernet 模块（W5500/DM9051），用对应样例（非本 recipe） |
-| RGMII 时序不对（p4） | TX/RX 延时未配 | RGMII 需 ~2ns 延时，按 PHY datasheet 配寄存器（见 basic 示例 `eth_phy_yt8531_specific_init`） |
+| RGMII 时序不对（p4） | TX/RX 延时未配 | RGMII 需 ~2ns 延时，按 PHY datasheet 配寄存器。注意 IDF 5.5 的 esp_eth 只有 `esp_eth_phy_new_generic` / `ip101` / `lan87xx` / `rtl8201` / `dp83848` / `ksz80xx` 等驱动，**不含 YT8531**；这类 PHY 要么用 generic 驱动 + `esp_eth_ioctl` 手工写寄存器，要么引入厂商组件 |
 
 ## 参考
 

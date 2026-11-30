@@ -61,6 +61,19 @@ After enabling the plugin, type `/` and pick `esp-dev-skill` under **Skills**, o
 
 The model reads the routing rules in `SKILL.md`, opens `repos/<repo>/SKILL.md` and the matching recipe, then checks the API and configuration references before writing code.
 
+## Self-check
+
+The skill ships two read-only scripts that verify its content against a local IDF:
+
+```bash
+# print the local ESP-IDF version and compare it with the skill baseline
+python skills/esp-dev-skill/scripts/check_env.py
+
+# verify the identifiers the skill quotes against a real ESP-IDF checkout
+python skills/esp-dev-skill/scripts/verify_against_idf.py skills/esp-dev-skill \
+  --idf <path-to-esp-idf> --glob "repos/esp-idf/**/*.md"
+```
+
 ## Implementation
 
 - `index.js` is hand-written ESM: no dependencies, no build step, so a Git install runs the committed file.

@@ -19,7 +19,7 @@
 | 条件 | 要求 |
 |---|---|
 | 目标芯片 | **仅 esp32**（需 Classic BT；其余 SoC 无 Classic BT 不支持 A2DP） |
-| Kconfig | `CONFIG_BT_ENABLED=y`、`CONFIG_BT_BLUEDROID_ENABLED=y`、`CONFIG_BT_CLASSIC_ENABLED=y`、`CONFIG_BT_A2DP_ENABLE=y`（menuconfig：`Component config → Bluetooth → Bluedroid Options → A2DP`）；可选 `CONFIG_BT_A2DP_CODEC_AAC_ENABLED` 支持 AAC |
+| Kconfig | `CONFIG_BT_ENABLED=y`、`CONFIG_BT_BLUEDROID_ENABLED=y`、`CONFIG_BT_CLASSIC_ENABLED=y`、`CONFIG_BT_A2DP_ENABLE=y`（menuconfig：`Component config → Bluetooth → Bluedroid Options → A2DP`）；IDF 内置编码只有 SBC；AAC 等编码需 `CONFIG_BT_A2DP_USE_EXTERNAL_CODEC` 并在应用层注册编解码器 |
 | 硬件 | 需外部 I2S DAC/Codec（如 MAX98357A）播放 PCM 数据；仅 A2DP 解码到 PCM，不含喇叭驱动 |
 | 组件 | `bt`、`nvs_flash`、`esp_driver_i2s`（输出 PCM） |
 | 头文件 | `esp_bt.h`、`esp_bt_main.h`、`esp_gap_bt_api.h`、`esp_bt_device.h`、`esp_a2dp_api.h`、`esp_avrc_api.h` |
@@ -181,7 +181,7 @@ esp_err_t esp_avrc_ct_send_register_notification_cmd(uint8_t tl, uint8_t event_i
 | 手机搜不到设备 | 未设可发现模式 | `esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE)` |
 | 连上但无声 | I2S 未配或采样率不匹配 | `AUDIO_CFG_EVT` 里读 `cie.sbc_info.samp_freq` 配 I2S；确认 I2S DAC 接线与 MCLK/BCLK/LRCK/DATA |
 | 回调里做 I2S 写导致协议栈堵塞 | 回调上下文不适合重活 | 用任务派发（参照示例的 `bt_app_work_dispatch`），回调仅转发到队列 |
-| AAC 音乐播放失败 | 未启用 AAC codec | 开 `CONFIG_BT_A2DP_CODEC_AAC_ENABLED`（占用更多 flash） |
+| AAC 音乐播放失败 | IDF 内置 A2DP 只有 SBC，没有 AAC 解码器 | 开 `CONFIG_BT_A2DP_USE_EXTERNAL_CODEC`，在应用层自行解码；或让手机侧改用 SBC |
 | 音质差/断续 | I2S 缓冲太小或优先级低 | 增大 I2S DMA buffer；提高输出任务优先级 |
 | Classic BT 在 esp32c3 不可用 | SoC 无 Classic BT | A2DP 仅 esp32 支持；其他芯片改用 BLE Audio（`esp-ble-audio.rst`，需支持 LE Audio 的 SoC） |
 

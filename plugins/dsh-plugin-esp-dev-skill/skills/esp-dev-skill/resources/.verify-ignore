@@ -1,0 +1,30 @@
+# Tokens that are legitimately not ESP-IDF symbols.
+# One token per line; anything after "#" is a comment.
+# verify_against_idf.py skips these instead of reporting them.
+
+# Kconfig choice names: they select an option, they are not settable symbols.
+PARTITION_TABLE_TYPE
+LOG_TIMESTAMP_SOURCE
+FATFS_LONG_FILENAMES
+COMPILER_OPTIMIZATION
+COMPILER_OPTIMIZATION_ASSERTION_LEVEL
+ESP_WIFI_TX_BUFFER
+ESP_WIFI_STATIC_TX_BUFFER
+ESP_WIFI_DYNAMIC_TX_BUFFER
+
+# Kconfig option values (choice payloads), not symbols.
+CHAIN
+TREE
+TWO_OTA
+
+# PHY chip part numbers cited as prose; the IDF constructors are esp_eth_phy_new_*.
+lan8720
+LAN8720
+rtl8201
+ip101
+dp83848
+ksz8081
+yt8531
+
+# Documentation words that appear in backticks.
+qout

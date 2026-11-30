@@ -67,6 +67,19 @@ dsh plugin --profile desktop add "D:/path/to/nextskills/plugins/dsh-plugin-esp-d
 
 技能生效后，模型先读 `SKILL.md` 的路由规则，再打开 `repos/<repo>/SKILL.md` 与对应 recipe，最后对照 `resources/` 中的 API、配置参考再写代码。
 
+## 自检
+
+技能自带两个只读脚本，用本机 IDF 核对内容：
+
+```bash
+# 打印本机 ESP-IDF 版本并与技能基线比较
+python skills/esp-dev-skill/scripts/check_env.py
+
+# 把技能里引用的符号对照真实 IDF 源码核验
+python skills/esp-dev-skill/scripts/verify_against_idf.py skills/esp-dev-skill \
+  --idf <ESP-IDF 路径> --glob "repos/esp-idf/**/*.md"
+```
+
 ## 实现
 
 - Host 入口 `index.js` 为手写 ESM，无依赖、无构建步骤，Git 安装后直接运行。

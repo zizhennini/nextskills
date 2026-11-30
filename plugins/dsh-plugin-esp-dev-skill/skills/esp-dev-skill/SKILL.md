@@ -8,7 +8,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: Community
-  version: "1.2.0"
+  version: "1.3.0"
   compatibility: >-
     Targets ESP32, ESP32-S2/S3, ESP32-C2/C3/C5/C6/C61, ESP32-H2/H4/H21, ESP32-P4, and ESP8266.
     Build via ESP-IDF 5.x (content verified against v5.5.5), Arduino-ESP32 core 3.x, ESP8266 RTOS SDK v3.x,
@@ -50,6 +50,11 @@ The bundled content is a snapshot written against ESP-IDF v5.x (verified on v5.5
 
 Read `resources/version_matrix.md` before using a component name or an API whose availability depends on the release. Two floors matter most: `esp_driver_*` component names exist from ESP-IDF **5.3**, and the redesigned I2C master API (`i2c_new_master_bus`) exists from **5.2**. When the project's version differs from this baseline, follow the project and state the difference rather than silently adapting.
 
+Two bundled scripts make this concrete instead of manual:
+
+- `scripts/check_env.py` — prints the ESP-IDF version it can find and compares it with the baseline.
+- `scripts/verify_against_idf.py --idf <path> --glob "repos/esp-idf/**/*.md"` — checks every backticked identifier in the module against that checkout's headers, components, Kconfig files, and examples, then lists what it cannot verify.
+
 ## Evidence Order
 
 Before emitting code or build steps, verify names in this order:
@@ -79,6 +84,8 @@ If sources conflict, follow the user's checked-out project and state the version
 - `resources/source_strategy.md` - narrow search strategy for the large repo collection.
 - `resources/recipe_quality.md` - required metadata and evidence standard for recipes.
 - `scripts/validate_mcu_skill.py` - structural and recipe-quality smoke check.
+- `scripts/check_env.py` - report the local ESP-IDF version against the skill baseline.
+- `scripts/verify_against_idf.py` - verify quoted identifiers against a real ESP-IDF checkout.
 - `scripts/check_recipe_symbols.py` - optional symbol-evidence scan for a selected repo or recipe.
 - `resources/glossary.md` - terms and stack names.
 - `repos/<repo>/SKILL.md` - selected module guidance.

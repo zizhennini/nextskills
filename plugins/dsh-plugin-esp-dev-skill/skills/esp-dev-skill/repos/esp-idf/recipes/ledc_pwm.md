@@ -67,7 +67,7 @@ ESP_ERROR_CHECK(ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, 4096));  /* 约 50% */
 ESP_ERROR_CHECK(ledc_update_duty(LEDC_MODE, LEDC_CHANNEL));     /* 生效 */
 ```
 
-### 硬件渐变（fade，需开 `CONFIG_LEDC_CTRL_FUNC_IN_RDMA=y` 或对应 Kconfig）
+### 硬件渐变（fade，需开 `CONFIG_LEDC_CTRL_FUNC_IN_IRAM=y`）
 
 ```c
 ledc_set_fade_with_time(LEDC_MODE, LEDC_CHANNEL, 8000, 1000); /* 1s 渐到 8000 */

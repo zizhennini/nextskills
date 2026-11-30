@@ -93,8 +93,8 @@
 | `bluetooth/bluedroid/ble/ble_ibeacon` / `ble_eddystone_sender` / `ble_eddystone_receiver` | 信标（iBeacon / Eddystone） |
 | `bluetooth/bluedroid/classic_bt/bt_spp_acceptor` / `bt_spp_initiator` | 经典蓝牙 SPP（CB 模式） |
 | `bluetooth/bluedroid/classic_bt/bt_spp_vfs_acceptor` / `bt_spp_vfs_initiator` | 经典蓝牙 SPP（VFS 模式，高吞吐） |
-| `bluetooth/bluedroid/classic_bt/a2dp_sink_stream` / `a2dp_sink_stream_aac` | A2DP Sink 音频接收 + I2S 输出 |
-| `bluetooth/bluedroid/classic_bt/a2dp_source` / `a2dp_source_aac` | A2DP Source 音频发送 |
+| `bluetooth/bluedroid/classic_bt/a2dp_sink_stream` | A2DP Sink 音频接收 + I2S 输出（5.x 的示例树里已没有 AAC 变体） |
+| `bluetooth/bluedroid/classic_bt/a2dp_source` | A2DP Source 音频发送 |
 | `bluetooth/bluedroid/classic_bt/avrcp_absolute_volume` / `avrcp_ct_metadata` / `avrcp_ct_cover_art` | AVRCP 控制（音量/元数据/封面） |
 | `bluetooth/bluedroid/classic_bt/hfp_ag` / `hfp_hf` | HFP 免提（AG/HF） |
 | `bluetooth/bluedroid/classic_bt/bt_discovery` / `bt_l2cap_client` / `bt_l2cap_server` | 经典蓝牙发现与 L2CAP |

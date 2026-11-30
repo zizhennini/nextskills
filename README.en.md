@@ -8,7 +8,7 @@ DeepSeek Harness (DSH) plugin collection. Each skill is an independent package u
 
 | Plugin | Provides | Summary | Version |
 |---|---|---|---|
-| [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif development across 41 SDK repositories and 554 scenario recipes, with version floors and breakpoints | 2.0.1 |
+| [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif development across 41 SDK repositories and 554 scenario recipes, with version floors and breakpoints | 2.1.0 |
 
 ## Install
 

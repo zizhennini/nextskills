@@ -270,7 +270,7 @@ esp_err_t esp_mesh_set_active_duty_cycle(int dev_duty, mesh_ps_type_t type);   /
 | `esp_mesh_send` 报错 | 未连父节点或参数错 | 先等 `PARENT_CONNECTED`；`MESH_DATA_P2P` 的 `to` 须是路由表内地址 |
 | 收不到数据 | recv 任务未起或超时太短 | 用 `portMAX_DELAY` 阻塞等；确认 `PARENT_CONNECTED` 后才启收发任务 |
 | `esp_wifi_*` API 与 mesh 冲突 | 自组织模式下调了 Wi-Fi API | `esp_mesh_start` 后、`esp_mesh_stop` 前禁止调 `esp_wifi_connect/scan` 等（mesh 接管） |
-| 路由表不更新 / 节点丢失 | `CONFIG_MESH_ROUTE_TABLE_SIZE` 太小 | 按节点数调大该 Kconfig；增大 `set_xon_q_size` |
+| 路由表不更新 / 节点丢失 | `CONFIG_MESH_ROUTE_TABLE_SIZE` 太小 | 按节点数调大该 Kconfig；用 `esp_mesh_set_xon_qsize` 调大 RX 队列（默认 32） |
 | 用了 `create_default_wifi_sta/ap` | netif 类型错 | mesh 用专用 `esp_netif_create_default_wifi_mesh_netifs` |
 
 ## 参考

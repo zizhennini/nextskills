@@ -7,7 +7,7 @@
 | 符号 | 说明 |
 |---|---|
 | `CONFIG_IDF_TARGET` | 目标芯片名（`esp32`/`esp32s3`/`esp32c3`/...），由 `idf.py set-target` 设定 |
-| `CONFIG_IDF_TARGET_ARCH` | `riscv` / `xtensa` |
+| `CONFIG_IDF_TARGET_ARCH_XTENSA` / `CONFIG_IDF_TARGET_ARCH_RISCV` | 目标架构（互斥二选一；芯片名见 `CONFIG_IDF_TARGET`） |
 | `CONFIG_IDF_TARGET_ESP32` / `_ESP32S3` / `_ESP32C3` ... | 各目标布尔开关 |
 
 > 切目标必须 `idf.py set-target <chip>`，不要手改这些符号。
@@ -16,7 +16,7 @@
 
 | 符号 | 说明 |
 |---|---|
-| `CONFIG_PARTITION_TABLE_TYPE` | 单选：默认单 app / Factory+两 OTA / 自定义 CSV |
+| `CONFIG_PARTITION_TABLE_SINGLE_APP` / `_TWO_OTA` / `_CUSTOM` | 分区表方案（`PARTITION_TABLE_TYPE` 只是 choice 名，不是可设符号）；自定义表另配 `CONFIG_PARTITION_TABLE_CUSTOM_FILENAME` |
 | `CONFIG_PARTITION_TABLE_FILENAME` | 自定义 CSV 文件名（如 `partitions.csv`） |
 | `CONFIG_PARTITION_TABLE_OFFSET` | 分区表偏移（默认 `0x8000`） |
 | `CONFIG_PARTITION_TABLE_MD5` | 校验分区表 MD5 |
@@ -30,7 +30,7 @@ CSV 字段：`# Name, Type, SubType, Offset, Size, Flags`，`Type` = `app`/`data
 | `CONFIG_LOG_DEFAULT_LEVEL` | 编译期默认级别：`NONE`/`ERROR`/`WARN`/`INFO`/`DEBUG`/`VERBOSE` |
 | `CONFIG_LOG_MAXIMUM_LEVEL` | 允许的运行时最高级别（高于 DEFAULT 时需 `esp_log_level_set` 提级） |
 | `CONFIG_LOG_COLORS` | 终端彩色 |
-| `CONFIG_LOG_TIMESTAMP_SOURCE` | 时间戳来源（CPU tick / RTC） |
+| `CONFIG_LOG_TIMESTAMP_SOURCE_RTOS` / `_SYSTEM` / `_SYSTEM_FULL` / `_UNIX` / `_NONE` | 时间戳来源（choice 名为 `LOG_TIMESTAMP_SOURCE`） |
 
 > 运行时 `esp_log_level_set(tag, ESP_LOG_DEBUG)` 可对单个 tag 提级。
 
@@ -48,15 +48,15 @@ CSV 字段：`# Name, Type, SubType, Offset, Size, Flags`，`Type` = `app`/`data
 | 符号 | 说明 |
 |---|---|
 | `CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM` / `_DYNAMIC` | Wi-Fi RX 缓冲数量 |
-| `CONFIG_ESP_WIFI_TX_BUFFER` | TX 缓冲类型/数量 |
+| `CONFIG_ESP_WIFI_TX_BUFFER_TYPE` | TX 缓冲类型（动态/静态）；数量见 `CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM` / `CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM` |
 | `CONFIG_ESP_WIFI_NVS_ENABLED` | 是否用 NVS 存 Wi-Fi 配置 |
 | `CONFIG_BT_ENABLED` | 启用蓝牙（总开关） |
 | `CONFIG_BT_BLUEDROID_ENABLED` | Bluedroid 双模 Host（支持 Classic BT；用 `esp_ble_*`/`esp_spp_*`/`esp_a2d_*` API） |
 | `CONFIG_BT_NIMBLE_ENABLED` | NimBLE Host（仅 BLE，体积小；用 `ble_*` API，与 Bluedroid 互斥） |
 | `CONFIG_BT_CLASSIC_ENABLED` | 经典蓝牙（**仅 esp32**，依赖 `BT_BLUEDROID_ENABLED` + `SOC_BT_CLASSIC_SUPPORTED`） |
 | `CONFIG_BT_SPP_ENABLED` | SPP（经典蓝牙串口，依赖 Classic BT） |
-| `CONFIG_BT_A2DP_ENABLE` | A2DP 音频（依赖 Classic BT）；`CONFIG_BT_A2DP_CODEC_AAC_ENABLED` 启 AAC |
-| `CONFIG_BT_HFP_ENABLED` | HFP 免提（依赖 Classic BT） |
+| `CONFIG_BT_A2DP_ENABLE` | A2DP 音频（依赖 Classic BT）；IDF 内置编码只有 SBC，AAC 等需 `CONFIG_BT_A2DP_USE_EXTERNAL_CODEC` 由应用层实现 |
+| `CONFIG_BT_HFP_ENABLE` | HFP 免提（依赖 Classic BT；AG / Client 分别见 `CONFIG_BT_HFP_AG_ENABLE` / `CONFIG_BT_HFP_CLIENT_ENABLE`） |
 | `CONFIG_BLE_MESH` | ESP-BLE-MESH（蓝牙 Mesh，可配合 Bluedroid 或 NimBLE） |
 | `CONFIG_MESH_TOPOLOGY` | ESP-WIFI-MESH 拓扑（`TREE` / `CHAIN`） |
 | `CONFIG_MESH_MAX_LAYER` | Wi-Fi Mesh 最大层级 |
@@ -70,8 +70,8 @@ CSV 字段：`# Name, Type, SubType, Offset, Size, Flags`，`Type` = `app`/`data
 
 | 符号 | 说明 |
 |---|---|
-| `CONFIG_SPIFLASH_ENABLE_ENCRYPTED_READ_WRITE` | 启用加密读写 |
-| `CONFIG_FATFS_LFN_ENABLED` | FATFS 长文件名 |
+| `CONFIG_SPI_FLASH_ENABLE_ENCRYPTED_READ_WRITE` | 启用加密读写（注意是 `SPI_FLASH`，不是 `SPIFLASH`） |
+| `CONFIG_FATFS_LFN_HEAP` / `_STACK` / `_NONE` | FATFS 长文件名（choice 名为 `FATFS_LONG_FILENAMES`） |
 | `CONFIG_WL_SECTOR_SIZE` | wear_levelling 扇区（512/4096） |
 | `CONFIG_SPIFFS_*` | SPIFFS 参数 |
 
@@ -90,13 +90,13 @@ CSV 字段：`# Name, Type, SubType, Offset, Size, Flags`，`Type` = `app`/`data
 | `CONFIG_PM_ENABLE` | 电源管理框架 |
 | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` | tickless（节电） |
 | `CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ` | 默认主频 |
-| `CONFIG_PM_SLP_DEFAULT_PARAMS_OPTIMIZE` | 默认睡眠参数优化 |
+| `CONFIG_PM_SLP_DEFAULT_PARAMS_OPT` | 默认睡眠参数优化 |
 
 ## 构建/优化（项目级常见）
 
 | 符号 | 说明 |
 |---|---|
-| `CONFIG_COMPILER_OPTIMIZATION_*` | `NONE`/`SIZE`/`PERFORMANCE`/`ASSERTIONS` |
+| `CONFIG_COMPILER_OPTIMIZATION_*` | 优化等级：`_DEBUG` / `_SIZE` / `_PERF` / `_NONE`；断言级别见 `CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_ENABLE` / `_SILENT` / `_DISABLE` |
 | `CONFIG_COMPILER_WARN_WRITE_STRINGS` | 字符串常量写警告 |
 | `CONFIG_BOOTLOADER_LOG_LEVEL` | bootloader 日志级别 |
 | `CONFIG_ESPTOOLPY_FLASHSIZE` | Flash 大小（`2MB`/`4MB`/`8MB`/...） |

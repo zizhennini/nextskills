@@ -96,7 +96,7 @@ esp_err_t esp_partition_erase_range(const esp_partition_t *partition,
 
 ### 关键 Kconfig
 
-- `CONFIG_PARTITION_TABLE_TYPE`：`Single factory app` / `Factory app, two OTA` / `Custom partition table CSV`
+- `CONFIG_PARTITION_TABLE_SINGLE_APP` / `CONFIG_PARTITION_TABLE_TWO_OTA` / `CONFIG_PARTITION_TABLE_CUSTOM`（`PARTITION_TABLE_TYPE` 是 choice 名；自定义表另配 `CONFIG_PARTITION_TABLE_CUSTOM_FILENAME`）
 - `CONFIG_PARTITION_TABLE_FILENAME`：自定义 CSV 文件名
 - `CONFIG_PARTITION_TABLE_OFFSET`：分区表偏移（默认 0x8000）
 - `CONFIG_PARTITION_TABLE_MD5`：启用 MD5 校验
@@ -119,4 +119,4 @@ esp_err_t esp_partition_erase_range(const esp_partition_t *partition,
 - `examples/storage/partition_api/partition_ops` — 分区读写擦
 - `examples/storage/partition_api/partition_mmap` — 内存映射读
 - ESP-IDF `docs/en/api-guides/partition-tables.rst`
-- ESP-IDF `components/spi_flash/include/esp_partition.h`
+- ESP-IDF `components/esp_partition/include/esp_partition.h`（5.x 起分区 API 在 `esp_partition` 组件，不在 `spi_flash`）

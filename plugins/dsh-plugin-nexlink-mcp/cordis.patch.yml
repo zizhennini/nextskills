@@ -1,0 +1,8 @@
+# Cordis bundle patch — mount the NexLink MCP client on the Host.
+#
+# The row is our own package: it resolves dsh-mcp-client from the running DSH
+# installation and spawns the bundled NexLink MCP server, so no path in this
+# file depends on where the bundle was installed.
+- insert:
+    - id: nexlink-mcp
+      name: dsh-plugin-nexlink-mcp

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A NexLink debugger linked over MCP to an agent that drives its tools">
+  <g fill="none" stroke="#0B6BCB" stroke-linecap="round" stroke-linejoin="round">
+    <!-- NexLink board -->
+    <rect x="52" y="112" width="132" height="86" rx="10" stroke-width="2.6"/>
+    <rect x="74" y="136" width="52" height="38" rx="4" stroke-width="1.8" stroke="#5B8DBE"/>
+    <path d="M142 152h22M142 166h22" stroke-width="1.8" stroke="#5B8DBE"/>
+    <!-- wireless waves above the board -->
+    <path d="M150 96a18 18 0 0 1 24 0" stroke-width="2.2"/>
+    <path d="M140 80a34 34 0 0 1 44 0" stroke-width="2.2"/>
+    <!-- link -->
+    <path d="M190 155h96" stroke-width="2.2" stroke-dasharray="7 7" stroke="#7AA6CC"/>
+    <!-- MCP bridge -->
+    <rect x="292" y="131" width="52" height="48" rx="9" stroke-width="2.4"/>
+    <path d="M306 147h24M306 157h24M306 167h14" stroke-width="2"/>
+    <!-- link -->
+    <path d="M350 155h92" stroke-width="2.2" stroke-dasharray="7 7" stroke="#7AA6CC"/>
+    <!-- agent -->
+    <rect x="448" y="104" width="128" height="102" rx="14" stroke-width="2.6"/>
+    <path d="M472 134h80M472 152h80M472 170h52" stroke-width="2.4"/>
+  </g>
+  <circle cx="238" cy="155" r="4.6" fill="#0B6BCB"/>
+  <circle cx="396" cy="155" r="4.6" fill="#0B6BCB"/>
+</svg>

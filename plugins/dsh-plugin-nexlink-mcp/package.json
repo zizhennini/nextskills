@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-nexlink-mcp",
+  "version": "0.1.0",
+  "description": "Drive the NexLink ESP32-S3 wireless debugger from DeepSeek Harness over MCP: serial, protocol capture, PWM/SPI/I2C, target reset, and USB role control.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "server",
+    "skills"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "mcp",
+    "nexlink",
+    "espressif",
+    "esp32",
+    "debugger",
+    "serial"
+  ],
+  "author": "zizhennini",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zizhennini/nextskills.git",
+    "directory": "plugins/dsh-plugin-nexlink-mcp"
+  },
+  "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-nexlink-mcp"
+}

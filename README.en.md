@@ -9,6 +9,7 @@ DeepSeek Harness (DSH) plugin collection. Each skill is an independent package u
 | Plugin | Provides | Summary | Version |
 |---|---|---|---|
 | [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif development across 41 SDK repositories and 554 scenario recipes, with version floors and breakpoints | 2.1.0 |
+| [`dsh-plugin-nexlink-mcp`](plugins/dsh-plugin-nexlink-mcp) | `nexlink` | Drive a NexLink ESP32-S3 wireless debugger over MCP: serial, timestamped captures, PWM/SPI/I2C, reset, USB role | 0.1.0 |
 
 ## Install
 

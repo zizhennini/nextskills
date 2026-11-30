@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "NexLink MCP",
+    "description": "让 DeepSeek Harness 通过 MCP 驱动 NexLink（ESP32-S3 无线硬件调试器）：读串口、看带时间戳的协议抓包、测/发 PWM、抓 SPI 与 I2C、把目标板复位进下载模式、切换 USB 角色。需要装有 mcp 与 httpx 的 Python 解释器，以及可访问的 NexLink 设备。插件按需启动一个本地 stdio MCP 进程；关闭插件即移除这些工具。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

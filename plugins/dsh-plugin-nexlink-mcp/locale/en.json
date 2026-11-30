@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "NexLink MCP",
+    "description": "Drive a NexLink ESP32-S3 wireless debugger from DeepSeek Harness through MCP: read serial output, inspect timestamped protocol captures, measure or emit PWM, capture SPI and I2C traffic, reset the target into download mode, and switch the USB role. Requires Python with the 'mcp' and 'httpx' packages, and a reachable NexLink device. The plugin starts one local stdio MCP process on demand; turning it off removes its tools.",
+    "detail": "docs/DETAIL.md"
+  }
+}

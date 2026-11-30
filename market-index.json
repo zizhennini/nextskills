@@ -97,6 +97,51 @@
           "new"
         ]
       }
+    },
+    {
+      "name": "dsh-plugin-nexlink-mcp",
+      "title": {
+        "en": "NexLink MCP",
+        "zh": "NexLink MCP"
+      },
+      "description": {
+        "en": "Connect DeepSeek Harness to a NexLink ESP32-S3 wireless debugger over MCP: serial, timestamped protocol captures, PWM/SPI/I2C, target reset, and USB role control.",
+        "zh": "通过 MCP 把 DeepSeek Harness 接到 NexLink（ESP32-S3 无线硬件调试器）：串口、带时间戳的协议抓包、PWM/SPI/I2C、目标板复位、USB 角色切换。"
+      },
+      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-nexlink-mcp/icon.svg",
+      "author": "zizhennini",
+      "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-nexlink-mcp",
+      "repository": {
+        "url": "https://github.com/zizhennini/nextskills",
+        "directory": "plugins/dsh-plugin-nexlink-mcp"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796036044,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-0"
+          }
+        }
+      ],
+      "metadata": {
+        "category": "embedded",
+        "keywords": [
+          "nexlink",
+          "mcp",
+          "debugger",
+          "serial",
+          "esp32",
+          "hardware",
+          "probe"
+        ],
+        "labels": [
+          "new"
+        ]
+      }
     }
   ]
 }

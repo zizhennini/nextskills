@@ -1,0 +1,60 @@
+{
+  "name": "dsh-plugin-lvgl-workbench",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "LVGL 9 screen designer and C exporter for DeepSeek Harness",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "lvgl"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "locale/*.json",
+    "assets",
+    "skills",
+    "cordis.patch.yml",
+    "preview.html",
+    "core.js",
+    "bridge.js",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "node dev/scripts/bundle.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zizhennini/nextskills.git",
+    "directory": "plugins/dsh-plugin-lvgl-workbench"
+  },
+  "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-lvgl-workbench"
+}

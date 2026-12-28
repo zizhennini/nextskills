@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LVGL 工作台</title><body style="margin:0;background:#101721"><main data-sid="smoke" id="preview" style="max-width:860px;margin:auto;height:100vh"></main><script>localStorage.removeItem("lvgl-workbench:v1:smoke")</script><script src="client.js"></script><script>
+const $=s=>document.querySelector('main').shadowRoot.querySelector(s)
+$('#tools button:nth-child(3)').click()
+$('#rotate').click()
+$('#code').click()
+document.title=$('textarea').value.includes('lv_bar_create') && $('textarea').value.includes('320x240')?'PASS':'FAIL'
+</script></body></html>

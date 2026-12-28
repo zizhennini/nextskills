@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "screen": 4,
+  "rotate": false,
+  "touch": 1,
+  "pins": {},
+  "items": [
+    {
+      "type": "label",
+      "x": 20,
+      "y": 24,
+      "w": 180,
+      "h": 24,
+      "text": "工作室  /  01",
+      "value": 60,
+      "id": "room"
+    },
+    {
+      "type": "label",
+      "x": 20,
+      "y": 75,
+      "w": 180,
+      "h": 24,
+      "text": "65%",
+      "value": 60,
+      "id": "percent"
+    },
+    {
+      "type": "slider",
+      "x": 22,
+      "y": 112,
+      "w": 192,
+      "h": 12,
+      "text": "",
+      "value": 65,
+      "id": "brightness",
+      "target": "percent"
+    },
+    {
+      "type": "label",
+      "x": 20,
+      "y": 163,
+      "w": 100,
+      "h": 24,
+      "text": "电源",
+      "value": 60,
+      "id": "power_label"
+    },
+    {
+      "type": "switch",
+      "x": 164,
+      "y": 158,
+      "w": 52,
+      "h": 28,
+      "text": "",
+      "value": 100,
+      "id": "power"
+    },
+    {
+      "type": "button",
+      "x": 20,
+      "y": 242,
+      "w": 200,
+      "h": 48,
+      "text": "电源控制",
+      "value": 60,
+      "id": "toggle_power",
+      "toggle": "power"
+    }
+  ]
+}

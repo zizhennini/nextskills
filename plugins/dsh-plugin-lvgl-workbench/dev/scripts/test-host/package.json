@@ -1,0 +1,1 @@
+{"name":"lvgl-test-host","private":true,"dependencies":{"@deepseek-ai/dsh":"^0.3.0-rc.4","lucide-static":"^0.468.0","playwright-core":"^1.54.2"}}

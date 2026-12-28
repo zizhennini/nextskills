@@ -1,0 +1,20 @@
+<main>
+<header><span class="logo" data-icon="layers"></span><strong>LVGL Workbench</strong><small class="wide"> /　主控页</small><span class="push"></span><button id="theme" data-icon="sun" aria-label="切换主题" title="切换主题"></button><button id="undo" data-icon="undo-2" aria-label="撤销" title="撤销"></button><button class="primary" id="mode">试运行</button></header>
+<nav><button class="active" id="design" data-icon="pencil">设计</button><button id="board" data-icon="cpu">硬件</button><button id="sync" hidden>同步到会话</button><span class="push"></span><button id="load">导入</button><input type="file" accept=".json" hidden><button id="save">导出</button><button id="code">C 代码</button></nav>
+<section id="proposal" hidden><span></span><button id="accept" class="primary">采纳</button><button id="reject">忽略</button></section>
+<div id="space">
+<aside id="left"><h3>添加控件</h3><section id="tools"></section><hr><h3>图层</h3><div id="tree"></div></aside>
+<div id="surface"><section class="bar"><select id="panel" aria-label="屏幕"></select><button id="rotate" data-icon="rotate-cw" title="旋转 90°" aria-label="旋转屏幕"></button><span class="push"></span><button id="minus" aria-label="缩小">−</button><button id="zoom">适应</button><button id="plus" aria-label="放大">＋</button></section>
+<div id="stage"><div id="paper"><div id="caption"></div><svg id="screen" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+<div id="events" hidden></div></div>
+<aside id="right">
+<div id="editor"><h3>控件属性</h3><section><select id="layers" aria-label="控件"></select><button id="remove">删除</button></section><small id="identity"></small><hr><h3>位置与尺寸 · px</h3>
+<section id="fields"></section><hr><section id="detail"></section><div id="binding"></div></div>
+<details id="hardware"><summary>布局与接线</summary><h3>触摸控制器</h3><select id="touch" aria-label="触摸芯片"></select><section id="pins"></section>
+<small>仅检查重复分配。SPI 触摸复用时钟和 MOSI。引脚请核对板卡修订版。</small>
+<div id="report"></div><button id="review">生成检查摘要</button></details>
+</aside></div>
+<div id="tabs"><button>图层</button><button class="active">画布</button><button>属性</button></div>
+<footer><span id="message" role="status"></span><output></output></footer>
+<dialog id="result"><section><strong id="fileName"></strong><button class="push" id="close">关闭</button></section><textarea readonly></textarea><button class="primary" id="download">下载 ui.c</button></dialog>
+</main>

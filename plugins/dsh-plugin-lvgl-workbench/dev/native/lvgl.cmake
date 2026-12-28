@@ -1,0 +1,7 @@
+get_filename_component(LVROOT "${CMAKE_CURRENT_LIST_DIR}/../.local/lvgl-9.3.0" ABSOLUTE)
+if(NOT EXISTS "${LVROOT}/lvgl.h")
+  message(FATAL_ERROR "Run scripts/fetch-lvgl.ps1 first")
+endif()
+file(GLOB_RECURSE LV_SRC "${LVROOT}/src/*.c")
+list(FILTER LV_SRC EXCLUDE REGEX "/(libs|drivers|others|draw/(arm2d|dma2d|espressif|eve|nema_gfx|nxp|opengles|renesas|sdl|sw/arm2d|vg_lite))/" )
+list(APPEND LV_SRC "${LVROOT}/src/libs/bin_decoder/lv_bin_decoder.c")

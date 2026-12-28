@@ -1,0 +1,3 @@
+- insert:
+    - id: lvgl-workbench
+      name: dsh-plugin-lvgl-workbench

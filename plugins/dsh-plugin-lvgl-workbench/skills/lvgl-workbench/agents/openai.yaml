@@ -1,0 +1,4 @@
+interface:
+  display_name: "LVGL Workbench"
+  short_description: "Design LVGL 9 screens, check display layouts and generate C"
+  default_prompt: "Review the current LVGL Workbench screen and suggest layout improvements."

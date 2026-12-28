@@ -32,3 +32,8 @@ is also Apache-2.0.
 The plugins register local skills only. No upstream SDK source tree is
 redistributed in full; the skill files cite upstream APIs and quote short
 excerpts for reference.
+
+## plugins/dsh-plugin-lvgl-workbench
+
+The bundled interface uses icons from lucide-static 0.468.0.
+See plugins/dsh-plugin-lvgl-workbench/THIRD_PARTY_NOTICES.md for license terms.

@@ -162,6 +162,55 @@
           "tools"
         ]
       }
+    },
+    {
+      "name": "dsh-plugin-lvgl-workbench",
+      "title": {
+        "en": "LVGL Workbench",
+        "zh": "LVGL 工作台"
+      },
+      "description": {
+        "en": "Design LVGL 9 screens in the DSH sidebar, check pin assignments, preview interactions and export JSON and C.",
+        "zh": "在 DSH 侧栏设计 LVGL 9 界面，检查引脚分配、预览控件联动，导出 JSON 工程与 C 代码。"
+      },
+      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-lvgl-workbench/assets/icon-180.png",
+      "author": "zizhennini",
+      "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-lvgl-workbench",
+      "repository": {
+        "url": "https://github.com/zizhennini/nextskills",
+        "directory": "plugins/dsh-plugin-lvgl-workbench"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1798464681,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zizhennini/nextskills",
+            "commit": "8d85f3428579cd5649e117dc5a56dd4307ca8c7c",
+            "path": "plugins/dsh-plugin-lvgl-workbench"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-0"
+          }
+        }
+      ],
+      "metadata": {
+        "category": "embedded",
+        "keywords": [
+          "lvgl",
+          "esp32",
+          "esp-idf",
+          "st7789",
+          "touch",
+          "gui"
+        ],
+        "labels": [
+          "new",
+          "tools",
+          "skill"
+        ]
+      }
     }
   ]
 }

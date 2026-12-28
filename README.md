@@ -10,8 +10,15 @@ DeepSeek Harness（DSH）插件合集。每个技能是 `plugins/` 下的一个�
 |---|---|---|---|
 | [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif 全生态开发：41 个 SDK 仓库、554 个场景 recipe，含版本基线与断层表 | 2.1.0 |
 | [`dsh-plugin-nexlink-mcp`](plugins/dsh-plugin-nexlink-mcp) | `nexlink` | 通过 MCP 驱动 [NexLink](https://github.com/zizhennini/nexlink)（ESP32-S3 无线调试器）：串口、带时间戳的抓包、PWM/SPI/I2C、复位与 USB 角色 | 0.1.0 |
+| [`dsh-plugin-lvgl-workbench`](plugins/dsh-plugin-lvgl-workbench) | `lvgl-workbench` | 在 DSH 侧栏设计 LVGL 9 界面，检查引脚分配、预览控件联动，导出 JSON 工程与 C 代码。 | 0.3.0 |
 
 ## 安装
+
+LVGL 工作台原型可直接从固定的 Git 提交安装。
+
+```bash
+dsh plugin --profile desktop add "git+https://github.com/zizhennini/nextskills.git#8d85f3428579cd5649e117dc5a56dd4307ca8c7c&path:/plugins/dsh-plugin-lvgl-workbench"
+```
 
 从 npm 安装（最快）：
 

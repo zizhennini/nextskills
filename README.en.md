@@ -10,8 +10,15 @@ DeepSeek Harness (DSH) plugin collection. Each skill is an independent package u
 |---|---|---|---|
 | [`dsh-plugin-esp-dev-skill`](plugins/dsh-plugin-esp-dev-skill) | `esp-dev-skill` | Espressif development across 41 SDK repositories and 554 scenario recipes, with version floors and breakpoints | 2.1.0 |
 | [`dsh-plugin-nexlink-mcp`](plugins/dsh-plugin-nexlink-mcp) | `nexlink` | Drive a [NexLink](https://github.com/zizhennini/nexlink) ESP32-S3 wireless debugger over MCP: serial, timestamped captures, PWM/SPI/I2C, reset, USB role | 0.1.0 |
+| [`dsh-plugin-lvgl-workbench`](plugins/dsh-plugin-lvgl-workbench) | `lvgl-workbench` | Design LVGL 9 screens in the DSH sidebar, check pin assignments, preview interactions and export JSON and C. | 0.3.0 |
 
 ## Install
+
+Install the LVGL Workbench prototype from its pinned Git revision.
+
+```bash
+dsh plugin --profile desktop add "git+https://github.com/zizhennini/nextskills.git#8d85f3428579cd5649e117dc5a56dd4307ca8c7c&path:/plugins/dsh-plugin-lvgl-workbench"
+```
 
 From npm (fastest):
 

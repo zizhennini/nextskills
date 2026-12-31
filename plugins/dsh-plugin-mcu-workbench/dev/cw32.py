@@ -1,4 +1,4 @@
-"""NexLink TCP DAP client. Use one transfer per command; batch at TCP level."""
+"""NexLink TCP DAP client with batched DRW reads and verified page writes."""
 import socket,struct,time,sys,json,http.client,re,hashlib
 from pathlib import Path
 import os
@@ -18,24 +18,43 @@ def recv(n):
         b+=p
     return b
 class TransferError(RuntimeError):pass
+progress=lambda stage,done,total:None
 def tx(*ops):
-    s.sendall(b''.join(bytes([5,0,1,r])+ (b'' if r&2 else word(v)) for r,v in ops))
-    values=[];failed=False
-    for r,v in ops:
-        h=recv(3)
-        if h!=bytes([5,1,1]):failed=True;continue
-        if r&2: values.append(num(recv(4)))
-    if failed:raise TransferError("SWD transfer failed")
-    return values
+    # NexLink accepts 204 transfers per packet. One response per command.
+    check(0<len(ops)<=204,'invalid batch size')
+    payload=b''.join(bytes([r])+(b'' if r&2 else word(v)) for r,v in ops)
+    s.sendall(bytes([5,0,len(ops)])+payload)
+    cmd,count,status=recv(3)
+    check(cmd==5 and count<=len(ops),'invalid DAP response')
+    n=sum(bool(r&2) for r,_ in ops[:count])
+    values=struct.unpack('<%dI'%n,recv(4*n))
+    if status!=1 or count!=len(ops):raise TransferError('SWD transfer failed')
+    return list(values)
 def read(addr):return tx((5,addr),(15,0))[0]
 def write(addr,v):tx((5,addr),(13,v),(14,0))
 def block(addr,n):
+    check(n%4==0 and addr%4==0,'unaligned transfer')
     data=bytearray()
     while n:
-        k=min(n,128,1024-addr%1024)
-        data+=b''.join(map(word,tx((5,addr),*([(15,0)]*(k//4)))))
+        k=min(n,512,1024-addr%1024)
+        try:words=tx((5,addr),*([(15,0)]*(k//4)))
+        except TransferError:
+            # RAM and application flash only. Readdress before each short retry.
+            if not (k>64 and (0<=addr<=65536-k or 0x20000000<=addr<=0x20002000-k)):raise
+            print('SWD short read retry',hex(addr),flush=True)
+            words=[]
+            for offset in range(0,k,64):
+                words.extend(tx((5,addr+offset),*([(15,0)]*(min(64,k-offset)//4))))
+        data+=b''.join(map(word,words))
         n-=k;addr+=k
     return bytes(data)
+FAST_ELF='8619a939650ba96625b66ca8bdcf345228bc54107e1b5e6438289d0d990dfcc6'
+CLOCK_ELFS=(FAST_ELF,'2dda61000f5925a5adb88742b3fa2003b963c931aa4e2d1b328837a646fa4ed0')
+SUPPORTED=(*CLOCK_ELFS,'97cbcd5c050a7eeaf79b7b6e5d8fce3f376be405d2cb68046839b32fee3b4085','0dd4c4c70c34927b34c05d5609e3cb7282d02d7ff2500afc196c562ae8c1d9ad')
+def set_clock(hz):
+    check(hz in (100000,250000,500000),'unsupported clock')
+    s.sendall(bytes([0x11])+word(hz))
+    check(recv(2)==bytes([0x11,1]),'SWJ clock rejected')
 def identify():
     s.sendall(b'\x02\x01')
     check(recv(2)==b'\x02\x01','connect')
@@ -83,7 +102,8 @@ def until(a,mask,expected,timeout=3):
         if v&mask==expected:return v
         check(time.monotonic()<end,f'timeout {a:x} value {v:x}')
 def getreg(r):
-    write(DH+4,r)
+    status,value=tx((5,DH+4),(13,r),(5,DH),(15,0),(5,DH+8),(15,0))
+    if status&65536:return value
     until(DH,65536,65536)
     return read(DH+8)
 def step():
@@ -139,8 +159,8 @@ BUF=BASE+0x400
 STOP=BASE+0x300
 def loadram(addr,b):
     check(BASE<=addr and addr+len(b)<=BUF+512 and len(b)%4==0,'RAM range')
-    for i in range(0,len(b),64):
-        part=b[i:i+64]
+    for i in range(0,len(b),512):
+        part=b[i:i+512]
         tx((5,addr+i),*((13,x[0]) for x in struct.iter_unpack('<I',part)),(14,0))
     verify_range(addr,b)
 def reg(r,value):
@@ -153,17 +173,18 @@ def call(off,*args):
     ops=[]
     for r,value in values:
         ops.extend([(5,DH+8),(13,value),(5,DH+4),(13,65536+r),(5,DH),(15,0)])
-    check(all(flag&65536 for flag in tx(*ops)),'register not ready')
-    ops=[]
+    count=len(values)
     for r,value in values:
         ops.extend([(5,DH+4),(13,r),(5,DH),(15,0),(5,DH+8),(15,0)])
-    actual=tx(*ops)
+    response=tx(*ops)
+    check(all(flag&65536 for flag in response[:count]),"register not ready")
+    actual=response[count:]
     for (r,value),flag,v in zip(values,actual[::2],actual[1::2]):
         check(flag&65536 and (v==value if r!=16 else v&0x1000000),'FLM register verification failed')
     write(DH,KEY|9)
     until(DH,0x20000,0x20000,4)
-    pc=getreg(15)
-    result=getreg(0)
+    ready,pc,ready0,result=tx(*[pair for r in (15,0) for pair in ((5,DH+4),(13,r),(5,DH),(15,0),(5,DH+8),(15,0))])
+    check(ready&ready0&65536,'FLM result not ready')
     print('FLM',hex(off),hex(pc),hex(result),flush=True)
     check(pc in [STOP,STOP+2] and result==0,'FLM failure')
 def restart():
@@ -211,16 +232,19 @@ def flash(mode):
     else:
         pages=[(a,(image[a:a+512]+old[a+len(image[a:a+512]):a+512])) for a in range(0,len(image),512) if image[a:a+512]!=old[a:a+len(image[a:a+512])]]
         pages.reverse()
-    if mode=='download' and pages and block(0,128)==image[:128]:
+    if mode=='download' and pages and block(pages[-1][0],512)==pages[-1][1]:
         try:verify_range(0,image)
         except RuntimeError:pass
         else:
             print('Keil image verified, no changed pages')
             return
+    progress('核对原始镜像',0,len(pages))
     verify_range(0,old[:len(image)])
     if not pages:
         print('Keil image verified, no changed pages');return
-    for a,_ in pages:verify_range(a,old[a:a+512],2)
+    for i,(a,_) in enumerate(pages):
+        verify_range(a,old[a:a+512],2)
+        progress('写前复核',i+1,len(pages))
     check(read(DH)&0x20001==0,'target busy')
     pending=OUT/'write-pending.json'
     check(not pending.exists(),'Previous programming incomplete; check write-pending.json')
@@ -237,7 +261,8 @@ def flash(mode):
             call(0xb9,1)
             verify_range(a,blank)
         print('write plan',len(pages),'pages',flush=True)
-        for a,b in pages:
+        for i,(a,b) in enumerate(pages):
+            progress(f'写入 0x{a:04X}',i,len(pages))
             print('page',hex(a),flush=True)
             loadram(BUF,b)
             pending.write_text(json.dumps(dict(address=a,image=hashlib.sha256(image).hexdigest(),backup=hashlib.sha256(old).hexdigest())))
@@ -247,9 +272,11 @@ def flash(mode):
             call(0xb9,2)
             verify_range(a,b)
             print('page verified',hex(a),flush=True)
+            progress('逐页校验',i+1,len(pages))
             if mode=='trial':
                 erase(a)
                 print('blank restored',flush=True)
+        progress('整幅校验与复位',len(pages),len(pages))
         verify_range(0,image)
         pending.unlink(missing_ok=True)
     finally:
@@ -267,9 +294,10 @@ def main():
     h=http.client.HTTPConnection(HOST,timeout=4)
     h.request('GET','/api/status')
     j=json.load(h.getresponse());h.close()
-    check(j['project']=='nexlink' and j['usbmode']=='off' and j['elf'].startswith('6675b8dfdcdd'),'wrong probe')
+    check(j['project']=='nexlink' and j['usbmode']=='off' and j['elf'] in SUPPORTED,'wrong probe')
     with socket.create_connection((HOST,5555),timeout=5) as s:
         s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+        if j['elf'] in CLOCK_ELFS:set_clock(int(os.getenv('SWD_HZ','250000')))
         sig=identify()
         check(sig.startswith(b"CW32F030C8T6-LQFP48") and num(sig[24:28])==65536,"unexpected device")
         if "registers" in sys.argv:

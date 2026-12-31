@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 const host=process.env.NEXLINK_IP||'192.168.4.1'
 async function status(){
  const s=await (await fetch('http://'+host+'/api/status',{signal:AbortSignal.timeout(4000)})).json()
- assert.equal(s.elf,'6675b8dfdcdd7edd91422f52efdd299fc07498eae28a3acf6d60e9655b45e251')
+ assert(['8619a939650ba96625b66ca8bdcf345228bc54107e1b5e6438289d0d990dfcc6','2dda61000f5925a5adb88742b3fa2003b963c931aa4e2d1b328837a646fa4ed0','0dd4c4c70c34927b34c05d5609e3cb7282d02d7ff2500afc196c562ae8c1d9ad','97cbcd5c050a7eeaf79b7b6e5d8fce3f376be405d2cb68046839b32fee3b4085'].includes(s.elf))
  assert.equal(s.usbmode,'off')
  return s
 }
@@ -16,6 +16,7 @@ console.log('baud',s.baud,'rx',s.rx,'tx',s.tx)
 const port=net.connect(3333,host)
 try{
  await once(port,'connect',{signal:AbortSignal.timeout(4000)})
+ port.setNoDelay(true)
  let buf='',start=performance.now()
  const rows=[],samples=[]
  port.on('data',data=>{
@@ -38,12 +39,23 @@ try{
  if(rows.length>=6&&new Set(rows.map(r=>r[1])).size===2){
   writeFileSync(existsSync('../boards')?'../boards/CW32-UART.csv':'.local/reports/CW32-UART.csv','ms,PC13\n'+rows.join('\n')+'\n')
   if(process.argv.includes('--echo')){
-   const nonce='CW'+randomBytes(3).toString('hex')
+   // Upper-case alphabet excludes every character used by the demo's telemetry.
+   const alphabet='ABCDFGHIJKLMNOQU'
+   const nonce=Array.from(randomBytes(8),x=>alphabet[x&15]).join('')
+   const received=()=>[...answer].filter(c=>alphabet.includes(c)).join('')
    let answer=''
    port.on('data',x=>answer+=x.toString('latin1'))
-   for(const c of nonce){port.write(c);await wait(4)}
-   await wait(950)
-   assert(answer.replace(/\[(?:RE)?SET\]\r?\n|cycle=\d+ sample=\d+\r?\n/g,'').includes(nonce),'No matching echo')
+   // Begin in the demo's 500 ms quiet interval. Do not flood its UART ISR.
+   const deadline=performance.now()+1500
+   while(!answer.includes('[SET]\r\n')&&performance.now()<deadline)await wait(5)
+   answer=''
+   for(const [index,c] of [...nonce].entries()){
+    port.write(c)
+    const until=performance.now()+600
+    while(received()!==nonce.slice(0,index+1)&&performance.now()<until)await wait(3)
+   }
+   await wait(80)
+   assert.equal(received(),nonce,'No matching echo')
    console.log('8-byte echo PASS')
   }
  }

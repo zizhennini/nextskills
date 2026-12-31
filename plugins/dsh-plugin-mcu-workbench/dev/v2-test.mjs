@@ -46,6 +46,7 @@ try{
   assert.equal(stop.bytes.length,64)
   const cycle=stop.locals.cycle
   assert.equal(typeof cycle,'number')
+  const start=performance.now()
   for(const a of [0x1a34,0x1a38,0x1a3e,0x1a46,0x1a4c]){
    const d=await act('into')
    assert.equal(d.registers.PC,a)
@@ -57,6 +58,7 @@ try{
     await page.screenshot({path:'.local/reports/v2-watch.png',fullPage:true})
    }
   }
+  console.log('five steps seconds',(performance.now()-start)/1000)
   assert.equal((await act('out')).registers.PC,0x1998)
   assert.equal((await act('over')).locals.sample,(cycle&7)*3+7)
   await act('resume')

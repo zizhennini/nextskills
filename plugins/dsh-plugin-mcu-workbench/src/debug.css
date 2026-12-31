@@ -1,7 +1,15 @@
 #debug{max-width:1550px;padding:18px 22px}#debug .title{flex-wrap:wrap}#debug small,#dbInfo,#dbStamp,#dbLocation{color:var(--sub)}.dbMeta{margin:6px 0 12px;gap:14px!important}#dbIp{width:130px;font:13px var(--mono);padding:3px 8px;min-height:27px}#debug a{color:var(--accent)}
 .dbTools,.dbHead,#dbPoints{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#dbProject{font:12px var(--mono);padding:8px 0;color:var(--sub)}
+#dbProject pre,#dbStack{max-height:130px;overflow:auto}
+#dbProgress:not([hidden]){display:flex;align-items:center;gap:14px;padding:10px;background:var(--soft)}
+#dbProgress progress{flex:1;min-width:60px;accent-color:var(--accent)}
+#dbStack button{display:block;width:100%;text-align:left;font:12px var(--mono)}
+#dbLocals details>*:not(summary){padding-left:14px;border-left:1px solid var(--line)}
+#dbLocals summary,#dbProject summary{cursor:pointer}
+#dbLocals{font:12px/2 var(--mono);white-space:pre-wrap;color:var(--accent)}
 #dbLocals,#dbResults{padding:0 12px;max-height:145px;overflow:auto}
-#dbLocals>div,#dbResults>div{display:flex;gap:8px;align-items:center;padding:5px 0;font:12px var(--mono);overflow-wrap:anywhere}
+#dbResults>div{display:flex;gap:8px;align-items:center;padding:5px 0;font:12px var(--mono);overflow-wrap:anywhere}
 #dbLocals b,#dbResults b{margin-left:auto;color:var(--accent)}
 #dbExpr{flex:1;min-width:0}
 .dbGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(370px,1fr);gap:12px}

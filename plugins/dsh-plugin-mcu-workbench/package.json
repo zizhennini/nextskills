@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-mcu-workbench",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Embedded project inspector, telemetry scope and LVGL designer for DeepSeek Harness",
   "license": "Apache-2.0",
   "type": "module",

@@ -1,4 +1,4 @@
-# MCU Workbench · 0.3.0
+# MCU Workbench · 0.4.0
 
 DeepSeek Harness 综合嵌入式工作台。使用 DSH Web 0.3.0-rc.4 作为测试宿主，也可直接在现代浏览器打开 preview.html 离线使用。与 LVGL 独立版分开注册，保留两个插件时，各自保存独立草稿。
 
@@ -8,7 +8,7 @@ DeepSeek Harness 综合嵌入式工作台。使用 DSH Web 0.3.0-rc.4 作为测�
 
 ## 快速体验
 
-1. 在 DSH 插件管理页安装 dsh-plugin-mcu-workbench-0.3.0.tgz 并启用。在右侧栏新建标签，选择 MCU 工作台。若当前宿主不支持本地包，请用随附的独立预览。
+1. 在 DSH 插件管理页安装 dsh-plugin-mcu-workbench-0.4.0.tgz 并启用。在右侧栏新建标签，选择 MCU 工作台。若当前宿主不支持本地包，请用随附的独立预览。
 2. 初次进入的波形是合成演示。点击新建可选择 ESP-IDF、PlatformIO、Arduino 或 Zephyr。点击导出，解压 ZIP 后在 telemetry 目录用对应 SDK 构建。示例通过控制台打印 temperature 和 current 合成数值，不驱动显示或操作引脚。
 3. 打开已有工程时，浏览器只读取文件名和支持的工程配置。切换会替换当前工作台草稿，请先导出。导入工程不会切换 DSH 的终端工作目录。工具不会自动执行导入的脚本、安装 SDK 或烧录。
 4. 引脚页可分配信号、检查重复编号，并从当前 LVGL 硬件配置合并尚未分配的信号。共用总线、启动脚、电平和实际封装须自行核对。工程页芯片为装饰示意。接线仅作记录，不自动写入驱动。

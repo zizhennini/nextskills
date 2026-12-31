@@ -14,19 +14,28 @@ ORIGIN=f'http://127.0.0.1:{PORT}'
 names=[f'R{i}' for i in range(13)]+['SP','LR','PC','xPSR']
 
 def registers():
-    # Keep each CMSIS-DAP command independent; send them as a TCP batch.
+    # Fetch the full register file in one CMSIS-DAP transfer.
     values={}
-    for start in range(0,len(names),5):
+    for start in range(0,len(names),17):
         ops=[]
-        for r in range(start,min(start+5,len(names))):
+        for r in range(start,min(start+17,len(names))):
             ops.extend([(5,DH+4),(13,r),(5,DH),(15,0),(5,DH+8),(15,0)])
-        raw=hw.tx(*ops)
+        # Re-read a register snapshot only. No program execution commands here.
+        try:raw=hw.tx(*ops)
+        except hw.TransferError:
+            hw.identify()
+            check(read(DH)&0x20000,'暂停状态丢失')
+            raw=hw.tx(*ops)
         for i in range(0,len(raw),2):
             reg=start+i//2
             values[names[reg]]=raw[i+1] if raw[i]&65536 else getreg(reg)
     check(values['PC']==getreg(15),'PC 复核失败')
     return values
 
+def metadata(root):
+    path=root/'workbench.json'
+    if path.exists():return json.loads(path.read_text('utf8'))
+    return dict(project='Project/MDK/Project.uvprojx',target='Project',device='CW32F030C8',files=[],groups=[],axf='Project/MDK/Objects/Project.axf')
 def sources():
     root=Path((OUT/'keil-build.txt').read_text().strip()).resolve()
     check(root.parent==ROOT/'.local' and root.name.startswith('cw32-build-'),'Invalid build path')
@@ -34,7 +43,9 @@ def sources():
     check(image==(OUT/'keil.bin').read_bytes(),'请重新编译 Keil 工程')
     files={}
     lines={}
-    with (root/'Project/MDK/Objects/Project.axf').open('rb') as f:
+    meta=metadata(root)
+    folder=(root/meta['project']).parent
+    with (root/meta['axf']).open('rb') as f:
         elf=ELFFile(f)
         debug=elf.get_dwarf_info()
         for cu in debug.iter_CUs():
@@ -50,8 +61,7 @@ def sources():
                 last=None
                 if st.end_sequence or not st.line or not 0<st.address<len(image) or st.address%2:continue
                 path=lp['file_entry'][st.file-1].name.decode(errors='replace').replace('\\','/')
-                if not path.startswith('../../'):continue
-                src=(root/'Project/MDK'/path).resolve()
+                src=(folder/path).resolve()
                 if root not in src.parents or src.suffix.lower() not in ['.c','.h','.s'] or not src.is_file():continue
                 key=src.relative_to(root).as_posix()
                 if key not in files:
@@ -65,8 +75,8 @@ def sources():
     for name,address,size in re.findall(r'(?m)^ +(\w+) +(0x\w+) +Data +([124]) +',(OUT/'keil.map').read_text(errors='replace')):
         a=int(address,16)
         if 0x20000000<=a<0x20002000:syms[name]=[a,int(size)]
-    check('APP/main.c' in files,'AXF 缺少源码行号')
-    return dict(lines=lines,files=files,variables=syms,size=len(image),host=hw.HOST,sha=hw.hashlib.sha256(image).hexdigest())
+    check(files,'AXF 缺少源码行号')
+    return dict(project=meta,lines=lines,files=files,variables=syms,size=len(image),host=hw.HOST,sha=hw.hashlib.sha256(image).hexdigest())
 
 def command(args):
     p=subprocess.run(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=160,
@@ -90,9 +100,14 @@ class Session:
             h.request('GET','/api/status')
             status=json.load(h.getresponse())
         finally:h.close()
-        check(status['project']=='nexlink' and status['usbmode']=='off' and status['elf'].startswith('6675b8dfdcdd'),'NexLink 固件或 USB 模式不匹配')
+        check(status['project']=='nexlink' and status['usbmode']=='off' and status['elf'] in hw.SUPPORTED,'NexLink 固件或 USB 模式不匹配')
         self.sock=hw.s=socket.create_connection((hw.HOST,5555),timeout=6)
         self.sock.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+        if status['elf'] in hw.CLOCK_ELFS:
+            rate=int(getattr(self,'speed',250000))
+            hw.set_clock(rate)
+            print('SWD nominal',rate,'Hz')
+        else:print('当前固件固定为 100 kHz，升级后支持切换')
         sig=hw.identify()
         check(sig.startswith(b'CW32F030C8T6-LQFP48') and hw.num(sig[24:28])==65536 and hw.num(sig[28:])==8192,'目标芯片不匹配')
         check(not read(DH)&0x20001 and not read(FP)&1,'目标已被其他调试器占用')
@@ -124,14 +139,15 @@ class Session:
         self.verified=True
     def step(self):
         check(self.held and read(DH)&0x20000,'请先暂停')
-        write(DH,KEY|11)
-        write(DH,KEY|13)
-        until(DH,0x20000,0x20000)
-        write(DH,KEY|3)
-    def frame(self,regs):
+        # Poll the stop flag before clearing MASKINTS. Never retry STEP.
+        flag=hw.tx((5,DH),(13,KEY|11),(5,DH),(13,KEY|13),(5,DH),(15,0))[0]
+        if not flag&0x20000:until(DH,0x20000,0x20000)
+        ready,pc=hw.tx((5,DH),(13,KEY|3),(5,DH+4),(13,15),(5,DH),(15,0),(5,DH+8),(15,0))
+        return pc if ready&65536 else getreg(15)
+    def frame(self,regs,reader=read,info=None):
         root=Path((OUT/'keil-build.txt').read_text().strip()).resolve()
         check(root.parent==ROOT/'.local' and (root/'image.bin').read_bytes()==(OUT/'keil.bin').read_bytes(),'请重新编译')
-        return frame(root/'Project/MDK/Objects/Project.axf',regs,read)
+        return frame(root/metadata(root)['axf'],regs,reader,info)
     def source_step(self,mode):
         check(self.held,'请先暂停')
         self.verify()
@@ -149,9 +165,10 @@ class Session:
             h=int.from_bytes(image[pc:pc+2],'little')
             h2=int.from_bytes(image[pc+2:pc+4],'little')
             size=4 if h&0xf800==0xf000 and h2&0xd000==0xd000 else 2 if h&0xff87==0x4780 else 0
-            if mode=='over' and size:self.runto([pc+size],True)
-            else:self.step()
-            pc=getreg(15)
+            if mode=='over' and size:
+                self.runto([pc+size],True)
+                pc=getreg(15)
+            else:pc=self.step()
             if lines.get(pc)!=origin or origin is None:return
         print('达到 64 条指令上限，已暂停')
     def runto(self,points,internal=False):
@@ -179,19 +196,32 @@ class Session:
     def snapshot(self,q):
         addr=int(q.get('addr','0x20000000'),0)
         check(addr%4==0 and (0<=addr<=65536-64 or 0x20000000<=addr<=0x20002000-64),'内存窗口需 4 字节对齐，限用户 Flash 或 SRAM 内的 64 字节')
-        out={'address':addr,'bytes':list(block(addr,64)),'watch':{}}
+        def sample(a,n):
+            try:return block(a,n)
+            except hw.TransferError:
+                hw.identify()
+                return block(a,n)
+        out={'address':addr,'bytes':list(sample(addr,64)),'watch':{}}
         if self.held:
             check(read(DH)&0x20000,'暂停状态丢失')
             out['registers']=registers()
         if not self.verified:return out
+        words={addr+i:hw.num(bytes(out['bytes'][i:i+4])) for i in range(0,64,4)}
+        def cached(a):
+            if a not in words:words[a]=read(a)
+            return words[a]
         if self.held:
-            local,_=self.frame(out['registers'])
+            sp=out['registers']['SP']
+            if 0x20000000<=sp<0x20002000 and sp%4==0:
+                raw=sample(sp,min(96,0x20002000-sp))
+                words.update({sp+i:hw.num(raw[i:i+4]) for i in range(0,len(raw),4)})
+            local,_=self.frame(out['registers'],cached,out)
             out['locals']=local
             env={**out['registers'],**local}
             def lookup(n):
                 if n not in env:
                     a,w=self.model['variables'][n]
-                    env[n]=(read(a&~3)>>((a%4)*8))&((1<<(8*w))-1)
+                    env[n]=(cached(a&~3)>>((a%4)*8))&((1<<(8*w))-1)
                 if env[n] is None:raise ValueError()
                 return env[n]
             out['results']={}
@@ -201,7 +231,7 @@ class Session:
         for n in q.get('watch',[])[:12]:
             if n not in self.model['variables']:continue
             a,w=self.model['variables'][n]
-            out['watch'][n]=(read(a&~3)>>((a%4)*8))&((1<<(8*w))-1)
+            out['watch'][n]=(cached(a&~3)>>((a%4)*8))&((1<<(8*w))-1)
         return out
     def handle(self,q):
         op=q['op']
@@ -223,6 +253,7 @@ class Session:
             return {}
         if op=='build' or op=='download':
             check(not self.held,'请先继续运行')
+            report('Keil 编译')
             command(['pwsh','-NoProfile','-File','dev/cw32.ps1','build'])
             self.model=sources()
             self.verified=False
@@ -233,6 +264,7 @@ class Session:
         if self.sock:check(str(ip)==hw.HOST,'更换地址前请断开')
         hw.HOST=str(ip)
         os.environ['NEXLINK_IP']=hw.HOST
+        if not self.sock:self.speed=q.get('speed',250000)
         self.owner=who
         self.connect()
         if op=='uart':
@@ -244,8 +276,11 @@ class Session:
             self.verified=False
             if op=='backup':hw.backup();hw.confirm()
             else:
+                report('校验目标与备份')
                 hw.flash(op)
+                report('复读目标镜像')
                 self.verify()
+                report('下载完成',1,1)
             return {'model':self.model}
         if op in ('pause','snapshot','break','step','read'):self.verify()
         if op=='pause' or (op=='snapshot' and not self.held):
@@ -261,6 +296,11 @@ class Session:
         if op=='snapshot':self.resume()
         return out
 
+progress={}
+def report(stage,done=0,total=0):
+    global progress
+    progress=dict(stage=stage,done=done,total=total)
+hw.progress=report
 session=Session()
 class Local(ThreadingHTTPServer):
     def service_actions(self):
@@ -282,6 +322,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
     def do_GET(self):
         if self.headers.get('Host')!=ORIGIN[7:]:return self.send_error(403)
+        if self.path=='/progress' and self.headers.get('X-MCU-Lab')=='1':
+            return self.reply(200,json.dumps(progress).encode())
         if self.path=='/':return self.reply(200,(ROOT/'preview.html').read_bytes(),'text/html; charset=utf-8')
         if self.path=='/client.js':return self.reply(200,(ROOT/'client.js').read_bytes(),'text/javascript')
         self.send_error(404)

@@ -29,7 +29,7 @@ export function debug(host){
  const log=t=>{const el=$('Log');el.textContent=(el.textContent+'\n'+t).slice(-6000);el.scrollTop=el.scrollHeight}
  const msg=(t,err=false)=>{$('Msg').textContent=t;$('Msg').dataset.error=err}
  function update(){
-  $('Ip').disabled=connected||busy
+  $('Speed').disabled=$('Ip').disabled=connected||busy
   $('Auto').disabled=!connected
   $('State').textContent=held?'已暂停':connected?'运行中':'未连接'
   for(const b of buttons){
@@ -39,11 +39,11 @@ export function debug(host){
   $('Count').textContent='断点 '+points.size+' / 4'
   $('Points').textContent=points.size?[...points].map(a=>hex(a,4)).join(' · '):'点击行号左侧圆点设置'
  }
- function code(focus=false){
+ function code(focus=false,locationPC=pc){
   if(!model)return
   let name=$('File').value,hit
   if(model.lines){
-   const row=model.lines[pc]
+   const row=model.lines[locationPC]
    if(row)hit={key:row[0],line:row[1]}
   }else if(pc!=null){
    for(const [key,file] of Object.entries(model.files)){
@@ -57,7 +57,7 @@ export function debug(host){
   const y=editor?.scrollDOM.scrollTop||0
   editor?.destroy()
   const at=hit?.key===name?hit.line:0
-  $('Location').textContent=pc==null?'Keil AXF':hex(pc)+(at?' · L'+at:'')
+  $('Location').textContent=locationPC==null?'Keil AXF':hex(locationPC)+(at?' · L'+at:'')
   const marks=gutter({lineMarker(view,line){
     const n=view.state.doc.lineAt(line.from).number
     if(rows[n])return new Marker(rows[n],points.has(rows[n]),at===n)
@@ -86,8 +86,33 @@ export function debug(host){
    $('Watch').append(el)
   }
  }
+ const expanded=new Set()
+ function branch(n,path){
+  const group=!!n.children?.length
+  const row=document.createElement(group?'details':'div')
+  const head=document.createElement(group?'summary':'span')
+  const pointer=n.type==='pointer_type'
+  head.textContent=n.name+'   '+(n.value==null?(group?'':'—'):pointer?hex(n.value):n.value)+'   '+n.type
+  head.title=n.address!=null?hex(n.address):'寄存器或无可用地址'
+  row.append(head)
+  if(group){
+   row.open=expanded.has(path)
+   row.ontoggle=()=>{if(row.isConnected)row.open?expanded.add(path):expanded.delete(path)}
+   for(const child of n.children)row.append(branch(child,path+'.'+child.name))
+  }
+  return row
+ }
  function scope(data={}){
-  for(const [id,entries] of [['Locals',Object.keys(data.locals||{})],['Results',expressions]]){
+  $('Stack').replaceChildren(...(data.stack||[]).map(({pc,sp,name},i)=>{
+   const b=document.createElement('button'),line=model.lines[pc]
+   b.textContent='#'+i+'  '+name+'  '+(line?line[0].split('/').pop()+':'+line[1]:hex(pc,4))
+   b.title='SP '+hex(sp)+' · '+hex(pc)
+   b.disabled=!line
+   b.onclick=()=>code(true,pc)
+   return b
+  }))
+  $('Locals').replaceChildren(...(data.tree||[]).map(n=>branch(n,n.name)))
+  for(const [id,entries] of [['Results',expressions]]){
    const box=$(id)
    box.replaceChildren()
    for(const name of entries){
@@ -109,7 +134,7 @@ export function debug(host){
   const e=$('Expr').value.trim()
   if(!e||expressions.includes(e))return
   if(expressions.length>=8)return msg('最多监视 8 个表达式',true)
-  expressions.push(e);$('Expr').value='';scope()
+  expressions.push(e);$('Expr').value='';if(!held)scope()
   if(held)run('read')
  }
  $('Expr').onkeydown=e=>{if(e.key==='Enter')$('Eval').click()}
@@ -119,7 +144,12 @@ export function debug(host){
    model=data.model;points.clear();prev={};pc=null
    $('Info').textContent='Cortex-M0+   /   SWD   ·   Keil ARMCC   ·   '+model.size+' B   ·   '+model.sha.slice(0,10)
    $('File').replaceChildren(...Object.keys(model.files).sort().map(n=>new Option(n,n)))
-   $('File').value='APP/main.c'
+   $('File').value=Object.keys(model.files).find(n=>n.endsWith('main.c'))||Object.keys(model.files)[0]
+   const m=model.project
+   if(m){
+    $('Project').querySelector('summary').textContent=m.project+'   ·   '+m.target+'   ·   '+m.device+'   ·   '+m.files.length+' 个文件'
+    $('Project').querySelector('pre').textContent=[m.groups.join(' / '),...m.files].join('\n')
+   }
    $('Var').replaceChildren(...Object.keys(model.variables).map(n=>new Option(n,n)))
    watch=watch.filter(n=>model.variables[n]);renderWatch();code()
   }
@@ -147,7 +177,7 @@ export function debug(host){
   }else if(!held&&pc!=null){pc=null;code()}
  }
  const send=async(op,keepalive=false)=>{
-  const r=await fetch('/debug',{method:'POST',headers:{'Content-Type':'application/json','X-MCU-Lab':'1'},keepalive,body:JSON.stringify({op,client,ip:$('Ip').value,points:[...points],addr:$('Addr').value,expressions,watch})})
+  const r=await fetch('/debug',{method:'POST',headers:{'Content-Type':'application/json','X-MCU-Lab':'1'},keepalive,body:JSON.stringify({op,client,speed:Number($('Speed').value),ip:$('Ip').value,points:[...points],addr:$('Addr').value,expressions,watch})})
   if(!r.ok)throw Error('调试服务 HTTP '+r.status)
   return r.json()
  }
@@ -156,6 +186,19 @@ export function debug(host){
   if(op==='trial'&&!confirm('将试写 CW32 空白页 0x4000，读回、擦回空白并复位。继续吗？'))return
   if(op==='download'&&!confirm('将重新编译本机 CW32 demo 并通过 NexLink 写入差异页。改写会复位目标，传输中请保持供电和网络。继续吗？'))return
   busy=true;update()
+  let poll
+  if(op==='download'){
+   const box=$('Progress'),bar=box.querySelector('progress'),note=box.querySelector('span'),start=performance.now()
+   box.hidden=false;bar.removeAttribute('value');note.textContent='准备编译'
+   poll=setInterval(async()=>{
+    try{
+     const d=await (await fetch('/progress',{headers:{'X-MCU-Lab':'1'}})).json()
+     if(!d.stage||!poll)return
+     if(d.total){bar.max=d.total;bar.value=d.done}else bar.removeAttribute('value')
+     note.textContent=d.stage+(d.total?'  '+d.done+' / '+d.total:'')+' · '+Math.floor((performance.now()-start)/1000)+' s'
+    }catch{}
+   },300)
+  }
   const label=buttons.find(b=>b.dataset.do===op)?.textContent||op
   if(!quiet)msg(label+(['backup','trial','download'].includes(op)?' · 请保持供电和网络，备份可能需要几分钟…':' · 处理中，请保持连接…'))
   try{
@@ -171,7 +214,7 @@ export function debug(host){
     msg(result);log(new Date().toLocaleTimeString()+'  '+result)
    }
   }catch(e){$('Auto').checked=false;msg(e.message,true);log('! '+e.message)}
-  finally{busy=false;update()}
+  finally{if(poll){clearInterval(poll);poll=null;$('Progress').hidden=true}busy=false;update()}
  }
  buttons.forEach(b=>b.onclick=()=>run(b.dataset.do))
  $('Clear').onclick=()=>{points.clear();code();update()}

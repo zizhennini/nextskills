@@ -7,6 +7,7 @@ class Fake:
 def connect(self):
     if not self.sock:self.sock=Fake()
 memory={DH:0,FP:64,FP+8:0,FP+12:0,FP+16:0,FP+20:0,0x20000000:32000000,0x20000004:952}
+memory[d.sources()['variables']['SystemCoreClock'][0]]=64000000
 regs=[0]*17
 regs[15]=0x16e8
 def write(a,v):
@@ -23,6 +24,15 @@ def block(a,n):
     if a<65536:return (OUT/'keil.bin').read_bytes()[a:a+n].ljust(n,b'\xff')
     return b''.join(struct.pack('<I',read(x)) for x in range(a,a+n,4))
 def until(a,m,v,*args):assert read(a)&m==v
+def fake_tx(*ops):
+    addr=0
+    result=[]
+    for code,value in ops:
+        if code==5:addr=value
+        elif code==13:write(addr,value)
+        elif code==15:result.append(read(addr))
+    return result
+d.hw.tx=fake_tx
 d.Session.connect=connect
 d.write=write
 d.read=read

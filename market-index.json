@@ -211,6 +211,55 @@
           "skill"
         ]
       }
+    },
+    {
+      "name": "dsh-plugin-mcu-workbench",
+      "title": {
+        "en": "MCU Workbench",
+        "zh": "MCU 工作台"
+      },
+      "description": {
+        "en": "Inspect embedded projects, plot telemetry, design LVGL screens and debug CW32 via NexLink.",
+        "zh": "检查嵌入式工程、查看串口波形、设计 LVGL 界面，配合 NexLink 无线下载与调试 CW32。"
+      },
+      "icon": "https://raw.githubusercontent.com/zizhennini/nextskills/main/plugins/dsh-plugin-mcu-workbench/icon.svg",
+      "author": "zizhennini",
+      "homepage": "https://github.com/zizhennini/nextskills/tree/main/plugins/dsh-plugin-mcu-workbench",
+      "repository": {
+        "url": "https://github.com/zizhennini/nextskills",
+        "directory": "plugins/dsh-plugin-mcu-workbench"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1798682919,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zizhennini/nextskills",
+            "commit": "07dbdb6fedae83a02b857b4ef1da28d6a9a2c293",
+            "path": "plugins/dsh-plugin-mcu-workbench"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4"
+          }
+        }
+      ],
+      "metadata": {
+        "category": "embedded",
+        "keywords": [
+          "mcu",
+          "esp32",
+          "cw32",
+          "swd",
+          "keil",
+          "lvgl"
+        ],
+        "labels": [
+          "new",
+          "tools",
+          "skill"
+        ]
+      }
     }
   ]
 }

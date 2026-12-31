@@ -231,6 +231,19 @@
       },
       "versions": [
         {
+          "version": "0.4.0",
+          "publishTimestamp": 1798686148,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zizhennini/nextskills",
+            "commit": "99714400461ed0802a651decdebb5994412c2492",
+            "path": "plugins/dsh-plugin-mcu-workbench"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4"
+          }
+        },
+        {
           "version": "0.3.0",
           "publishTimestamp": 1798682919,
           "source": {

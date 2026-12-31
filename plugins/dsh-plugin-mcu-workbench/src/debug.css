@@ -1,0 +1,29 @@
+#debug{max-width:1550px;padding:18px 22px}#debug .title{flex-wrap:wrap}#debug small,#dbInfo,#dbStamp,#dbLocation{color:var(--sub)}.dbMeta{margin:6px 0 12px;gap:14px!important}#dbIp{width:130px;font:13px var(--mono);padding:3px 8px;min-height:27px}#debug a{color:var(--accent)}
+.dbTools,.dbHead,#dbPoints{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#dbLocals,#dbResults{padding:0 12px;max-height:145px;overflow:auto}
+#dbLocals>div,#dbResults>div{display:flex;gap:8px;align-items:center;padding:5px 0;font:12px var(--mono);overflow-wrap:anywhere}
+#dbLocals b,#dbResults b{margin-left:auto;color:var(--accent)}
+#dbExpr{flex:1;min-width:0}
+.dbGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(370px,1fr);gap:12px}
+.dbBox{border:1px solid var(--line);background:var(--panel);border-radius:12px;min-width:0;overflow:hidden}
+.dbHead{padding:9px 12px;border-bottom:1px solid var(--line);min-height:46px}
+.dbHead button,.dbHead select,.dbHead input{font-size:12px;padding:3px 7px;min-height:27px;max-width:100%}
+#dbMsg{margin:10px 0;padding:7px 12px;border-radius:7px;background:var(--soft);color:var(--accent);overflow-wrap:anywhere}
+#dbMsg[data-error=true]{color:var(--warn);background:var(--panel)}
+#dbCode{background:#111d2b;color:#e4ecf6}#dbCode .cm-editor{height:clamp(345px,44vh,530px);font:13px/1.65 var(--mono)}
+#dbCode .cm-scroller{overflow:auto;font-family:var(--mono)}
+#dbCode .cm-gutters{background:#142437;color:#8fa9bf;border:0}#dbCode .cm-gutterElement{cursor:pointer}
+#dbCode .cm-content{padding:9px 0}#dbCode .cm-line{padding-left:12px}
+#dbCode .dbPC{background:#164940;box-shadow:inset 3px 0 #50e5b8}
+#dbCode .dbBp{background:#452838}
+#dbCode .dbDot{width:22px;display:inline-block;text-align:center;color:#68839b}
+#dbCode .dbDot.on{color:#ff6b79}
+#dbCode .dbDot.pc{color:#53e3ba}
+#dbRegs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 12px;gap:0 16px}
+#dbRegs>div,#dbWatch>div{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:27px;font:12px var(--mono);color:var(--sub);border-bottom:1px solid var(--line)}
+#dbRegs b,#dbWatch b{color:var(--text)}#dbRegs .delta,#dbWatch .delta,#dbRegs .pc{color:var(--accent);background:var(--soft)}
+#dbWatch{padding:0 12px 10px}#dbWatch button{border:0;min-height:20px;padding:0 6px}
+#dbWatch div{flex-wrap:wrap}#dbWatch b{margin-left:auto}
+#debug pre{font:12px/1.7 var(--mono);color:var(--text);background:transparent;white-space:pre;overflow:auto;max-height:155px;margin:0;padding:10px 12px}#debug #dbLog{white-space:pre-wrap;overflow-wrap:anywhere}
+#dbAddr{width:110px;font-family:var(--mono)}#dbAuto{min-height:0;vertical-align:middle}#dbFile{max-width:70%}
+@container(max-width:1080px){.dbGrid{grid-template-columns:minmax(0,1fr)}#debug{padding:10px}#dbFile{max-width:100%}#dbRegs{gap:0 6px}#dbRegs>div{font-size:11px}}

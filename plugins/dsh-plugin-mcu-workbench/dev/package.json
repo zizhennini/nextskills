@@ -1,0 +1,1 @@
+{"name":"mcu-workbench-build","private":true,"type":"module","dependencies":{"@codemirror/lang-cpp":"^6.0.3","@codemirror/language":"^6.13.1","@codemirror/state":"^6.7.6","@codemirror/view":"^6.44.5","echarts":"6.0.0","esbuild":"0.25.12","fflate":"0.8.2","lucide-static":"0.468.0","papaparse":"5.5.3"}}

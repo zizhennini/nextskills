@@ -1,0 +1,26 @@
+{
+  "name": "dsh-plugin-mcu-workbench",
+  "version": "0.3.0",
+  "description": "Embedded project inspector, telemetry scope and LVGL designer for DeepSeek Harness",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "keywords": ["dsh-plugin","dsh-bundle","embedded","esp-idf","stm32","arduino","zephyr","serial","lvgl"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": ["index.js","client.js","lib","preview.html","icon.svg","locale/*.json","cordis.patch.yml","skills","THIRD_PARTY_NOTICES.md","DEBUG.md"],
+  "scripts": {"build":"node dev/build.mjs","test":"node --test dev/test.mjs"},
+  "engines":{"dsh":">=0.3.0-rc.4"},
+  "dsh": {
+    "bundle":{"patch":"./cordis.patch.yml"},
+    "client":{"platform":"web","inject":["@deepseek-ai/dsh-client-ui-slots","@deepseek-ai/dsh-client-ui-sidebar-right"]}
+  }
+}
+

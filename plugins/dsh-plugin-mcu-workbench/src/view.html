@@ -1,0 +1,60 @@
+<main>
+<header><b class="logo" data-icon="cpu"></b><strong>MCU Workbench</strong><span class="badge" id="origin"></span><div class="push"></div><button id="theme" title="切换明暗主题" aria-label="切换明暗主题" data-icon="sun"></button><button id="export" title="导出工作包" data-icon="download"><span class="wide">导出</span></button><button class="primary" id="open" title="打开工程" data-icon="folder-open"><span>打开工程</span></button></header>
+<div id="layout"><nav></nav>
+<div id="content">
+<section id="debug" hidden></section><section id="overview">
+<div class="title"><div><small id="platform"></small><h1 id="name"></h1></div><button class="push" id="new" data-icon="plus">新建</button></div>
+<div class="board"><div class="boardtext"><span class="mono tag">TARGET</span><h2 id="chip"></h2><div id="boardinfo"></div><button data-page="pins" data-icon="cable">配置引脚</button></div><div class="art"></div></div>
+<div class="metrics"><button data-page="pins"><span data-icon="circuit-board">信号分配</span><b id="wired"></b><small id="wireMsg"></small></button><button data-page="build"><span data-icon="hammer">构建分析</span><b id="built"></b><small id="buildMsg"></small></button><button data-page="serial"><span data-icon="activity">数据通道</span><b id="channels"></b><small id="channelMsg"></small></button></div>
+<div class="split">
+<div class="card"><div class="row"><h3>工程工作流</h3></div><div id="steps"></div></div>
+<div class="card"><div class="row"><h3>数据监测</h3><span class="push badge source"></span><button data-page="serial" title="查看波形" data-icon="arrow-up-right"></button></div><div class="plot" id="mini"></div><div id="values"></div></div>
+</div>
+<div class="row bottom"><h3>工程文件</h3><small id="entries"></small><button class="push" data-page="build">查看构建</button></div><div id="files"></div>
+</section>
+<section id="pins" hidden>
+<div class="title"><div><small>HARDWARE</small><h1>引脚与外设</h1></div><button class="push" id="getPins">导入屏幕引脚</button></div>
+<div class="card"><div class="row"><h3 id="pinChip"></h3><span class="push badge" id="count"></span></div><p>支持 8、GPIO8、PA9 等写法。仅做信号分配检查，复用、电平及保留引脚请核对原理图。</p><div id="pinIssues"></div>
+<form id="assign"><select aria-label="信号" id="signal"></select><input id="gpio" aria-label="引脚" placeholder="GPIO / PA9" maxlength="10" required><button type="submit" class="primary" data-icon="plus">分配</button></form>
+<div id="pinList"></div></div>
+</section>
+<section id="build" hidden>
+<div class="title"><div><small>BUILD</small><h1>构建与诊断</h1></div><button id="terminal" class="push" data-icon="terminal" hidden>DSH 终端</button></div>
+<div class="card"><div class="row"><h3>本地构建</h3><button id="copyCmd" class="push" data-icon="copy">复制</button></div><pre id="cmd"></pre><small id="tip"></small>
+<details id="starterSource"><summary>示例主程序</summary><pre id="sourceCode"></pre></details></div>
+<div class="card"><div class="row"><h3>构建报告</h3><button id="artifact" class="push" data-icon="upload">导入日志 / BIN</button></div><p>支持 ESP-IDF、PlatformIO、Arduino、Keil 和 GCC 日志。二进制仅统计文件大小。</p>
+<textarea id="log" placeholder="粘贴构建输出…" rows="5" maxlength="2000000"></textarea><div class="row"><button id="parse" class="primary">分析输出</button><button id="clear">清空</button></div><div id="report"></div></div>
+<div class="card"><div class="row"><h3>ESP-GSP 资源预算</h3><button class="push" id="gspLoad">选择资源包</button></div>
+<p>选择 .gspb 和同名 .api.json，在本地检查文件配对与资源占用。画面和点击验证由乐鑫插件执行。</p>
+<label>预算（KiB） <input type="number" id="budget" min="1" max="1048576" value="512"></label>
+<div id="bundle"></div></div>
+</section>
+<section id="serial" hidden>
+<div class="title"><div><small>TELEMETRY</small><h1>串口与波形</h1></div><span class="push badge source"></span></div>
+<div class="card"><div class="row wrap"><label>波特率 <select id="baud"></select></label><button class="primary" id="connect" data-icon="plug">连接串口</button><button id="importLog" data-icon="upload">导入数据</button><button id="demo">演示</button><button id="reset">清空</button></div>
+<p>只读监听。解析换行分隔的 key=value、JSON 数值或带表头 CSV。按样本序号绘图，最多 8 个通道、最近 600 条记录。</p>
+<div class="row wrap"><button id="importCan">导入 CAN 日志</button><small>candump -L · CAN / CAN FD</small></div>
+<div id="canBox" hidden><div class="row wrap"><select id="canId" aria-label="总线和帧 ID"></select><select id="canOffset" aria-label="起始字节"></select></div><p id="canInfo"></p></div>
+<div class="row"><h3>实时数据</h3><button id="pause" class="push">冻结视图</button><button id="csv" data-icon="download">CSV</button></div>
+<div class="plot" id="scope"></div><div id="stats"></div></div>
+<div class="card"><div class="row"><h3>原始记录</h3><input class="push" id="filter" type="search" placeholder="筛选日志"></div><pre id="raw"></pre></div>
+</section>
+<section id="display" hidden><div id="designer"></div></section>
+<section id="integrations" hidden>
+<div class="title"><div><small>ASSISTANT</small><h1>环境与协作</h1></div><button id="doctor" class="push" data-icon="refresh-cw">检查环境</button></div>
+<div class="card"><h3>会话快照</h3><p>仅包含平台、芯片、引脚、构建统计和通道统计，不包含源码、原始日志或目录。发送后可在当前 DSH 会话中调用 mcu_snapshot。更改数据后请重新发送。</p>
+<div class="row wrap"><button id="send" class="primary" hidden>同步快照</button><button id="forget" hidden>撤回快照</button><button id="copyReport" data-icon="copy">复制摘要</button></div><pre id="review"></pre></div>
+<div class="card"><h3>工具链与插件</h3><div id="capabilities"></div><p>检测范围限于 DSH 宿主进程及当前配置。串口由单个工具独占，切换工具前请先断开。</p></div>
+</section>
+</div></div>
+<footer><span id="connection"></span><span class="push" id="foot"></span></footer>
+<dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><button id="cancel" class="push" data-icon="x" aria-label="关闭"></button></div><div id="options"></div><p id="help"></p></dialog>
+<input type="file" id="folder" webkitdirectory multiple hidden>
+<input type="file" id="config" multiple hidden>
+<input type="file" id="logs" accept=".txt,.log,.bin,.out" hidden>
+<input type="file" id="samples" accept=".log,.txt,.csv,.jsonl" hidden>
+<input type="file" id="canFile" accept=".log,.txt,.candump" hidden>
+<input type="file" id="gspFile" accept=".gspb,.json" multiple hidden>
+<div id="notice" role="status" hidden></div>
+</main>
+

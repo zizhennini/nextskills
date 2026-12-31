@@ -1,0 +1,22 @@
+<div class="title"><div><small>DEBUG  /  NEXLINK · SWD</small><h1>CW32F030C8T6</h1></div><span id="dbState" class="push badge">未连接</span><button data-do="connect" class="primary">连接目标</button><button data-do="close">断开</button></div>
+<div id="dbOffline" class="card" hidden><h2>本机调试服务</h2><p>双击工作台项目中的「启动调试.cmd」，然后进入本机调试页。只使用指定的 CW32 工程，不执行浏览器导入的项目脚本。</p><a href="http://127.0.0.1:17321/#debug" target="_blank" rel="noopener">打开本机调试页 ↗</a></div>
+<div id="dbPanel">
+<div class="dbTools dbMeta"><label>NexLink IP <input id="dbIp" aria-label="NexLink IP" value="192.168.4.1"></label><div id="dbInfo"></div></div>
+<div class="dbTools">
+<button data-do="build" data-icon="hammer">Keil 编译</button><button data-do="download" data-icon="download">无线下载</button>
+<button data-do="pause">Ⅱ 暂停</button><button data-do="resume">▷ 继续</button><button data-do="break" class="primary">▶ 运行到断点</button><button data-do="into">步入</button><button data-do="over">逐行</button><button data-do="out">跳出</button><button data-do="step">↷ 指令单步</button><button data-do="snapshot">寄存器快照</button>
+</div>
+<div id="dbMsg" role="status">正在读取 Keil 构建…</div>
+<div class="dbGrid">
+<div class="dbBox"><div class="dbHead"><select id="dbFile" aria-label="源码文件"></select><span id="dbLocation" class="push"></span></div>
+<div id="dbCode"></div>
+<div class="dbHead"><b id="dbCount">断点 0 / 4</b><span id="dbPoints">点击行号左侧圆点设置</span><button id="dbClear" class="push">清空</button></div></div>
+<div class="dbBox"><div class="dbHead"><b>内核寄存器</b><small id="dbStamp" class="push">等待采样</small></div><div id="dbRegs"></div>
+<div class="dbHead"><b>变量监视</b><select id="dbVar" class="push" aria-label="添加监视变量"></select><button id="dbAdd">添加</button></div><div id="dbWatch"></div>
+<div class="dbHead"><b>局部变量</b><small class="push">初始化前可能为旧值</small></div><div id="dbLocals"></div>
+<div class="dbHead"><input class="push" id="dbExpr" maxlength="100" placeholder="整数表达式，如 R0 &amp; 255" aria-label="整数表达式"><button id="dbEval">监视</button></div><div id="dbResults"></div>
+</div>
+<div class="dbBox"><div class="dbHead"><b>内存</b><input id="dbAddr" value="0x20000000" aria-label="内存起始地址"><button data-do="read">读取</button><label class="push"><input type="checkbox" id="dbAuto"> 自动刷新</label></div>
+<pre id="dbMem">连接后读取 SRAM 或 Flash，每次 64 字节。</pre></div>
+<div class="dbBox"><div class="dbHead"><b>调试日志</b><button data-do="uart" class="push">串口回显</button><button data-do="backup">备份</button><button data-do="trial">空白页试写</button></div><pre id="dbLog" aria-live="polite"></pre></div></div>
+</div>

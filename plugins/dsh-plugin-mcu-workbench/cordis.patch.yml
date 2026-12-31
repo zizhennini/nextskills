@@ -1,0 +1,3 @@
+- insert:
+    - id: mcu-workbench
+      name: dsh-plugin-mcu-workbench

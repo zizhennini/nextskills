@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCU Workbench"
+  short_description: "Inspect MCU projects, builds, UART, CAN and LVGL"
+  default_prompt: "Check the MCU project snapshot and identify the next verification step."
